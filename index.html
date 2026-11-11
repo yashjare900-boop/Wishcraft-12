@@ -2951,35 +2951,92 @@
   .template-studio-view.visible {
     display: flex !important;
   }
+  /* Ensure the outer main-app topbar is completely hidden when Template Studio is open */
+  #main-app:has(#templateStudioView.visible) > .topbar,
+  #main-app:has(#templateStudioView[style*="display: flex"]) > .topbar,
+  #main-app:has(#templateStudioView:not([style*="display: none"]):not([style*="display:none"])) > .topbar,
+  body.in-template-studio #main-app > .topbar,
+  body:has(#templateStudioView.visible) #main-app > .topbar {
+    display: none !important;
+  }
 
-  /* Studio Topbar */
+  /* Studio Topbar — CutiePage-style Sleek Single-Row Header */
   .tmpl-studio-topbar {
     position: sticky;
     top: 0; z-index: 1000;
     display: flex; align-items: center; justify-content: space-between;
-    padding: 12px 28px;
+    height: 52px !important; min-height: 52px !important; max-height: 52px !important;
+    padding: 0 16px;
     background: rgba(10, 8, 14, 0.96);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border-bottom: 1px solid rgba(212,175,106,0.18);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     box-shadow: 0 4px 24px rgba(0,0,0,0.6);
-    gap: 16px; flex-wrap: wrap;
+    gap: 10px;
+    flex-wrap: nowrap !important;
+    overflow: hidden !important;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100vw;
   }
   .tmpl-studio-left, .tmpl-studio-center, .tmpl-studio-right {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 8px;
+    flex-wrap: nowrap !important;
+  }
+  .tmpl-studio-left {
+    flex-shrink: 1;
+    min-width: 0;
+  }
+  .tmpl-studio-center {
+    flex-shrink: 0;
+  }
+  .tmpl-studio-right {
+    flex-shrink: 0;
+    gap: 8px;
+  }
+
+  .tmpl-studio-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #fff;
+    border-radius: 99px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .tmpl-studio-back-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(212, 175, 106, 0.4);
+    color: var(--gold, #d4af6a);
+  }
+  .tmpl-studio-topbar-divider {
+    width: 1px;
+    height: 18px;
+    background: rgba(255, 255, 255, 0.14);
+    margin: 0 2px;
+    flex-shrink: 0;
   }
 
   /* Inline Draft Title & Auto-Save Badge */
   .tmpl-studio-draft-box {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    padding: 4px 12px;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 3px 10px;
     border-radius: 99px;
+    min-width: 0;
+    max-width: 260px;
   }
   .tmpl-draft-title-input {
     background: transparent;
@@ -2987,13 +3044,19 @@
     color: #fff;
     font-size: 13px;
     font-weight: 600;
+    letter-spacing: 0.02em;
     outline: none;
-    width: 180px;
+    width: 150px;
+    max-width: 150px;
     font-family: inherit;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
     transition: width 0.2s ease, color 0.2s ease;
   }
   .tmpl-draft-title-input:focus {
-    width: 230px;
+    width: 190px;
+    max-width: 190px;
     color: var(--gold, #d4af6a);
   }
   .tmpl-auto-save-pill {
@@ -3001,42 +3064,198 @@
     align-items: center;
     gap: 5px;
     font-size: 11px;
-    color: #4ade80;
+    color: rgba(255, 255, 255, 0.55);
     font-weight: 500;
-    background: rgba(34, 197, 94, 0.12);
-    border: 1px solid rgba(34, 197, 94, 0.25);
-    padding: 2px 8px;
-    border-radius: 99px;
+    background: transparent;
+    border: none;
+    padding: 0;
     white-space: nowrap;
+    flex-shrink: 0;
     transition: all 0.2s ease;
   }
   .tmpl-auto-save-pill.saving {
     color: var(--gold, #d4af6a);
-    background: rgba(212, 175, 106, 0.12);
-    border-color: rgba(212, 175, 106, 0.3);
+  }
+  .tmpl-save-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 6px #22c55e;
+    flex-shrink: 0;
+  }
+  .tmpl-auto-save-pill.saving .tmpl-save-dot {
+    background: var(--gold, #d4af6a);
+    box-shadow: 0 0 6px var(--gold, #d4af6a);
+  }
+
+  /* User Profile Badge in Studio */
+  .tmpl-studio-user-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 99px;
+    padding: 3px 10px 3px 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+  }
+  .tmpl-studio-user-badge:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(212, 175, 106, 0.35);
+  }
+  .tmpl-studio-user-badge .avatar {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #d4af6a, #855c1b);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: #000;
+    flex-shrink: 0;
+  }
+  .tmpl-studio-user-badge .u-name {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #fff;
+    max-width: 75px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .tmpl-studio-user-badge .u-tier {
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 6px;
+    background: rgba(212, 175, 106, 0.18);
+    color: var(--gold, #d4af6a);
+    border: 1px solid rgba(212, 175, 106, 0.3);
   }
 
   /* Dual-Pane Workspace */
   .tmpl-studio-workspace {
     display: grid;
-    grid-template-columns: minmax(420px, 1fr) 470px;
-    gap: 32px;
+    grid-template-columns: minmax(420px, 1fr) 500px;
+    gap: 28px;
     width: 100%;
     max-width: 1540px;
     margin: 0 auto;
-    padding: 24px 28px 80px;
+    padding: 20px 24px 80px;
     box-sizing: border-box;
     align-items: start;
+    transition: grid-template-columns 0.3s ease;
   }
-  @media (max-width: 1240px) {
+  @media (min-width: 992px) {
+    body.in-template-studio {
+      overflow: hidden !important;
+      height: 100vh !important;
+      max-height: 100vh !important;
+    }
+    .template-studio-view {
+      height: 100vh !important;
+      max-height: 100vh !important;
+      overflow: hidden !important;
+      display: flex !important;
+      flex-direction: column !important;
+    }
+    .tmpl-studio-topbar {
+      height: 54px !important;
+      min-height: 54px !important;
+      max-height: 54px !important;
+      flex-shrink: 0 !important;
+    }
     .tmpl-studio-workspace {
-      grid-template-columns: minmax(360px, 1fr) 430px;
-      gap: 20px;
-      padding: 18px 18px 80px;
+      flex: 1 !important;
+      height: calc(100vh - 54px) !important;
+      max-height: calc(100vh - 54px) !important;
+      overflow: hidden !important;
+      padding: 16px 24px 20px !important;
+      align-items: stretch !important;
+    }
+    .tmpl-studio-workspace.desktop-preview-mode {
+      grid-template-columns: minmax(320px, 360px) 1fr !important;
+      gap: 24px !important;
+      max-width: 1680px !important;
+    }
+    .tmpl-studio-workspace.desktop-preview-mode .tmpl-studio-controls-col {
+      max-width: 360px !important;
+    }
+    .tmpl-studio-workspace.desktop-preview-mode .tmpl-studio-preview-col {
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+
+    /* THE EDITING PART SCROLLS INDEPENDENTLY ON PC */
+    .tmpl-studio-controls-col {
+      height: 100% !important;
+      max-height: 100% !important;
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+      padding-right: 14px !important;
+      box-sizing: border-box !important;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(212, 175, 106, 0.4) transparent;
+    }
+    .tmpl-studio-controls-col::-webkit-scrollbar {
+      width: 6px;
+    }
+    .tmpl-studio-controls-col::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .tmpl-studio-controls-col::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 106, 0.3);
+      border-radius: 99px;
+    }
+    .tmpl-studio-controls-col::-webkit-scrollbar-thumb:hover {
+      background: rgba(212, 175, 106, 0.6);
+    }
+
+    /* THE PREVIEW PART IS COMPLETELY PINNED IN PLACE, NEVER SCROLLS ON PC */
+    .tmpl-studio-preview-col {
+      height: 100% !important;
+      max-height: 100% !important;
+      overflow: hidden !important;
+      position: relative !important;
+      top: 0 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      padding: 0 !important;
+      box-sizing: border-box !important;
+    }
+    .tmpl-studio-preview-sticky {
+      width: 100% !important;
+      height: 100% !important;
+      overflow: hidden !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      position: relative !important;
+    }
+    .tmpl-story-progression-bar {
+      flex-shrink: 0 !important;
+      margin-bottom: 12px !important;
+    }
+    .tmpl-studio-viewport-wrap {
+      flex: 1 !important;
+      width: 100% !important;
+      height: 100% !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      position: relative !important;
+      overflow: hidden !important;
     }
   }
 
-  /* Left Column: Controls & Form */
+  /* Left Column: Controls & Form (fallback/mobile) */
   .tmpl-studio-controls-col {
     display: flex;
     flex-direction: column;
@@ -3044,21 +3263,18 @@
     min-width: 0;
   }
 
-  /* Right Column: Sticky Preview Pane */
+  /* Right Column: Sticky Preview Pane (fallback/mobile) */
   .tmpl-studio-preview-col {
-    position: sticky;
-    top: 76px;
-    height: calc(100vh - 100px);
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
-    padding: 10px 0;
+    padding: 0;
     box-sizing: border-box;
   }
   .tmpl-studio-preview-sticky {
     width: 100%;
-    height: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -3136,19 +3352,88 @@
 
   /* Viewport Wrapper */
   .tmpl-studio-viewport-wrap {
-    position: relative;
-    width: 100%;
-    max-width: 480px;
-    height: calc(100vh - 200px);
-    max-height: 720px;
+    position: relative !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100% !important;
     min-height: 480px;
     display: flex;
     align-items: center;
     justify-content: center;
-    overflow: hidden;
+    overflow: hidden !important;
+    transition: max-width 0.3s ease;
+    box-sizing: border-box;
+  }
+  .tmpl-studio-viewport-wrap.mode-desktop-wrap {
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+  @media (max-width: 991px) {
+    .tmpl-studio-viewport-wrap {
+      width: 100% !important;
+      max-width: 100vw !important;
+      height: calc(100vh - 180px) !important;
+      min-height: 400px !important;
+      max-height: 640px !important;
+      overflow: hidden !important;
+      box-sizing: border-box !important;
+      padding: 0 !important;
+    }
+  }
+  .tmpl-story-progression-bar.mode-desktop-bar {
+    max-width: 100% !important;
+    width: 100% !important;
   }
 
-  /* iPhone 15 Frame Mockup */
+  /* Desktop Browser Frame Chrome */
+  .desktop-browser-bar {
+    width: 100%;
+    height: 38px;
+    background: #14151a;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 14px;
+    box-sizing: border-box;
+    z-index: 10;
+    user-select: none;
+    flex-shrink: 0;
+  }
+  .desktop-browser-bar .browser-dots {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .desktop-browser-bar .browser-dots .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+  .desktop-browser-bar .browser-dots .dot-red { background: #ff5f56; }
+  .desktop-browser-bar .browser-dots .dot-yellow { background: #ffbd2e; }
+  .desktop-browser-bar .browser-dots .dot-green { background: #27c93f; }
+  .desktop-browser-bar .browser-url-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 6px;
+    padding: 3px 14px;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.7);
+    font-family: var(--mono, monospace);
+    max-width: 340px;
+  }
+  .desktop-browser-bar .browser-badge-desktop {
+    font-size: 10.5px;
+    color: rgba(255, 255, 255, 0.4);
+    letter-spacing: 0.5px;
+    font-weight: 500;
+  }
+
+  /* iPhone 15 Frame Mockup — Absolute Centering prevents parent overflow */
   .tmpl-studio-device-holder.mode-mobile-holder {
     width: 390px !important;
     height: 844px !important;
@@ -3161,7 +3446,10 @@
       0 0 0 12px #0c0d11,
       inset 0 1px 0 rgba(255, 255, 255, 0.2),
       inset 0 -1px 0 rgba(0, 0, 0, 0.8) !important;
-    position: relative !important;
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    margin: 0 !important;
     overflow: hidden;
     transform-origin: center center;
     transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
@@ -3175,6 +3463,10 @@
   }
   .tmpl-studio-device-holder.mode-mobile-holder iframe#tmplStudioFrame {
     border-radius: 38px !important;
+  }
+  .tmpl-studio-device-holder.mode-desktop-holder iframe#tmplStudioFrame {
+    height: calc(100% - 38px) !important;
+    border-radius: 0 0 12px 12px !important;
   }
   .phone-dynamic-island {
     position: absolute;
@@ -3231,18 +3523,127 @@
     pointer-events: none;
   }
 
-  /* Desktop Stage Mode */
+  /* Desktop Stage Mode — Absolute Centering prevents parent overflow */
   .tmpl-studio-device-holder.mode-desktop-holder {
     width: 1280px !important;
     height: 800px !important;
-    border-radius: 16px !important;
+    border-radius: 14px !important;
     border: 1px solid rgba(255, 255, 255, 0.18) !important;
-    background: #000;
+    background: #0a0b0e;
     box-shadow: 0 30px 90px rgba(0,0,0,0.95), 0 0 0 1px rgba(255,255,255,0.05);
-    position: relative !important;
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    margin: 0 !important;
     overflow: hidden;
     transform-origin: center center;
     transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  /* Responsive Topbar Media Queries — Never overflows horizontally */
+  @media (max-width: 991px) {
+    .tmpl-studio-topbar {
+      padding: 0 10px !important;
+      gap: 6px !important;
+      width: 100% !important;
+      max-width: 100vw !important;
+      overflow: hidden !important;
+      flex-wrap: nowrap !important;
+      height: 50px !important;
+      min-height: 50px !important;
+      max-height: 50px !important;
+    }
+    #tmplStudioOpenTabBtn,
+    #tmplStudioResetBtn {
+      display: none !important;
+    }
+    .tmpl-studio-back-btn span {
+      display: none !important;
+    }
+    .tmpl-studio-back-btn {
+      width: 30px !important;
+      height: 30px !important;
+      border-radius: 50% !important;
+      padding: 0 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      flex-shrink: 0 !important;
+    }
+    .tmpl-studio-topbar-divider {
+      display: none !important;
+    }
+    .tmpl-draft-title-input {
+      width: 90px !important;
+      max-width: 90px !important;
+      font-size: 11.5px !important;
+    }
+    .tmpl-studio-draft-box {
+      max-width: 140px !important;
+      padding: 2px 6px !important;
+      gap: 4px !important;
+    }
+    .tmpl-auto-save-pill span:not(.tmpl-save-dot) {
+      display: none !important;
+    }
+    .tmpl-auto-save-pill {
+      padding: 2px !important;
+      border: none !important;
+      background: transparent !important;
+    }
+    .device-toggle-pills {
+      margin: 0 !important;
+      padding: 2px !important;
+      flex-shrink: 0 !important;
+    }
+    .device-toggle-pills .dev-btn span {
+      display: none !important;
+    }
+    .device-toggle-pills .dev-btn {
+      padding: 5px 8px !important;
+      min-width: 28px !important;
+    }
+    .tmpl-btn-make-live {
+      padding: 6px 12px !important;
+      font-size: 11px !important;
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+    }
+    .tmpl-studio-user-badge .u-name,
+    .tmpl-studio-user-badge .u-tier {
+      display: none !important;
+    }
+    .tmpl-studio-user-badge {
+      padding: 0 !important;
+      border: none !important;
+      background: transparent !important;
+      flex-shrink: 0 !important;
+    }
+    .tmpl-studio-user-badge .avatar {
+      width: 24px !important;
+      height: 24px !important;
+    }
+  }
+  @media (max-width: 480px) {
+    .tmpl-studio-topbar {
+      padding: 0 6px !important;
+      gap: 4px !important;
+    }
+    .tmpl-draft-title-input {
+      width: 68px !important;
+      max-width: 68px !important;
+      font-size: 10.5px !important;
+    }
+    .tmpl-studio-draft-box {
+      max-width: 100px !important;
+      padding: 1px 4px !important;
+    }
+    .tmpl-btn-make-live {
+      padding: 5px 8px !important;
+      font-size: 10.5px !important;
+    }
   }
 
   /* Color Look Chip Selector */
@@ -3375,20 +3776,56 @@
     box-shadow: 0 2px 10px rgba(212, 175, 106, 0.35);
   }
   @media (max-width: 991px) {
+    html, body {
+      overflow-x: hidden !important;
+      max-width: 100vw !important;
+    }
+    .template-studio-view {
+      overflow-x: hidden !important;
+      max-width: 100vw !important;
+      min-height: 100vh !important;
+    }
     .tmpl-studio-workspace {
-      grid-template-columns: 1fr;
-      padding-bottom: 100px;
+      grid-template-columns: 1fr !important;
+      width: 100% !important;
+      max-width: 100vw !important;
+      padding: 10px 10px 90px !important;
+      box-sizing: border-box !important;
+      overflow-x: hidden !important;
     }
     .tmpl-mobile-switcher-dock {
-      display: flex;
+      display: flex !important;
+    }
+    .tmpl-studio-controls-col {
+      width: 100% !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
     }
     .tmpl-studio-preview-col {
-      position: static;
-      height: auto;
-      margin-top: 14px;
+      width: 100% !important;
+      max-width: 100vw !important;
+      overflow: hidden !important;
+      position: static !important;
+      height: auto !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      box-sizing: border-box !important;
+    }
+    .tmpl-studio-preview-sticky {
+      width: 100% !important;
+      max-width: 100vw !important;
+      overflow: hidden !important;
+      box-sizing: border-box !important;
     }
     .tmpl-studio-viewport-wrap {
-      height: 580px;
+      width: 100% !important;
+      max-width: 100vw !important;
+      height: calc(100vh - 180px) !important;
+      min-height: 400px !important;
+      max-height: 640px !important;
+      overflow: hidden !important;
+      position: relative !important;
+      box-sizing: border-box !important;
     }
     .tmpl-studio-workspace.view-preview-mode .tmpl-studio-controls-col {
       display: none !important;
@@ -4308,15 +4745,16 @@
     <!-- Studio Topbar -->
     <div class="tmpl-studio-topbar">
       <div class="tmpl-studio-left">
-        <button type="button" class="tmpl-btn-ghost" id="tmplStudioBackBtn" style="padding: 7px 14px; font-size: 12.5px; display: inline-flex; align-items: center; gap: 6px;">
+        <button type="button" class="tmpl-studio-back-btn" id="tmplStudioBackBtn" title="Back to Templates">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-          <span>Back to Templates</span>
+          <span>Back</span>
         </button>
+        <div class="tmpl-studio-topbar-divider"></div>
         <div class="tmpl-studio-draft-box">
           <input type="text" id="tmplStudioDraftTitleInput" class="tmpl-draft-title-input" value="Birthday Celebration Draft" spellcheck="false" title="Click to rename draft" />
           <span class="tmpl-auto-save-pill" id="tmplStudioAutoSaveBadge">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            <span id="tmplStudioAutoSaveText">Saved on this device</span>
+            <span class="tmpl-save-dot"></span>
+            <span id="tmplStudioAutoSaveText">Saved</span>
           </span>
         </div>
       </div>
@@ -4335,17 +4773,22 @@
       </div>
 
       <div class="tmpl-studio-right">
-        <button type="button" class="tmpl-btn-ghost" id="tmplStudioResetBtn" title="Reset all fields to template original presets" style="padding: 7px 14px; font-size: 12px; display: inline-flex; align-items: center; gap: 6px;">
+        <button type="button" class="tmpl-btn-ghost" id="tmplStudioResetBtn" title="Reset all fields to template original presets">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
           <span>Reset</span>
         </button>
-        <button type="button" class="tmpl-btn-ghost" id="tmplStudioOpenTabBtn" style="padding: 7px 12px; font-size: 12px; display: inline-flex; align-items: center; gap: 6px;">
-          <span>Open in Tab</span>
+        <button type="button" class="tmpl-btn-ghost" id="tmplStudioOpenTabBtn" title="Open in new tab">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          <span>Open in Tab</span>
         </button>
-        <button type="button" class="tmpl-btn-primary tmpl-btn-make-live" id="tmplStudioDownloadBtn" style="padding: 8px 20px; font-size: 13px; font-weight:700; display: inline-flex; align-items: center; gap: 7px; background: linear-gradient(135deg, #d4af6a 0%, #ff758c 100%); color: #0b0c10; box-shadow: 0 4px 18px rgba(212,175,106,0.35);">
+        <button type="button" class="tmpl-btn-primary tmpl-btn-make-live" id="tmplStudioDownloadBtn">
           <span>Make it live →</span>
         </button>
+        <div class="tmpl-studio-user-badge" id="tmplStudioUserBadge" title="Account & Plan" onclick="document.getElementById('profileMenuBtn')?.click()">
+          <div class="avatar" id="tmplStudioAvatar">Y</div>
+          <span class="u-name" id="tmplStudioUserName">Yash</span>
+          <span class="u-tier" id="tmplStudioUserBadgeTag">👑 Admin</span>
+        </div>
       </div>
     </div>
 
@@ -4731,6 +5174,22 @@ we are always connected by the heart.">
 
           <div class="tmpl-studio-viewport-wrap" id="tmplStudioViewportWrap">
             <div class="tmpl-studio-device-holder mode-mobile-holder" id="tmplStudioDeviceHolder">
+              <!-- Desktop Browser Bar (shown when Desktop mode is active) -->
+              <div class="desktop-browser-bar" id="tmplDesktopBrowserBar" style="display:none;">
+                <div class="browser-dots">
+                  <span class="dot dot-red"></span>
+                  <span class="dot dot-yellow"></span>
+                  <span class="dot dot-green"></span>
+                </div>
+                <div class="browser-url-pill">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  <span id="tmplDesktopBrowserUrl">wishcraft.me/preview/royal-velvet</span>
+                </div>
+                <div class="browser-actions">
+                  <span class="browser-badge-desktop">1280 × 800 Widescreen</span>
+                </div>
+              </div>
+
               <div class="phone-dynamic-island" id="tmplStudioDynamicIsland">
                 <span class="dynamic-island-camera"></span>
               </div>
@@ -9211,25 +9670,26 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
     const wrap = document.getElementById('tmplStudioViewportWrap');
     if (!holder || !wrap) return;
 
-    const isMobile = holder.classList.contains('mode-mobile-holder') || holder.classList.contains('mobile-view');
-    const targetW = isMobile ? 390 : 1280;
-    const targetH = isMobile ? 844 : 800;
+    const isDesktop = holder.classList.contains('mode-desktop-holder');
+    const targetW = isDesktop ? 1280 : 390;
+    const targetH = isDesktop ? 800 : 844;
 
     const rect = wrap.getBoundingClientRect();
-    const wrapW = rect.width || wrap.clientWidth || 900;
-    const wrapH = rect.height || wrap.clientHeight || 520;
+    const wrapW = rect.width || wrap.clientWidth || (isDesktop ? 960 : 360);
+    const wrapH = rect.height || wrap.clientHeight || (isDesktop ? 600 : 540);
 
-    const availW = Math.max(wrapW - 16, 280);
-    const availH = Math.max(wrapH - 16, 320);
+    // Padding safety margin so device borders and shadows don't touch edges
+    const availW = Math.max(wrapW - 24, 180);
+    const availH = Math.max(wrapH - 24, 180);
 
     const scaleW = availW / targetW;
     const scaleH = availH / targetH;
     let scale = Math.min(scaleW, scaleH);
     if (!scale || isNaN(scale) || scale <= 0.05) {
-      scale = isMobile ? 0.48 : 0.62;
+      scale = isDesktop ? 0.65 : 0.48;
     }
 
-    holder.style.transform = `scale(${scale})`;
+    holder.style.transform = `translate(-50%, -50%) scale(${scale})`;
   };
 
   let tmplResizeDebounce = null;
@@ -9254,9 +9714,41 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
       tmplHolder.classList.remove('mode-mobile-holder');
       tmplHolder.classList.remove('mobile-view');
       tmplHolder.classList.add('mode-desktop-holder');
+      
+      const wrap = document.getElementById('tmplStudioViewportWrap');
+      const ws = document.getElementById('tmplStudioWorkspace');
+      const bar = document.getElementById('tmplStoryProgressionBar');
+      const browserBar = document.getElementById('tmplDesktopBrowserBar');
+      const watermarkPill = document.getElementById('tmplPhoneWatermarkPill');
+      const urlText = document.getElementById('tmplDesktopBrowserUrl');
+
+      if (wrap) wrap.classList.add('mode-desktop-wrap');
+      if (ws) ws.classList.add('desktop-preview-mode');
+      if (bar) bar.classList.add('mode-desktop-bar');
+      if (browserBar) browserBar.style.display = 'flex';
+      if (watermarkPill) watermarkPill.style.display = 'none';
       if (tmplIsland) tmplIsland.style.display = 'none';
       if (tmplBottomBar) tmplBottomBar.style.display = 'none';
+
+      // On compact screens, ensure preview is visible when toggling view mode
+      if (window.innerWidth < 992 && ws) {
+        ws.classList.remove('view-controls-mode');
+        ws.classList.add('view-preview-mode');
+        const pBtn = document.getElementById('tmplMobileDockPreviewBtn');
+        const eBtn = document.getElementById('tmplMobileDockEditBtn');
+        if (pBtn) pBtn.classList.add('active');
+        if (eBtn) eBtn.classList.remove('active');
+      }
+
+      const tmplId = window.currentActiveTmplId || 'royal-velvet';
+      if (urlText) {
+        urlText.textContent = 'wishcraft.me/preview/' + tmplId;
+      }
+
       window.updateTmplStudioScale();
+      requestAnimationFrame(() => window.updateTmplStudioScale());
+      setTimeout(() => window.updateTmplStudioScale(), 80);
+      setTimeout(() => window.updateTmplStudioScale(), 250);
     });
 
     tmplDevMobile.addEventListener('click', () => {
@@ -9265,9 +9757,36 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
       tmplHolder.classList.remove('mode-desktop-holder');
       tmplHolder.classList.add('mode-mobile-holder');
       tmplHolder.classList.add('mobile-view');
-      if (tmplIsland) tmplIsland.style.display = 'block';
+
+      const wrap = document.getElementById('tmplStudioViewportWrap');
+      const ws = document.getElementById('tmplStudioWorkspace');
+      const bar = document.getElementById('tmplStoryProgressionBar');
+      const browserBar = document.getElementById('tmplDesktopBrowserBar');
+      const watermarkPill = document.getElementById('tmplPhoneWatermarkPill');
+      const toggle = document.getElementById('tmplShowWatermark');
+
+      if (wrap) wrap.classList.remove('mode-desktop-wrap');
+      if (ws) ws.classList.remove('desktop-preview-mode');
+      if (bar) bar.classList.remove('mode-desktop-bar');
+      if (browserBar) browserBar.style.display = 'none';
+      if (watermarkPill) watermarkPill.style.display = (!toggle || toggle.checked) ? 'block' : 'none';
+      if (tmplIsland) tmplIsland.style.display = 'flex';
       if (tmplBottomBar) tmplBottomBar.style.display = 'block';
+
+      // On compact screens, ensure preview is visible when toggling view mode
+      if (window.innerWidth < 992 && ws) {
+        ws.classList.remove('view-controls-mode');
+        ws.classList.add('view-preview-mode');
+        const pBtn = document.getElementById('tmplMobileDockPreviewBtn');
+        const eBtn = document.getElementById('tmplMobileDockEditBtn');
+        if (pBtn) pBtn.classList.add('active');
+        if (eBtn) eBtn.classList.remove('active');
+      }
+
       window.updateTmplStudioScale();
+      requestAnimationFrame(() => window.updateTmplStudioScale());
+      setTimeout(() => window.updateTmplStudioScale(), 80);
+      setTimeout(() => window.updateTmplStudioScale(), 250);
     });
   }
 
@@ -9868,6 +10387,7 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
         studio.style.display = 'flex';
         studio.classList.add('visible');
       }
+      document.body.classList.add('in-template-studio');
 
       // Configure fields for this template
       window.adaptCustomizerToTemplate(window.currentActiveTmplId);
@@ -10623,6 +11143,7 @@ https://wishcraft-12.netlify.app
         studio.style.display = 'none';
         studio.classList.remove('visible');
       }
+      document.body.classList.remove('in-template-studio');
       const pubBtn = document.getElementById('publishBtn');
       if (pubBtn) pubBtn.style.display = 'none';
       if (hubEl) hubEl.classList.remove('hidden');
@@ -10640,6 +11161,7 @@ https://wishcraft-12.netlify.app
         studio.style.display = 'none';
         studio.classList.remove('visible');
       }
+      document.body.classList.remove('in-template-studio');
       if (workshopEl) workshopEl.classList.remove('visible');
       if (hubEl) hubEl.classList.remove('hidden');
       if (hubBackBtn) hubBackBtn.classList.remove('visible');
@@ -11020,11 +11542,20 @@ https://wishcraft-12.netlify.app
       const bottomBar = document.getElementById('tmplStudioBottomBar');
       const mobileBtn = document.getElementById('tmplDevBtnMobile');
       const desktopBtn = document.getElementById('tmplDevBtnDesktop');
+      const wrap = document.getElementById('tmplStudioViewportWrap');
+      const ws = document.getElementById('tmplStudioWorkspace');
+      const bar = document.getElementById('tmplStoryProgressionBar');
+      const browserBar = document.getElementById('tmplDesktopBrowserBar');
 
       if (holder) {
         holder.classList.remove('mode-desktop-holder');
         holder.classList.add('mode-mobile-holder');
+        holder.classList.add('mobile-view');
       }
+      if (wrap) wrap.classList.remove('mode-desktop-wrap');
+      if (ws) ws.classList.remove('desktop-preview-mode');
+      if (bar) bar.classList.remove('mode-desktop-bar');
+      if (browserBar) browserBar.style.display = 'none';
       if (island) island.style.display = 'flex';
       if (bottomBar) bottomBar.style.display = 'block';
       if (mobileBtn) mobileBtn.classList.add('active');
@@ -11216,6 +11747,20 @@ https://wishcraft-12.netlify.app
       const dropdownOwned = document.getElementById('dropdownOwnedCount');
       if (dropdownOwned) {
         dropdownOwned.textContent = `${ownership.unlockedCount} / ${ownership.totalCount}`;
+      }
+
+      // 2b. Synchronize Studio Topbar User Badge
+      const studioAvatar = document.getElementById('tmplStudioAvatar');
+      const studioUserName = document.getElementById('tmplStudioUserName');
+      const studioUserBadgeTag = document.getElementById('tmplStudioUserBadgeTag');
+      const userNameEl = document.getElementById('userNameText');
+      const currentDisplayName = userNameEl ? userNameEl.textContent.replace(' (Admin)', '').trim() : 'User';
+      if (studioAvatar) studioAvatar.textContent = currentDisplayName.charAt(0).toUpperCase() || 'U';
+      if (studioUserName) studioUserName.textContent = currentDisplayName || 'User';
+      if (studioUserBadgeTag) {
+        if (isAdmin) studioUserBadgeTag.textContent = '👑 Admin';
+        else if (ownership.unlockedCount > 0) studioUserBadgeTag.textContent = '✦ Studio';
+        else studioUserBadgeTag.textContent = 'Free';
       }
 
       // 3. Account Panel Status Card
