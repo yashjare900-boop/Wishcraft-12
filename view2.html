@@ -356,7 +356,7 @@
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
-  import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+  import { getFirestore, doc, getDoc, collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 
   const WishCrypto = {
     b642buf: (str) => Uint8Array.from(atob(str), c => c.charCodeAt(0)),
@@ -679,6 +679,22 @@
       }
     }
 
+    // Fallback: If not found by direct doc ID, check if targetId matches a customSlug field
+    if (!exists || !data) {
+      try {
+        const q = query(collection(db, "published_pages"), where("customSlug", "==", targetId));
+        const qSnap = await getDocs(q);
+        if (!qSnap.empty) {
+          const matchedDoc = qSnap.docs[0];
+          data = matchedDoc.data();
+          exists = true;
+          loadFailed = false;
+        }
+      } catch(qErr) {
+        console.warn("Slug fallback query error:", qErr);
+      }
+    }
+
     if (loadFailed) {
       showErrorState("Unable to load gift. Please check your internet connection or try again.", targetId);
       return;
@@ -746,11 +762,11 @@
     let id = null;
     try {
       const searchParams = new URLSearchParams(window.location.search);
-      id = searchParams.get('id');
+      id = searchParams.get('id') || searchParams.get('site') || searchParams.get('name') || searchParams.get('slug');
       if (!id && window.location.hash) {
         const rawHash = window.location.hash.replace(/^#\??/, '');
         const hashParams = new URLSearchParams(rawHash);
-        id = hashParams.get('id') || rawHash.split('&')[0];
+        id = hashParams.get('id') || hashParams.get('site') || hashParams.get('name') || hashParams.get('slug') || rawHash.split('&')[0];
       }
     } catch(e) {
       console.warn("Could not parse gift ID params:", e);
