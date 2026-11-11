@@ -2940,7 +2940,8 @@
   }
 
   /* ================= TEMPLATE STUDIO DEDICATED VIEW (CUTIEPAGE-STYLE DUAL-PANE) ================= */
-  .template-studio-view {
+  .template-studio-view,
+  .template-studio-view:not(.visible) {
     display: none !important;
   }
   .template-studio-view.visible,
@@ -2952,8 +2953,10 @@
     left: 0 !important;
     width: 100vw !important;
     height: 100vh !important;
+    height: 100dvh !important;
     max-width: 100vw !important;
     max-height: 100vh !important;
+    max-height: 100dvh !important;
     z-index: 99999 !important;
     background: #07060a !important;
     flex-direction: column !important;
@@ -2967,15 +2970,18 @@
     height: 100vh !important;
     max-height: 100vh !important;
   }
+  body.in-template-studio #main-app,
   body.in-template-studio #main-app > .topbar,
   body.in-template-studio #hub,
   body.in-template-studio .hub,
   body.in-template-studio #workshop,
   body.in-template-studio #landingPage,
+  #main-app:has(#templateStudioView.visible),
   #main-app:has(#templateStudioView.visible) > .topbar,
   #main-app:has(#templateStudioView.visible) #hub,
   #main-app:has(#templateStudioView.visible) .hub,
   #main-app:has(#templateStudioView.visible) #workshop,
+  body:has(#templateStudioView.visible) #main-app,
   body:has(#templateStudioView.visible) #main-app > .topbar,
   body:has(#templateStudioView.visible) #hub,
   body:has(#templateStudioView.visible) .hub,
@@ -3772,10 +3778,23 @@
       overflow-x: hidden !important;
       max-width: 100vw !important;
     }
-    .template-studio-view {
+    .template-studio-view:not(.visible) {
+      display: none !important;
+    }
+    .template-studio-view.visible,
+    body.in-template-studio .template-studio-view {
+      display: flex !important;
+      position: fixed !important;
+      inset: 0 !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 100vw !important;
+      height: 100dvh !important;
+      max-height: 100dvh !important;
+      z-index: 99999 !important;
+      overflow-y: auto !important;
       overflow-x: hidden !important;
-      max-width: 100vw !important;
-      min-height: 100vh !important;
+      background: #07060a !important;
     }
     .tmpl-studio-workspace {
       grid-template-columns: 1fr !important;
@@ -4725,6 +4744,7 @@
       </div> <!-- /manualStudioView -->
     </div> <!-- /workshopControlsSection -->
   </div> <!-- /workshop -->
+</div> <!-- /main-app -->
 
   <!-- ================= DEDICATED TEMPLATE STUDIO VIEW (CUTIEPAGE-STYLE DUAL-PANE) ================= -->
   <div class="template-studio-view" id="templateStudioView" style="display: none;">
@@ -9371,26 +9391,26 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
     'velvet-glass': {
       templateId: 'velvet-glass',
       title: 'Liquid Glass // Velvet Memory Realm',
-      recipientName: 'Divya',
+      recipientName: 'Sophia',
       senderName: 'Forever Yours',
       occasion: 'Birthday & Keepsake Premiere',
       tagline: 'An Experience For Someone Special • Forever',
-      estDate: '12 OCT 2011',
-      estSubtitle: 'EST. 12 OCT 2011 • MEMORY VAULT',
+      estDate: '15 OCT 2012',
+      estSubtitle: 'EST. 15 OCT 2012 • MEMORY VAULT',
       vowChapter: 'CHAPTER 03 // VOW',
       vowQuote: 'Having a best friend like you makes the whole journey of life vastly more rich, velvet, and unforgettable.',
-      polaroidCaption: 'Divya Edition',
+      polaroidCaption: 'Velvet Edition',
       polaroidQuote: 'To the coolest, most iconic bestie — the one and only true Diva. ✨👑',
       quote: 'Having a best friend like you makes the whole journey of life vastly more rich, velvet, and unforgettable.',
       heartTitle: 'The Sovereign Keepsake',
       heartQuote: 'You are not just an incredible person in my life; you bring a warmth, laughter, and rare brilliance that makes every single day vastly more colorful.',
       wishMessage: 'Happy Birthday!',
-      targetDateTime: '2011-10-12T13:24:00',
-      birthDay: 12,
+      targetDateTime: '2012-10-15T13:24:00',
+      birthDay: 15,
       birthMonth: 'October',
-      birthYear: 2011,
-      passcode: '121011',
-      passcodeHint: 'Day of Birth (DDMMYY) — 121011',
+      birthYear: 2012,
+      passcode: '151012',
+      passcodeHint: 'Day of Birth (DDMMYY) — 151012',
       scratchGift1Name: 'Luxury Nail & Spa Session',
       scratchGift1Note: 'Full custom manicure, gel extensions & luxury pamper day!',
       scratchGift2Name: 'Designer Lip Gloss & Treat',
@@ -9762,20 +9782,19 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
     const wrapW = rect.width || wrap.clientWidth || (isDesktop ? 960 : 360);
     const wrapH = rect.height || wrap.clientHeight || (isDesktop ? 600 : 540);
 
-    // Padding safety margin so device borders and shadows don't touch edges
-    const availW = Math.max(wrapW - 24, 180);
-    const availH = Math.max(wrapH - 24, 180);
+    // Bounded safety margins so preview never overflows viewport horizontally
+    const maxScreenAvail = Math.max((window.innerWidth || 390) - 20, 160);
+    const availW = Math.min(Math.max(wrapW - 20, 160), maxScreenAvail);
+    const availH = Math.max(wrapH - 16, 160);
 
     const scaleW = availW / targetW;
     const scaleH = availH / targetH;
     let scale = Math.min(scaleW, scaleH);
-    // If on a narrow mobile viewport in desktop mode, ensure scale never overflows screen width
     if (isDesktop && window.innerWidth < 992) {
-      const mobileAvailW = Math.max(window.innerWidth - 32, 280);
-      scale = Math.min(scale, mobileAvailW / targetW);
+      scale = Math.min(scale, maxScreenAvail / targetW);
     }
     if (!scale || isNaN(scale) || scale <= 0.05) {
-      scale = isDesktop ? (window.innerWidth < 992 ? 0.26 : 0.65) : 0.48;
+      scale = isDesktop ? (window.innerWidth < 992 ? 0.24 : 0.65) : 0.46;
     }
 
     holder.style.transform = `translate(-50%, -50%) scale(${scale})`;
@@ -10083,7 +10102,7 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
       if (startDateRow) startDateRow.style.display = (isObsidian || isSapphire || isVelvetGlass) ? 'flex' : 'none';
 
       if (isObsidian || isSapphire || isVelvetGlass) {
-        let initialVal = preset.startDate || preset.targetDateTime || '2011-10-12T13:24:00';
+        let initialVal = preset.startDate || preset.targetDateTime || (isVelvetGlass ? '2012-10-15T13:24:00' : '2011-07-12T00:00:00');
         if (typeof window.populateDatePickerFromIso === 'function') {
           window.populateDatePickerFromIso(initialVal, isSapphire || isVelvetGlass);
         }
@@ -10092,11 +10111,11 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
         if (passInp) {
           passInp.maxLength = 6;
           passInp.minLength = 6;
-          passInp.placeholder = isVelvetGlass ? '121011' : (isSapphire ? '120711' : '290623');
-          passInp.value = preset.passcode || '121011';
+          passInp.placeholder = isVelvetGlass ? '151012' : (isSapphire ? '120711' : '290623');
+          passInp.value = preset.passcode || (isVelvetGlass ? '151012' : (isSapphire ? '120711' : '290623'));
         }
         if (hintInp) {
-          hintInp.value = preset.passcodeHint || preset.hint || 'Day of Birth (DDMMYY) — 121011';
+          hintInp.value = preset.passcodeHint || preset.hint || (isVelvetGlass ? 'Day of Birth (DDMMYY) — 151012' : (isSapphire ? 'Day of Birth (DDMMYY) — 120711' : 'The date it all started'));
         }
       } else if (isRoyal) {
         if (passLabel) passLabel.textContent = 'Secret Vault Passcode';
