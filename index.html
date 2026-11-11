@@ -2940,7 +2940,7 @@
 
   /* ================= TEMPLATE STUDIO DEDICATED VIEW (CUTIEPAGE-STYLE DUAL-PANE) ================= */
   .template-studio-view {
-    display: none;
+    display: none !important;
     flex-direction: column;
     width: 100%;
     background: #07060a;
@@ -2948,25 +2948,23 @@
     position: relative;
     color: #fff;
   }
-  .template-studio-view.visible {
+  .template-studio-view.visible,
+  body.in-template-studio .template-studio-view {
     display: flex !important;
   }
-  /* Ensure the hub and main-app topbar are completely hidden when Template Studio is open */
-  #main-app:has(#templateStudioView.visible) > .topbar,
-  #main-app:has(#templateStudioView.visible) #hub,
-  #main-app:has(#templateStudioView.visible) .hub,
-  #main-app:has(#templateStudioView[style*="display: flex"]) > .topbar,
-  #main-app:has(#templateStudioView[style*="display: flex"]) #hub,
-  #main-app:has(#templateStudioView[style*="display: flex"]) .hub,
-  #main-app:has(#templateStudioView:not([style*="display: none"]):not([style*="display:none"])) > .topbar,
-  #main-app:has(#templateStudioView:not([style*="display: none"]):not([style*="display:none"])) #hub,
-  #main-app:has(#templateStudioView:not([style*="display: none"]):not([style*="display:none"])) .hub,
+  /* Ensure the hub, workshop, and main-app topbar are completely hidden when Template Studio is open */
   body.in-template-studio #main-app > .topbar,
   body.in-template-studio #hub,
   body.in-template-studio .hub,
+  body.in-template-studio #workshop,
+  #main-app:has(#templateStudioView.visible) > .topbar,
+  #main-app:has(#templateStudioView.visible) #hub,
+  #main-app:has(#templateStudioView.visible) .hub,
+  #main-app:has(#templateStudioView.visible) #workshop,
   body:has(#templateStudioView.visible) #main-app > .topbar,
   body:has(#templateStudioView.visible) #hub,
-  body:has(#templateStudioView.visible) .hub {
+  body:has(#templateStudioView.visible) .hub,
+  body:has(#templateStudioView.visible) #workshop {
     display: none !important;
   }
 
@@ -3162,12 +3160,17 @@
     transition: grid-template-columns 0.3s ease;
   }
   @media (min-width: 992px) {
+    html.in-template-studio,
     body.in-template-studio {
       overflow: hidden !important;
       height: 100vh !important;
       max-height: 100vh !important;
     }
-    .template-studio-view {
+    .template-studio-view:not(.visible) {
+      display: none !important;
+    }
+    body.in-template-studio .template-studio-view,
+    .template-studio-view.visible {
       height: 100vh !important;
       max-height: 100vh !important;
       overflow: hidden !important;
@@ -4709,7 +4712,7 @@
   </div> <!-- /workshop -->
 
   <!-- ================= DEDICATED TEMPLATE STUDIO VIEW (CUTIEPAGE-STYLE DUAL-PANE) ================= -->
-  <div class="template-studio-view" id="templateStudioView">
+  <div class="template-studio-view" id="templateStudioView" style="display: none;">
     <!-- Studio Topbar -->
     <div class="tmpl-studio-topbar">
       <div class="tmpl-studio-left">
@@ -6279,6 +6282,8 @@ we are always connected by the heart.">
       studio.style.display = 'none';
       studio.classList.remove('visible');
     }
+    document.body.classList.remove('in-template-studio');
+    document.documentElement.classList.remove('in-template-studio');
     hubBackBtn.classList.remove('visible');
     aiStepIndicator.style.display = 'none';
     const pubBtn = document.getElementById('publishBtn');
@@ -10310,8 +10315,8 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
       const mainAppEl = document.getElementById('main-app');
       if (landingEl) landingEl.classList.add('hidden');
       if (mainAppEl) mainAppEl.classList.remove('app-hidden');
-      document.documentElement.style.overflow = "auto";
-      document.body.style.overflow = "auto";
+      document.documentElement.style.overflow = "";
+      document.body.style.overflow = "";
 
       // Hide hub and workshop
       const hEl = document.getElementById('hub') || hubEl;
@@ -10328,6 +10333,7 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
         studio.classList.add('visible');
       }
       document.body.classList.add('in-template-studio');
+      document.documentElement.classList.add('in-template-studio');
 
       // Configure fields for this template
       window.adaptCustomizerToTemplate(window.currentActiveTmplId);
@@ -11070,6 +11076,7 @@ https://wishcraft-12.netlify.app
         studio.classList.remove('visible');
       }
       document.body.classList.remove('in-template-studio');
+      document.documentElement.classList.remove('in-template-studio');
       const pubBtn = document.getElementById('publishBtn');
       if (pubBtn) pubBtn.style.display = 'none';
       const hEl = document.getElementById('hub') || hubEl;
@@ -11092,6 +11099,7 @@ https://wishcraft-12.netlify.app
         studio.classList.remove('visible');
       }
       document.body.classList.remove('in-template-studio');
+      document.documentElement.classList.remove('in-template-studio');
       if (workshopEl) workshopEl.classList.remove('visible');
       const hEl = document.getElementById('hub') || hubEl;
       if (hEl) {
