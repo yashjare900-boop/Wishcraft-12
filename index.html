@@ -3749,42 +3749,6 @@
     transition: all 0.25s ease;
   }
 
-  /* Mobile Switcher Dock (< 992px) */
-  .tmpl-mobile-switcher-dock {
-    display: none;
-    position: fixed;
-    bottom: 16px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 1050;
-    background: rgba(18, 14, 25, 0.94);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(212, 175, 106, 0.35);
-    border-radius: 99px;
-    padding: 4px;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.7);
-    gap: 4px;
-  }
-  .mobile-dock-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 9px 18px;
-    border-radius: 99px;
-    border: none;
-    background: transparent;
-    color: var(--cream-dim, #aaa);
-    font-size: 12.5px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
-  .mobile-dock-btn.active {
-    background: var(--gold, #d4af6a);
-    color: #0b0c10;
-    box-shadow: 0 2px 10px rgba(212, 175, 106, 0.35);
-  }
   @media (max-width: 991px) {
     html, body {
       overflow-x: hidden !important;
@@ -3799,17 +3763,16 @@
       grid-template-columns: 1fr !important;
       width: 100% !important;
       max-width: 100vw !important;
-      padding: 10px 10px 90px !important;
+      padding: 10px 10px 40px !important;
       box-sizing: border-box !important;
       overflow-x: hidden !important;
-    }
-    .tmpl-mobile-switcher-dock {
-      display: flex !important;
+      gap: 20px !important;
     }
     .tmpl-studio-controls-col {
       width: 100% !important;
       max-width: 100% !important;
       box-sizing: border-box !important;
+      order: 2 !important;
     }
     .tmpl-studio-preview-col {
       width: 100% !important;
@@ -3820,6 +3783,7 @@
       margin: 0 !important;
       padding: 0 !important;
       box-sizing: border-box !important;
+      order: 1 !important;
     }
     .tmpl-studio-preview-sticky {
       width: 100% !important;
@@ -3830,18 +3794,12 @@
     .tmpl-studio-viewport-wrap {
       width: 100% !important;
       max-width: 100vw !important;
-      height: calc(100vh - 180px) !important;
-      min-height: 400px !important;
-      max-height: 640px !important;
+      height: 480px !important;
+      min-height: 380px !important;
+      max-height: 540px !important;
       overflow: hidden !important;
       position: relative !important;
       box-sizing: border-box !important;
-    }
-    .tmpl-studio-workspace.view-preview-mode .tmpl-studio-controls-col {
-      display: none !important;
-    }
-    .tmpl-studio-workspace.view-controls-mode .tmpl-studio-preview-col {
-      display: none !important;
     }
   }
   .tmpl-studio-customizer-section {
@@ -5212,18 +5170,6 @@ we are always connected by the heart.">
           </div>
         </div>
       </div>
-    </div>
-
-    <!-- Mobile Switcher Floating Dock (< 992px) -->
-    <div class="tmpl-mobile-switcher-dock" id="tmplMobileSwitcherDock">
-      <button type="button" class="mobile-dock-btn active" id="tmplMobileDockEditBtn">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-        <span>Edit Content</span>
-      </button>
-      <button type="button" class="mobile-dock-btn" id="tmplMobileDockPreviewBtn">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-        <span>Live Preview</span>
-      </button>
     </div>
   </div>
 
@@ -9740,16 +9686,6 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
       if (tmplIsland) tmplIsland.style.display = 'none';
       if (tmplBottomBar) tmplBottomBar.style.display = 'none';
 
-      // On compact screens, ensure preview is visible when toggling view mode
-      if (window.innerWidth < 992 && ws) {
-        ws.classList.remove('view-controls-mode');
-        ws.classList.add('view-preview-mode');
-        const pBtn = document.getElementById('tmplMobileDockPreviewBtn');
-        const eBtn = document.getElementById('tmplMobileDockEditBtn');
-        if (pBtn) pBtn.classList.add('active');
-        if (eBtn) eBtn.classList.remove('active');
-      }
-
       const tmplId = window.currentActiveTmplId || 'royal-velvet';
       if (urlText) {
         urlText.textContent = 'wishcraft.me/preview/' + tmplId;
@@ -9782,16 +9718,6 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
       if (watermarkPill) watermarkPill.style.display = (!toggle || toggle.checked) ? 'block' : 'none';
       if (tmplIsland) tmplIsland.style.display = 'flex';
       if (tmplBottomBar) tmplBottomBar.style.display = 'block';
-
-      // On compact screens, ensure preview is visible when toggling view mode
-      if (window.innerWidth < 992 && ws) {
-        ws.classList.remove('view-controls-mode');
-        ws.classList.add('view-preview-mode');
-        const pBtn = document.getElementById('tmplMobileDockPreviewBtn');
-        const eBtn = document.getElementById('tmplMobileDockEditBtn');
-        if (pBtn) pBtn.classList.add('active');
-        if (eBtn) eBtn.classList.remove('active');
-      }
 
       window.updateTmplStudioScale();
       requestAnimationFrame(() => window.updateTmplStudioScale());
@@ -10429,20 +10355,10 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
         window.updateTmplStudioScale();
       }, 250);
 
-      // Scroll positioning or prompt purchase if non-subscribed tried to customize directly
-      if (autoScrollDown) {
-        if (!window.isUserSubscribed(window.currentActiveTmplId)) {
-          window.openTemplatePurchaseModal(window.currentActiveTmplId);
-        }
-        setTimeout(() => {
-          const customizerSec = document.getElementById('tmplStudioCustomizerSection');
-          if (customizerSec) {
-            customizerSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-        }, 150);
-      } else {
-        window.scrollTo({ top: 0, behavior: 'instant' });
+      if (autoScrollDown && !window.isUserSubscribed(window.currentActiveTmplId)) {
+        window.openTemplatePurchaseModal(window.currentActiveTmplId);
       }
+      window.scrollTo({ top: 0, behavior: 'instant' });
     } catch (err) {
       console.error("Error opening template studio:", err);
     }
@@ -10918,10 +10834,6 @@ https://wishcraft-12.netlify.app
   if (receiptStartPersonalizingBtn) {
     receiptStartPersonalizingBtn.addEventListener('click', () => {
       window.closeOrderReceipt();
-      const customizerSec = document.getElementById('tmplStudioCustomizerSection');
-      if (customizerSec) {
-        customizerSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
     });
   }
   const receiptDownloadTxtBtn = document.getElementById('receiptDownloadTxtBtn');
@@ -11461,32 +11373,6 @@ https://wishcraft-12.netlify.app
     window.buildStoryDashes(9);
   })();
 
-  // 3. MOBILE DOCK SWITCHER — Edit Content / Live Preview toggle
-  (function initMobileDock() {
-    const editBtn = document.getElementById('tmplMobileDockEditBtn');
-    const previewBtn = document.getElementById('tmplMobileDockPreviewBtn');
-    const workspace = document.getElementById('tmplStudioWorkspace');
-    if (!editBtn || !previewBtn || !workspace) return;
-
-    editBtn.addEventListener('click', () => {
-      editBtn.classList.add('active');
-      previewBtn.classList.remove('active');
-      workspace.classList.remove('view-preview-mode');
-      workspace.classList.add('view-controls-mode');
-    });
-
-    previewBtn.addEventListener('click', () => {
-      previewBtn.classList.add('active');
-      editBtn.classList.remove('active');
-      workspace.classList.remove('view-controls-mode');
-      workspace.classList.add('view-preview-mode');
-      // Re-scale the preview after showing it
-      setTimeout(() => window.updateTmplStudioScale(), 50);
-    });
-
-    // Default to controls-mode on mobile
-    workspace.classList.add('view-controls-mode');
-  })();
 
   // 4. AUTO-SAVE INDICATOR — Debounced localStorage draft saving
   (function initAutoSave() {
