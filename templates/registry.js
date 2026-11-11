@@ -45,6 +45,7 @@
     if (c.includes('fare') || c.includes('goodbye') || c.includes('retire') || c.includes('leave')) return 'farewell';
     if (c.includes('fun') || c.includes('humor') || c.includes('roast') || c.includes('joke')) return 'funny';
     if (c.includes('celeb') || c.includes('congrat') || c.includes('promot') || c.includes('grad') || c.includes('fest') || c.includes('milestone')) return 'celebration';
+    if (c.includes('family') || c.includes('sister') || c.includes('brother') || c.includes('parent') || c.includes('sibling')) return 'celebration';
     return 'birthday';
   }
 
