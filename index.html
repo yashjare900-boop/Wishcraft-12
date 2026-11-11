@@ -97,6 +97,10 @@
 <!-- WishCraft Template Injection Engine -->
 <script src="templates/registry.js"></script>
 
+<!-- WishCraft Creator Studio & Marketplace Platform -->
+<link rel="stylesheet" href="creator-studio-marketplace.css">
+<script src="creator-studio-marketplace.js"></script>
+
 
 <style>
   :root{
@@ -2747,6 +2751,7 @@
   <nav class="l-nav">
     <div class="l-nav-brand">Wish<span class="dot">Craft</span></div>
     <div class="l-nav-actions">
+      <button class="l-btn-ghost" id="landingCreatorStudioBtn" style="color:var(--gold); font-weight:700;">🎨 Creator Studio (Earn 80%)</button>
       <button class="l-btn-ghost" id="navLoginBtn">Log in</button>
       <button class="l-btn-outline" id="navSignupBtn">Sign Up</button>
     </div>
@@ -2869,6 +2874,9 @@
     </div>
     <div class="topbar-right">
       <!-- AUTH UI -->
+      <button class="ghost-btn" id="topbarCreatorStudioBtn" style="padding: 7px 14px; font-size:12px; font-weight:700; color:var(--gold); border-color:var(--gold-dim); display:inline-flex; align-items:center; gap:6px;">
+        <span>🎨 Creator Studio</span>
+      </button>
       <button class="ghost-btn" id="topbarLoginBtn" style="padding: 7px 12px; font-size:12px; display:none;">Log In / Sign Up</button>
       
       <div id="userProfile" style="display:none; align-items:center; gap:14px;">
@@ -2884,6 +2892,7 @@
           </button>
           
           <div class="profile-dropdown" id="profileDropdown">
+            <div class="dropdown-item" id="menuCreatorStudio" style="color:var(--gold); font-weight:700;">🎨 Creator Studio & Earnings (80%)</div>
             <div class="dropdown-item" id="menuAccount">👤 Account Info</div>
             <div class="dropdown-item" id="menuMyWishes" style="color: var(--gold);">✨ My Wishes Dashboard</div>
             <div class="dropdown-item" id="menuSettings">⚙️ Settings</div>
@@ -4350,6 +4359,23 @@
 
   // 3. Bind Menu Items
   document.getElementById('menuAccount').addEventListener('click', () => openPanel('accountPanel'));
+
+  // Wire Creator Studio & Marketplace Navigation
+  const bindCreatorNav = (id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.addEventListener('click', () => {
+        if (typeof window.closeTemplatesModal === 'function') window.closeTemplatesModal();
+        if (typeof window.openCreatorDashboard === 'function') {
+          window.openCreatorDashboard();
+        }
+      });
+    }
+  };
+  bindCreatorNav('landingCreatorStudioBtn');
+  bindCreatorNav('topbarCreatorStudioBtn');
+  bindCreatorNav('menuCreatorStudio');
+  bindCreatorNav('openCreatorFromGalleryBtn');
   document.getElementById('menuSettings').addEventListener('click', () => openPanel('settingsPanel'));
   document.getElementById('menuContact').addEventListener('click', () => openPanel('contactPanel'));
   document.getElementById('menuAbout').addEventListener('click', () => openPanel('aboutPanel'));
