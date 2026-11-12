@@ -4251,9 +4251,10 @@
               </div>
             </div>
             <div class="dropdown-item" id="menuAccount">👤 Account & Billing</div>
-            <div class="dropdown-item" id="menuOwnedTemplates" style="color: #4ECDC4;">👑 Owned Templates</div>
-            <div class="dropdown-item" id="menuReceiptsHistory" style="color: var(--gold);">🧾 Purchases & Verifications</div>
-            <div class="dropdown-item" id="menuMyWishes" style="color: var(--gold);">✨ My Wishes Dashboard</div>
+            <div class="dropdown-item" id="menuAdminDesk" style="display:none;">👑 Admin Desk (Verify UTRs)</div>
+            <div class="dropdown-item" id="menuOwnedTemplates">👑 Owned Templates</div>
+            <div class="dropdown-item" id="menuReceiptsHistory">🧾 Purchases & Receipts</div>
+            <div class="dropdown-item" id="menuMyWishes">✨ My Wishes Dashboard</div>
             <div class="dropdown-item" id="menuSettings">⚙️ Settings</div>
             <div class="dropdown-item" id="menuContact">✉️ Contact Support</div>
             
@@ -5907,7 +5908,7 @@ we are always connected by the heart.">
             <div class="plan-card-body">
               <div class="plan-card-title-row">
                 <span class="plan-card-name">1 Template</span>
-                <span class="plan-card-price" id="planCardSinglePrice">₹99</span>
+                <span class="plan-card-price" id="planCardSinglePrice">₹149</span>
               </div>
               <p class="plan-card-sub">Includes 7 Days Active Live Link. Extend anytime for ₹20 / +7 days.</p>
             </div>
@@ -6441,6 +6442,15 @@ we are always connected by the heart.">
 
   // 3. Bind Menu Items
   
+  const menuAdminDesk = document.getElementById('menuAdminDesk');
+  if (menuAdminDesk) {
+    menuAdminDesk.addEventListener('click', () => {
+      const drop = document.getElementById('profileDropdown');
+      if (drop) drop.classList.remove('show');
+      if (typeof window.openAdminDesk === 'function') window.openAdminDesk();
+    });
+  }
+
   const menuOwnedTemplates = document.getElementById('menuOwnedTemplates');
   if (menuOwnedTemplates) {
     menuOwnedTemplates.addEventListener('click', () => {
@@ -11179,7 +11189,9 @@ const modal = document.getElementById('tmplPurchaseModal');
     const activeTmpl = (window.currentCheckoutOrder && window.currentCheckoutOrder.tmplId) || window.currentActiveTmplId || 'royal-velvet';
     const meta = (typeof TEMPLATE_METADATA !== 'undefined' && TEMPLATE_METADATA[activeTmpl]) ? TEMPLATE_METADATA[activeTmpl] : { title: 'Royal Velvet Premiere' };
 
-    const singleTemplatePrice = (typeof window.getTemplatePrice === 'function') ? window.getTemplatePrice(activeTmpl) : ((activeTmpl === 'velvet-glass') ? 149 : 99);
+    const singleTemplatePrice = (window.currentCheckoutOrder && typeof window.currentCheckoutOrder.amount === 'number' && window.currentCheckoutOrder.type === 'single_pass')
+      ? window.currentCheckoutOrder.amount
+      : ((typeof window.getTemplatePrice === 'function') ? window.getTemplatePrice(activeTmpl) : (activeTmpl === 'velvet-glass' ? 149 : 99));
     const singlePriceSpan = document.getElementById('planCardSinglePrice') || (singleCard ? singleCard.querySelector('.plan-card-price') : null);
     if (singlePriceSpan) singlePriceSpan.textContent = '₹' + singleTemplatePrice;
 
@@ -11264,6 +11276,42 @@ const modal = document.getElementById('tmplPurchaseModal');
   };
 
   
+  // Scoped Purchase History Provider (combines UID scope, global cache, and pending queue)
+  window.getScopedPurchaseHistory = function() {
+    const user = (typeof auth !== 'undefined' && auth) ? auth.currentUser : null;
+    const uid = user ? user.uid : (window._currentAuthUid || null);
+    const email = user ? (user.email || '').toLowerCase() : (window.currentUserEmail || '').toLowerCase();
+
+    const list = [];
+    const seenUtrs = new Set();
+    const seenTxIds = new Set();
+
+    function addRecord(item) {
+      if (!item) return;
+      const cleanUtr = (item.utr || '').trim();
+      const cleanId = (item.txId || item.id || '').trim();
+      if (cleanUtr && seenUtrs.has(cleanUtr)) return;
+      if (cleanId && seenTxIds.has(cleanId)) return;
+      if (cleanUtr) seenUtrs.add(cleanUtr);
+      if (cleanId) seenTxIds.add(cleanId);
+      list.push(item);
+    }
+
+    if (uid) {
+      try {
+        const userScoped = JSON.parse(localStorage.getItem(`wishcraft_purchase_history_${uid}`) || '[]');
+        if (Array.isArray(userScoped)) userScoped.forEach(addRecord);
+      } catch(e) {}
+    }
+
+    try {
+      const globalHist = JSON.parse(localStorage.getItem('wishcraft_purchase_history') || '[]');
+      if (Array.isArray(globalHist)) globalHist.forEach(addRecord);
+    } catch(e) {}
+
+    return list;
+  };
+
   window.openOwnedTemplatesPanel = function() {
     const p = document.getElementById('ownedTemplatesPanel');
     const container = document.getElementById('ownedTemplatesListModal');
@@ -11280,38 +11328,44 @@ const modal = document.getElementById('tmplPurchaseModal');
     const ownership = (typeof window.getUserOwnedTemplates === 'function') ? window.getUserOwnedTemplates() : { owned: [] };
     const ownedIds = ownership.owned || [];
 
-    if (ownedIds.length === 0) {
-      container.innerHTML = '<div style="grid-column: 1/-1; text-align:center; padding:30px 10px; color:var(--cream-dim); font-size:13px;">No templates owned yet.<br><span style="font-size:11.5px; opacity:0.7;">Select a template from the gallery to unlock lifetime access!</span></div>';
+    const ownedList = allTemplates.filter(t => {
+      const isSub = (typeof window.isUserSubscribed === 'function') ? window.isUserSubscribed(t.id) : false;
+      return isSub || ownedIds.includes(t.id) || ownership.isAllUnlocked;
+    });
+
+    if (ownedList.length === 0) {
+      container.innerHTML = '<div style="grid-column: 1/-1; text-align:center; padding:36px 12px; color:var(--cream-dim); font-size:13px; background:rgba(255,255,255,0.02); border-radius:14px; border:1px dashed rgba(255,255,255,0.1);"><div style="font-size:26px; margin-bottom:8px;">💎</div><strong style="color:#fff; display:block; margin-bottom:4px;">No Masterpiece Passes Owned Yet</strong><span style="font-size:12px; opacity:0.75;">Select any template from the gallery to unlock lifetime access & zero watermarks.</span></div>';
     } else {
       container.innerHTML = '';
-      allTemplates.forEach(t => {
-        const isOwned = ownedIds.includes(t.id) || ownership.isAllUnlocked;
-        if (isOwned) {
-          const card = document.createElement('div');
-          card.style.cssText = 'background:rgba(255,255,255,0.03); border:1px solid rgba(212,175,106,0.3); border-radius:14px; padding:16px; display:flex; flex-direction:column; justify-content:space-between; gap:12px;';
-          card.innerHTML = `
-            <div style="display:flex; align-items:center; gap:10px;">
-              <span style="font-size:22px;">${t.icon}</span>
-              <div>
-                <strong style="color:#fff; font-size:13.5px; display:block;">${t.name}</strong>
-                <span style="font-size:10.5px; color:#4ECDC4; font-weight:700;">✓ Lifetime Pass Unlocked</span>
-              </div>
+      ownedList.forEach(t => {
+        const card = document.createElement('div');
+        card.style.cssText = 'background:rgba(255,255,255,0.03); border:1px solid rgba(212,175,106,0.25); border-radius:14px; padding:16px; display:flex; flex-direction:column; justify-content:space-between; gap:12px;';
+        card.innerHTML = `
+          <div style="display:flex; align-items:center; gap:12px;">
+            <span style="font-size:24px;">${t.icon}</span>
+            <div>
+              <strong style="color:#fff; font-size:13.5px; display:block;">${t.name}</strong>
+              <span style="font-size:11px; color:var(--cream-dim); display:inline-block; margin-top:2px;">✦ Lifetime Ownership Active</span>
             </div>
-            <button class="generate-btn" style="width:100%; padding:8px 12px; font-size:12px; margin:0;" onclick="window.closeOwnedTemplatesPanel(); if(window.selectTemplate) window.selectTemplate('${t.id}');">
-              Open Template Studio
-            </button>
-          `;
-          container.appendChild(card);
-        }
+          </div>
+          <button class="generate-btn" style="width:100%; padding:9px 12px; font-size:12px; margin:0;" onclick="window.closeOwnedTemplatesPanel(); if(window.selectTemplate) window.selectTemplate('${t.id}');">
+            Open Template Studio
+          </button>
+        `;
+        container.appendChild(card);
       });
     }
 
     p.style.display = 'flex';
+    requestAnimationFrame(() => p.classList.add('show'));
   };
 
   window.closeOwnedTemplatesPanel = function() {
     const p = document.getElementById('ownedTemplatesPanel');
-    if (p) p.style.display = 'none';
+    if (p) {
+      p.classList.remove('show');
+      setTimeout(() => { if (!p.classList.contains('show')) p.style.display = 'none'; }, 260);
+    }
   };
 
   window.openReceiptsHistoryPanel = function() {
@@ -11321,25 +11375,42 @@ const modal = document.getElementById('tmplPurchaseModal');
 
     let history = [];
     try {
-      history = (typeof window.getScopedPurchaseHistory === 'function')
-        ? window.getScopedPurchaseHistory()
-        : JSON.parse(localStorage.getItem('wishcraft_purchase_history') || '[]');
+      history = window.getScopedPurchaseHistory();
     } catch(e) { history = []; }
 
     const pendings = (typeof window.getPendingVerificationTmpls === 'function') ? window.getPendingVerificationTmpls() : {};
+    
+    // Synthesize pending verifications if not already present
+    const existingUtrs = new Set(history.map(tx => (tx.utr || '').trim()));
+    Object.keys(pendings).forEach(tmpl => {
+      const pInfo = pendings[tmpl];
+      const pUtr = (pInfo.utr || '').trim();
+      if (pUtr && !existingUtrs.has(pUtr)) {
+        history.unshift({
+          txId: 'PENDING-' + tmpl,
+          title: (typeof TEMPLATE_METADATA !== 'undefined' && TEMPLATE_METADATA[tmpl] ? TEMPLATE_METADATA[tmpl].title : tmpl) + ' (Pass)',
+          amount: (typeof window.getTemplatePrice === 'function' ? window.getTemplatePrice(tmpl) : 99),
+          utr: pUtr,
+          paymentMethod: 'Direct UPI QR',
+          date: pInfo.submittedAt ? new Date(pInfo.submittedAt).toLocaleDateString('en-IN') : 'Recent',
+          status: 'PENDING_VERIFICATION'
+        });
+        existingUtrs.add(pUtr);
+      }
+    });
 
-    if (history.length === 0 && Object.keys(pendings).length === 0) {
-      container.innerHTML = '<div style="text-align:center; padding:30px 10px; color:var(--cream-dim); font-size:13px;">No transactions recorded yet.<br><span style="font-size:11.5px; opacity:0.7;">Your payment receipts and UTR verifications will appear here.</span></div>';
+    if (history.length === 0) {
+      container.innerHTML = '<div style="text-align:center; padding:36px 12px; color:var(--cream-dim); font-size:13px; background:rgba(255,255,255,0.02); border-radius:14px; border:1px dashed rgba(255,255,255,0.1);"><div style="font-size:26px; margin-bottom:8px;">🧾</div><strong style="color:#fff; display:block; margin-bottom:4px;">No Transactions Recorded Yet</strong><span style="font-size:12px; opacity:0.75;">When you purchase passes or submit UTR references, your official invoice receipts will appear here.</span></div>';
     } else {
       container.innerHTML = '';
       history.forEach(tx => {
         const isCompleted = tx.status === 'COMPLETED' || tx.status === 'completed';
         const card = document.createElement('div');
-        card.style.cssText = 'background:rgba(255,255,255,0.03); border:1px solid ' + (isCompleted ? 'rgba(78,205,196,0.3)' : 'rgba(212,175,106,0.35)') + '; border-radius:12px; padding:14px 16px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;';
+        card.style.cssText = 'background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.1); border-radius:12px; padding:14px 16px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;';
         
         const badge = isCompleted
-          ? '<span style="font-size:10.5px; padding:3px 10px; border-radius:20px; background:rgba(78,205,196,0.15); border:1px solid rgba(78,205,196,0.4); color:#4ECDC4; font-weight:700;">✓ Confirmed & Active</span>'
-          : '<span style="font-size:10.5px; padding:3px 10px; border-radius:20px; background:rgba(212,175,106,0.15); border:1px solid rgba(212,175,106,0.4); color:var(--gold); font-weight:700;">⏳ Waiting for Verification</span>';
+          ? '<span style="font-size:10.5px; padding:3px 10px; border-radius:12px; background:rgba(255,255,255,0.06); border:1px solid rgba(212,175,106,0.3); color:#fff; font-weight:600;">✓ Confirmed Pass</span>'
+          : '<span style="font-size:10.5px; padding:3px 10px; border-radius:12px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.15); color:var(--cream-dim); font-weight:600;">⏳ Verification Pending</span>';
 
         card.innerHTML = `
           <div style="flex:1; min-width:200px;">
@@ -11348,12 +11419,12 @@ const modal = document.getElementById('tmplPurchaseModal');
               ${badge}
             </div>
             <div style="font-size:11.5px; color:var(--cream-dim); margin-top:4px;">
-              Ref/UTR: <span style="font-family:var(--mono); color:var(--gold);">${tx.utr || 'N/A'}</span> • ${tx.date || 'Recent'}
+              Ref/UTR: <span style="font-family:var(--mono); color:var(--gold); font-weight:600;">${tx.utr || 'N/A'}</span> • ${tx.date || 'Recent'}
             </div>
-            <div style="font-size:11px; color:#aaa; margin-top:2px;">Amount: ₹${tx.amount} • Method: ${tx.paymentMethod || 'UPI'}</div>
+            <div style="font-size:11px; color:#888; margin-top:2px;">Amount: ₹${tx.amount} • Method: ${tx.paymentMethod || 'UPI'}</div>
           </div>
           <div>
-            ${isCompleted ? `<button type="button" class="dash-btn" style="padding:6px 12px; font-size:11.5px;" onclick="window.lastCompletedReceipt = ${JSON.stringify(tx).replace(/"/g, '&quot;')}; window.downloadPurchaseReceiptTxt();">📥 Download Invoice</button>` : `<span style="font-size:11px; color:var(--cream-dim); font-style:italic;">Admin is verifying deposit</span>`}
+            ${isCompleted ? `<button type="button" class="dash-btn" style="padding:6px 12px; font-size:11.5px; border-color:rgba(212,175,106,0.35); color:var(--gold);" onclick="window.lastCompletedReceipt = ${JSON.stringify(tx).replace(/"/g, '&quot;')}; window.downloadPurchaseReceiptTxt();">📥 Download Invoice</button>` : `<span style="font-size:11px; color:var(--cream-dim); font-style:italic;">Admin verifying deposit</span>`}
           </div>
         `;
         container.appendChild(card);
@@ -11361,11 +11432,15 @@ const modal = document.getElementById('tmplPurchaseModal');
     }
 
     p.style.display = 'flex';
+    requestAnimationFrame(() => p.classList.add('show'));
   };
 
   window.closeReceiptsHistoryPanel = function() {
     const p = document.getElementById('receiptsHistoryPanel');
-    if (p) p.style.display = 'none';
+    if (p) {
+      p.classList.remove('show');
+      setTimeout(() => { if (!p.classList.contains('show')) p.style.display = 'none'; }, 260);
+    }
   };
   
   window.openWishcraftCheckout = function(opts) {
@@ -11752,6 +11827,7 @@ https://wishcraft-12.netlify.app
   const verifyUpiPaymentBtn = document.getElementById('verifyUpiPaymentBtn');
   if (verifyUpiPaymentBtn) {
     verifyUpiPaymentBtn.addEventListener('click', async () => {
+      if (verifyUpiPaymentBtn.dataset.submitting === 'true') return;
       const emailInput = document.getElementById('checkoutCustomerEmail');
       const emailVal = emailInput ? emailInput.value.trim() : '';
 
@@ -11796,6 +11872,7 @@ https://wishcraft-12.netlify.app
         return;
       }
 
+      verifyUpiPaymentBtn.dataset.submitting = 'true';
       verifyUpiPaymentBtn.innerHTML = '<span>⏳</span><span>Submitting for Verification...</span>';
       verifyUpiPaymentBtn.disabled = true;
 
@@ -11803,6 +11880,7 @@ https://wishcraft-12.netlify.app
       const targetTmpl = order.tmplId || window.currentActiveTmplId || 'royal-velvet';
 
       setTimeout(async () => {
+        verifyUpiPaymentBtn.dataset.submitting = 'false';
         verifyUpiPaymentBtn.innerHTML = '<span>Verify & Submit UTR</span>';
         verifyUpiPaymentBtn.disabled = false;
 
@@ -13068,6 +13146,7 @@ https://wishcraft-12.netlify.app
         if (tBadge) tBadge.style.display = 'none';
 
         if (document.getElementById('adminPanel')) document.getElementById('adminPanel').style.display = isAdmin ? 'block' : 'none';
+        if (document.getElementById('menuAdminDesk')) document.getElementById('menuAdminDesk').style.display = isAdmin ? 'block' : 'none';
         if (document.getElementById('adminContactView')) document.getElementById('adminContactView').style.display = isAdmin ? 'block' : 'none';
         if (document.getElementById('userContactView')) document.getElementById('userContactView').style.display = isAdmin ? 'none' : 'block';
 
@@ -13275,10 +13354,15 @@ https://wishcraft-12.netlify.app
           const snap = await getDocs(q);
           snap.docs.forEach(d => {
             const data = d.data();
-            if (data.status === 'pending' || data.status === 'PENDING_VERIFICATION') {
+            const txStatus = data.status || '';
+            if (txStatus === 'pending' || txStatus === 'PENDING_VERIFICATION') {
+              const cleanUtr = (data.utr || '').trim();
+              const cleanId = (d.id || data.txId || '').trim();
+              if (cleanUtr && seenUtrs.has(cleanUtr)) return; // Strictly deduplicate repeated submissions!
+              if (cleanId && seenTxIds.has(cleanId)) return;
+              if (cleanUtr) seenUtrs.add(cleanUtr);
+              if (cleanId) seenTxIds.add(cleanId);
               pendings.push({ id: d.id, isFirestore: true, ...data });
-              seenTxIds.add(d.id);
-              if (data.utr) seenUtrs.add(data.utr);
             }
           });
         } catch(fsErr) {
@@ -13288,12 +13372,25 @@ https://wishcraft-12.netlify.app
 
       // 2. Also merge local pending transactions (for local dev & offline resilience)
       try {
-        const localHist = JSON.parse(localStorage.getItem('wishcraft_purchase_history') || '[]');
-        localHist.forEach((tx, idx) => {
-          if ((tx.status === 'pending' || tx.status === 'PENDING_VERIFICATION') && !seenTxIds.has(tx.txId) && (!tx.utr || !seenUtrs.has(tx.utr))) {
-            pendings.push({ id: tx.txId || ('local-' + idx), isLocalOnly: true, ...tx });
-            if (tx.txId) seenTxIds.add(tx.txId);
-            if (tx.utr) seenUtrs.add(tx.utr);
+        const keysToCheck = ['wishcraft_purchase_history'];
+        if (typeof auth !== 'undefined' && auth && auth.currentUser) {
+          keysToCheck.push(`wishcraft_purchase_history_${auth.currentUser.uid}`);
+        }
+        keysToCheck.forEach(key => {
+          const localHist = JSON.parse(localStorage.getItem(key) || '[]');
+          if (Array.isArray(localHist)) {
+            localHist.forEach((tx, idx) => {
+              const txStatus = tx.status || '';
+              if (txStatus === 'pending' || txStatus === 'PENDING_VERIFICATION') {
+                const cleanUtr = (tx.utr || '').trim();
+                const cleanId = (tx.txId || ('local-' + idx)).trim();
+                if (cleanUtr && seenUtrs.has(cleanUtr)) return; // Strictly deduplicate!
+                if (cleanId && seenTxIds.has(cleanId)) return;
+                if (cleanUtr) seenUtrs.add(cleanUtr);
+                if (cleanId) seenTxIds.add(cleanId);
+                pendings.push({ id: cleanId, isLocalOnly: true, ...tx });
+              }
+            });
           }
         });
       } catch(e) {}
@@ -13425,15 +13522,15 @@ https://wishcraft-12.netlify.app
     window.toggleAdminPortalView = function() {
       const panel = document.getElementById('adminPanel');
       if (!panel) return;
-      const isHidden = (panel.style.display === 'none' || window.getComputedStyle(panel).display === 'none');
-      panel.style.display = isHidden ? 'block' : 'none';
-      if (isHidden) {
-        if (typeof window.loadAdminPendingUtrsGlobal === 'function') {
-          window.loadAdminPendingUtrsGlobal();
-        }
-        setTimeout(() => panel.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+      if (typeof openPanel === 'function') openPanel('accountPanel');
+      panel.style.display = 'block';
+      if (typeof window.loadAdminPendingUtrsGlobal === 'function') {
+        window.loadAdminPendingUtrsGlobal();
       }
+      setTimeout(() => panel.scrollIntoView({ behavior: 'smooth', block: 'start' }), 200);
     };
+
+    window.openAdminDesk = window.toggleAdminPortalView;
 
     const refreshPendingUtrBtn = document.getElementById('refreshPendingUtrBtn');
     if (refreshPendingUtrBtn) {
@@ -14716,7 +14813,7 @@ Anyone who enters this code in Account > Redeem will permanently unlock this tem
   <!-- ================= FULL SCREEN PANELS ================= -->
 
   <!-- OWNED TEMPLATES MODAL -->
-  <div class="fs-panel-overlay" id="ownedTemplatesPanel" style="display:none;">
+  <div class="fs-panel-overlay" id="ownedTemplatesPanel">
     <div class="fs-panel-card" style="max-width:680px; width:92%; background:#12141a; border:1px solid rgba(212,175,106,0.35); border-radius:24px; padding:28px 24px; box-shadow:0 30px 80px rgba(0,0,0,0.9); position:relative;">
       <button class="fs-panel-close" onclick="window.closeOwnedTemplatesPanel()">&times;</button>
       <div style="display:flex; align-items:center; gap:12px; margin-bottom:6px;">
@@ -14732,7 +14829,7 @@ Anyone who enters this code in Account > Redeem will permanently unlock this tem
   </div>
 
   <!-- RECEIPTS & PAYMENT VERIFICATIONS MODAL -->
-  <div class="fs-panel-overlay" id="receiptsHistoryPanel" style="display:none;">
+  <div class="fs-panel-overlay" id="receiptsHistoryPanel">
     <div class="fs-panel-card" style="max-width:720px; width:92%; background:#12141a; border:1px solid rgba(212,175,106,0.35); border-radius:24px; padding:28px 24px; box-shadow:0 30px 80px rgba(0,0,0,0.9); position:relative;">
       <button class="fs-panel-close" onclick="window.closeReceiptsHistoryPanel()">&times;</button>
       <div style="display:flex; align-items:center; gap:12px; margin-bottom:6px;">
