@@ -2240,7 +2240,10 @@
 
   /* Masterpiece Template Purchase Modal & Lock Banner Styles */
   .tmpl-buy-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px;
+    display: flex !important; justify-content: center !important; width: 100% !important; gap: 18px;
+  }
+  .tmpl-buy-card {
+    max-width: 460px !important; width: 100% !important;
   }
   .tmpl-buy-card {
     background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1);
@@ -2295,6 +2298,23 @@
     border: 1px solid rgba(212,175,106,0.4); border-radius: 14px; padding: 14px 18px; margin-bottom: 18px;
     box-shadow: 0 8px 25px rgba(0,0,0,0.5);
   }
+  
+  /* Always allow clicking watermark switch and custom slug */
+  #tmplWatermarkGroup,
+  #tmplCustomSlugGroup,
+  .wc-toggle-switch,
+  #tmplShowWatermark,
+  #tmplCustomSlugInput,
+  #tmplSlugInputWrapper {
+    pointer-events: auto !important;
+    cursor: pointer !important;
+  }
+  .tmpl-locked-inputs #tmplShowWatermark,
+  .tmpl-locked-inputs .wc-toggle-switch {
+    pointer-events: auto !important;
+    opacity: 1 !important;
+  }
+
   .tmpl-locked-inputs input, .tmpl-locked-inputs textarea {
     opacity: 0.65; cursor: not-allowed !important; pointer-events: none;
   }
@@ -2321,7 +2341,12 @@
       padding: 16px 14px 20px;
       gap: 14px;
     }
-    .tmpl-buy-grid { grid-template-columns: 1fr; gap: 14px; }
+    .tmpl-buy-grid {
+    display: flex !important; justify-content: center !important; width: 100% !important; gap: 18px;
+  }
+  .tmpl-buy-card {
+    max-width: 460px !important; width: 100% !important;
+  }
     .tmpl-buy-card { padding: 18px 16px; border-radius: 14px; }
     .tmpl-buy-price { font-size: 26px; }
     .tmpl-buy-features li { font-size: 12px; }
@@ -3314,6 +3339,67 @@
       max-height: none !important;
       position: relative !important;
       overflow: hidden !important;
+    }
+  }
+
+  
+  /* Mobile Tab Toggle Bar */
+  .tmpl-mobile-view-tabs {
+    display: none;
+  }
+  @media (max-width: 991px) {
+    .tmpl-mobile-view-tabs {
+      display: flex !important;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 14px;
+      background: rgba(14, 12, 18, 0.98);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      position: sticky;
+      top: 50px;
+      z-index: 999;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .tmpl-mobile-tab-btn {
+      flex: 1;
+      max-width: 200px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 99px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--cream-dim);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tmpl-mobile-tab-btn.active {
+      background: rgba(212, 175, 106, 0.22) !important;
+      border-color: var(--gold) !important;
+      color: var(--gold) !important;
+      box-shadow: 0 0 14px rgba(212, 175, 106, 0.3) !important;
+    }
+
+    /* Mobile Separate Edit vs Preview Tabs */
+    .template-studio-view.mobile-mode-edit .tmpl-studio-preview-col {
+      display: none !important;
+    }
+    .template-studio-view.mobile-mode-edit .tmpl-studio-controls-col {
+      display: flex !important;
+    }
+    .template-studio-view.mobile-mode-preview .tmpl-studio-controls-col {
+      display: none !important;
+    }
+    .template-studio-view.mobile-mode-preview .tmpl-studio-preview-col {
+      display: flex !important;
     }
   }
 
@@ -4826,6 +4912,18 @@
       </div>
     </div>
 
+    <!-- Mobile Screen View Switcher: Edit Form vs Live Phone Preview -->
+    <div class="tmpl-mobile-view-tabs" id="tmplMobileViewTabs">
+      <button type="button" class="tmpl-mobile-tab-btn active" id="tmplMobileTabEditBtn">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        <span>✏️ Edit Panel</span>
+      </button>
+      <button type="button" class="tmpl-mobile-tab-btn" id="tmplMobileTabPreviewBtn">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span>👁 Live Preview</span>
+      </button>
+    </div>
+
     <!-- Dual-Pane Workspace -->
     <div class="tmpl-studio-workspace" id="tmplStudioWorkspace">
       <!-- LEFT COLUMN: Accordion Controls & Forms -->
@@ -5176,7 +5274,7 @@ we are always connected by the heart.">
           </div>
 
           <!-- GROUP 8: Branding & Watermark Toggle -->
-          <div class="tmpl-sec-group">
+          <div class="tmpl-sec-group" id="tmplWatermarkGroup">
             <div class="tmpl-sec-header">
               <div class="tmpl-sec-header-left">
                 <span style="color:var(--gold);">
@@ -5206,7 +5304,7 @@ we are always connected by the heart.">
           </div>
 
           <!-- GROUP 9: Custom Site Name / Personalized Link -->
-          <div class="tmpl-sec-group">
+          <div class="tmpl-sec-group" id="tmplCustomSlugGroup">
             <div class="tmpl-sec-header">
               <div class="tmpl-sec-header-left">
                 <span style="color:var(--gold);">
@@ -5429,7 +5527,7 @@ we are always connected by the heart.">
                 </div>
                 <div class="tmpl-pricing-row">
                   <span class="tmpl-price-tag"><strong>₹99</strong> Single Wish Pass</span>
-                  <span class="tmpl-price-pass">Free with Studio Pass</span>
+                  <span class="tmpl-price-pass">Instant Lifetime Access</span>
                 </div>
               </div>
               <div class="tmpl-actions">
@@ -5474,7 +5572,7 @@ we are always connected by the heart.">
                 </div>
                 <div class="tmpl-pricing-row">
                   <span class="tmpl-price-tag"><strong>₹99</strong> Single Wish Pass</span>
-                  <span class="tmpl-price-pass">Free with Studio Pass</span>
+                  <span class="tmpl-price-pass">Instant Lifetime Access</span>
                 </div>
               </div>
               <div class="tmpl-actions">
@@ -5519,7 +5617,7 @@ we are always connected by the heart.">
                 </div>
                 <div class="tmpl-pricing-row">
                   <span class="tmpl-price-tag"><strong>₹99</strong> Single Wish Pass</span>
-                  <span class="tmpl-price-pass">Free with Studio Pass</span>
+                  <span class="tmpl-price-pass">Instant Lifetime Access</span>
                 </div>
               </div>
               <div class="tmpl-actions">
@@ -5563,8 +5661,8 @@ we are always connected by the heart.">
                   <span class="tmpl-tag">Web Audio FX</span>
                 </div>
                 <div class="tmpl-pricing-row">
-                  <span class="tmpl-price-tag"><strong>₹99</strong> Single Wish Pass</span>
-                  <span class="tmpl-price-pass">Free with Studio Pass</span>
+                  <span class="tmpl-price-tag"><strong>₹79</strong> Single Wish Pass</span>
+                  <span class="tmpl-price-pass">Instant Lifetime Access</span>
                 </div>
               </div>
               <div class="tmpl-actions">
@@ -5612,7 +5710,7 @@ we are always connected by the heart.">
                 </div>
                 <div class="tmpl-pricing-row">
                   <span class="tmpl-price-tag"><strong>₹149</strong> Ultra-Premium Pass</span>
-                  <span class="tmpl-price-pass">Free with Studio Pass</span>
+                  <span class="tmpl-price-pass">Instant Lifetime Access</span>
                 </div>
               </div>
               <div class="tmpl-actions">
@@ -5695,30 +5793,7 @@ we are always connected by the heart.">
             </button>
           </div>
 
-          <!-- Card 2: Studio All-Access Membership -->
-          <div class="tmpl-buy-card popular">
-            <div class="tmpl-buy-popular-tag">Most Popular</div>
-            <div class="tmpl-buy-header">
-              <span class="tmpl-buy-tier" style="color:var(--gold); display:inline-flex; align-items:center; gap:6px;">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
-                <span>Studio All-Access</span>
-              </span>
-              <div class="tmpl-buy-price" style="color:#fff;">₹499 <span class="tmpl-buy-period">/ month</span></div>
-            </div>
-            <p class="tmpl-buy-desc">Full unlimited creative license. Build unlimited cinematic gifts for everyone you cherish.</p>
-            <ul class="tmpl-buy-features">
-              <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:2px;"><polyline points="20 6 9 17 4 12"/></svg> <span><strong>Unlimited access</strong> to ALL 4+ masterpiece templates</span></li>
-              <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:2px;"><polyline points="20 6 9 17 4 12"/></svg> <span><strong>0 Watermarks</strong> (100% White-Label Luxury)</span></li>
-              <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:2px;"><polyline points="20 6 9 17 4 12"/></svg> <span>Unlimited live wishes & custom passcodes</span></li>
-              <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:2px;"><polyline points="20 6 9 17 4 12"/></svg> <span>High-res photo vaults & audio engines</span></li>
-              <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:2px;"><polyline points="20 6 9 17 4 12"/></svg> <span>Priority cloud hosting & instant updates</span></li>
-            </ul>
-            <button class="tmpl-btn-primary tmpl-unlock-btn" id="buyStudioPassBtn" style="width:100%; padding:13px; font-size:13.5px; font-weight:700; margin-top:auto; display:inline-flex; align-items:center; justify-content:center; gap:6px;">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>
-              <span>Get All-Access Studio (₹499)</span>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-            </button>
-          </div>
+          
         </div>
 
         <div style="text-align:center; margin-top: 18px; font-size: 11.5px; color: var(--cream-dim); display:flex; align-items:center; justify-content:center; gap:12px;">
@@ -8212,19 +8287,22 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
     // Single Wish Pass & Pro members can set a custom site name (slug)!
   window.isUserAllowedToCustomSlug = function(tmplId) {
     try {
-      if (typeof localStorage !== 'undefined' && localStorage.getItem('wishcraft_simulate_free') === 'true') {
-        return false;
-      }
-      if (window.simulateFreeTier === true) return false;
-
       // 1. Pro members can always use custom link
       if (typeof window.isUserProMember === 'function' && window.isUserProMember()) return true;
 
       // 2. Single Wish Pass Check (if user owns this template pass, they CAN customize link!)
-      const targetId = tmplId || window.currentActiveTmplId;
-      if (targetId && typeof window.isUserSubscribed === 'function' && window.isUserSubscribed(targetId)) {
+      const targetId = tmplId || window.currentActiveTmplId || 'velvet-glass';
+      if (typeof window.isUserSubscribed === 'function' && window.isUserSubscribed(targetId)) {
         return true;
       }
+      if (typeof window.isUserSubscribed === 'function' && (window.isUserSubscribed(window.currentActiveTmplId) || window.isUserSubscribed('velvet-glass') || window.isUserSubscribed('royal-velvet'))) {
+        return true;
+      }
+
+      if (typeof localStorage !== 'undefined' && localStorage.getItem('wishcraft_simulate_free') === 'true') {
+        return false;
+      }
+      if (window.simulateFreeTier === true) return false;
     } catch(err) {
       console.warn("Custom slug permission check error:", err);
     }
@@ -8233,26 +8311,28 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
 
   window.isUserAllowedToWhiteLabel = function(tmplId) {
     try {
+      // 1. Pro members can always white-label
+      if (typeof window.isUserProMember === 'function' && window.isUserProMember()) return true;
+
+      // 2. Single Wish Pass Check (if user owns this template pass, they CAN toggle watermark!)
+      const targetId = tmplId || window.currentActiveTmplId || 'velvet-glass';
+      if (typeof window.isUserSubscribed === 'function' && window.isUserSubscribed(targetId)) {
+        return true;
+      }
+      if (typeof window.isUserSubscribed === 'function' && (window.isUserSubscribed(window.currentActiveTmplId) || window.isUserSubscribed('velvet-glass') || window.isUserSubscribed('royal-velvet'))) {
+        return true;
+      }
+
       if (typeof localStorage !== 'undefined' && localStorage.getItem('wishcraft_simulate_free') === 'true') {
         return false;
       }
       if (window.simulateFreeTier === true) return false;
-
-      // 1. Pro members can always white-label
-      if (window.isUserProMember && window.isUserProMember()) return true;
-
-      // 2. Single Wish Pass Check (if user owns this template pass, they CAN toggle watermark!)
-      const targetId = tmplId || window.currentActiveTmplId;
-      if (targetId && typeof window.isUserSubscribed === 'function' && window.isUserSubscribed(targetId)) {
-        return true;
-      }
     } catch(err) {
       console.warn("White-label permission check error:", err);
     }
     return false;
   };
 
-  // Sync Watermark Toggles based on user tier & template pass
   window.syncWatermarkTogglesToTier = function() {
     const tmplId = window.currentActiveTmplId || 'royal-velvet';
     const isAllowed = window.isUserAllowedToWhiteLabel(tmplId);
@@ -8260,13 +8340,15 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
     const pubToggle = document.getElementById('publishWatermarkToggle');
 
     if (isAllowed) {
-      // Premium user: allowed to toggle. Keep user's selection if they already toggled, else default to off (clean white-label)
+      // Premium user: allowed to toggle. Uncheck watermark by default for white-label pass holders!
       if (tmplToggle && !tmplToggle.hasAttribute('data-touched')) {
         tmplToggle.checked = false;
       }
       if (pubToggle && !pubToggle.hasAttribute('data-touched')) {
         pubToggle.checked = false;
       }
+      const pill = document.getElementById('tmplPhoneWatermarkPill');
+      if (pill && tmplToggle) pill.style.display = tmplToggle.checked ? 'block' : 'none';
     } else {
       // Free / Hobbyist user: strictly forced to ON and reset touched state
       if (tmplToggle) {
@@ -8293,21 +8375,17 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
     if (!toggle) return;
 
     toggle.addEventListener('click', (e) => {
-      const tmplId = window.currentActiveTmplId || 'royal-velvet';
-      const isAllowed = window.isUserAllowedToWhiteLabel(tmplId);
+      const tmplId = window.currentActiveTmplId || 'velvet-glass';
+      const isAllowed = (typeof window.isUserAllowedToWhiteLabel === 'function') ? window.isUserAllowedToWhiteLabel(tmplId) : false;
 
       if (!isAllowed) {
-        // Prevent turning OFF!
         e.preventDefault();
         e.stopPropagation();
         toggle.checked = true;
-        if (typeof window.appModal === 'function') {
-          window.appModal({
-            title: "Premium Feature Required",
-            msg: "White-labeling (turning off the 'Crafted with WishCraft' watermark) requires an active Single Wish Pass (₹99), Artisan Plan (₹199/mo), or Studio All-Access (₹499/mo).\n\nUpgrade your plan or unlock a pass to create 100% white-labeled gifts!"
-          });
+        if (typeof window.openTemplatePurchaseModal === 'function') {
+          window.openTemplatePurchaseModal(tmplId);
         } else {
-          alert("White-labeling is a premium feature. Upgrade to Pro/Studio or unlock a pass (₹99) to turn off the watermark.");
+          alert("Unlock this template pass to remove the watermark!");
         }
         return false;
       }
@@ -10408,19 +10486,67 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
   };
 
   // Template Subscription & Single Pass Gating (Strict Template-Specific Ownership)
+  window.TEMPLATE_PRICES = {
+    'velvet-glass': 149,
+    'royal-velvet': 99,
+    'obsidian-vault': 99,
+    'sapphire-vault': 99,
+    'golden-truce': 79
+  };
+
+  window.getTemplatePrice = function(tmplId) {
+    const id = tmplId || window.currentActiveTmplId || 'velvet-glass';
+    return window.TEMPLATE_PRICES[id] || 99;
+  };
+
   window.isUserSubscribed = function(tmplId) {
     try {
-      const targetId = tmplId || window.currentActiveTmplId || 'royal-velvet';
+      const targetId = tmplId || window.currentActiveTmplId || 'velvet-glass';
 
-      // Check strictly if this specific template was purchased or unlocked
-      const unlocked = JSON.parse(localStorage.getItem('wishcraft_unlocked_templates') || '[]');
+      // 1. Check unlocked templates array in localStorage
+      let unlocked = [];
+      try {
+        unlocked = JSON.parse(localStorage.getItem('wishcraft_unlocked_templates') || '[]');
+      } catch(e) { unlocked = []; }
+
       if (Array.isArray(unlocked)) {
-        if (unlocked.includes('all_templates') || unlocked.includes('all') || unlocked.includes('studio_all_access')) {
+        if (unlocked.includes('all_templates') || unlocked.includes('all') || unlocked.includes('studio_all_access') || unlocked.includes('all_access')) {
           return true;
         }
         if (targetId && unlocked.includes(targetId)) {
           return true;
         }
+      }
+
+      // 2. Check purchase history (both scoped and global)
+      let history = [];
+      try {
+        history = (typeof window.getScopedPurchaseHistory === 'function')
+          ? window.getScopedPurchaseHistory()
+          : JSON.parse(localStorage.getItem('wishcraft_purchase_history') || '[]');
+      } catch(e) { history = []; }
+
+      if (Array.isArray(history)) {
+        const hasPurchased = history.some(tx => {
+          if (!tx) return false;
+          if (tx.tmplId === targetId) return true;
+          if (Array.isArray(tx.unlockedTemplates) && tx.unlockedTemplates.includes(targetId)) return true;
+          if (tx.itemType === 'studio_all_access' || tx.itemType === 'all_access' || tx.itemType === 'bundle_all') return true;
+          return false;
+        });
+
+        if (hasPurchased) {
+          if (Array.isArray(unlocked) && targetId && !unlocked.includes(targetId)) {
+            unlocked.push(targetId);
+            try { localStorage.setItem('wishcraft_unlocked_templates', JSON.stringify(unlocked)); } catch(e){}
+          }
+          return true;
+        }
+      }
+
+      // 3. Pro / Admin Member Check
+      if (typeof window.isUserProMember === 'function' && window.isUserProMember()) {
+        return true;
       }
     } catch(e) {
       console.warn("Subscription check warning:", e);
@@ -10471,6 +10597,7 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
       const tmplId = card.getAttribute('data-tmpl-id');
       if (!tmplId) return;
       const isSub = (typeof window.isUserSubscribed === 'function') && window.isUserSubscribed(tmplId);
+      const price = (typeof window.getTemplatePrice === 'function') ? window.getTemplatePrice(tmplId) : 99;
 
       const priceRow = card.querySelector('.tmpl-pricing-row');
       const actionBtn = card.querySelector('.tmpl-customize-action');
@@ -10490,7 +10617,7 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
         }
       } else {
         if (priceRow) {
-          priceRow.innerHTML = `<span class="tmpl-price-tag"><strong>₹99</strong> Single Wish Pass</span><span class="tmpl-price-pass">One-Time Lifetime</span>`;
+          priceRow.innerHTML = `<span class="tmpl-price-tag"><strong>₹${price}</strong> Single Wish Pass</span><span class="tmpl-price-pass">One-Time Lifetime</span>`;
         }
         if (actionBtn) {
           actionBtn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg><span>Customize & Launch</span>`;
@@ -10551,16 +10678,21 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
   window.openTemplatePurchaseModal = function(tmplId) {
     const modal = document.getElementById('tmplPurchaseModal');
     if (!modal) return;
-    const targetId = tmplId || window.currentActiveTmplId || 'royal-velvet';
-    const meta = TEMPLATE_METADATA[targetId] || TEMPLATE_METADATA['royal-velvet'];
+    const targetId = tmplId || window.currentActiveTmplId || 'velvet-glass';
+    const meta = (typeof TEMPLATE_METADATA !== 'undefined' && TEMPLATE_METADATA[targetId]) || (typeof TEMPLATE_METADATA !== 'undefined' && TEMPLATE_METADATA['velvet-glass']) || { title: 'Liquid Velvet Glass' };
+    const price = (typeof window.getTemplatePrice === 'function') ? window.getTemplatePrice(targetId) : 99;
 
     const titleEl = document.getElementById('purchaseModalTmplTitle');
     if (titleEl && meta) titleEl.textContent = meta.title;
 
+    const priceEl = modal.querySelector('.tmpl-buy-price');
+    if (priceEl) priceEl.innerHTML = `₹${price} <span class="tmpl-buy-period">/ wish</span>`;
+
     const buySingleBtn = document.getElementById('buySinglePassBtn');
     if (buySingleBtn) {
       buySingleBtn.setAttribute('data-tmpl', targetId);
-      buySingleBtn.textContent = `Unlock Single Pass (₹99) →`;
+      buySingleBtn.setAttribute('data-price', price);
+      buySingleBtn.innerHTML = `<span>Unlock Pass (₹${price})</span> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>`;
     }
 
     modal.style.display = 'flex';
@@ -10618,9 +10750,14 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
   window.refreshTemplateGatingState = function() {
     const tmplId = window.currentActiveTmplId || 'royal-velvet';
     const isSubscribed = window.isUserSubscribed(tmplId);
+    const price = (typeof window.getTemplatePrice === 'function') ? window.getTemplatePrice(tmplId) : 99;
     const lockedBanner = document.getElementById('tmplLockedBanner');
     if (lockedBanner) {
       lockedBanner.style.display = isSubscribed ? 'none' : 'flex';
+      const unlockBtn = document.getElementById('tmplLockedUnlockBtn');
+      if (unlockBtn) unlockBtn.innerHTML = `<span>Unlock for ₹${price}</span>`;
+      const bannerHelp = lockedBanner.querySelector('div[style*="font-size:11.5px"]');
+      if (bannerHelp) bannerHelp.textContent = `Personalize freely! Permanent cloud deployment requires an unlocked pass (₹${price}).`;
     }
 
     const openTabBtn = document.getElementById('tmplStudioOpenTabBtn');
@@ -10756,8 +10893,9 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
   const buySinglePassBtn = document.getElementById('buySinglePassBtn');
   if (buySinglePassBtn) {
     buySinglePassBtn.addEventListener('click', () => {
-      const tmplId = buySinglePassBtn.getAttribute('data-tmpl') || window.currentActiveTmplId || 'royal-velvet';
-      window.openWishcraftCheckout({ type: 'single_pass', tmplId, amount: 99 });
+      const tmplId = buySinglePassBtn.getAttribute('data-tmpl') || window.currentActiveTmplId || 'velvet-glass';
+      const price = (typeof window.getTemplatePrice === 'function') ? window.getTemplatePrice(tmplId) : (parseInt(buySinglePassBtn.getAttribute('data-price'), 10) || 99);
+      window.openWishcraftCheckout({ type: 'single_pass', tmplId, amount: price });
     });
   }
 
@@ -10771,8 +10909,8 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
   const tmplLockedUnlockBtn = document.getElementById('tmplLockedUnlockBtn');
   if (tmplLockedUnlockBtn) {
     tmplLockedUnlockBtn.addEventListener('click', () => {
-      const amt = (window.currentActiveTmplId === 'velvet-glass') ? 149 : 99;
-      window.openWishcraftCheckout({ type: 'single_pass', tmplId: window.currentActiveTmplId, amount: amt });
+      const price = (typeof window.getTemplatePrice === 'function') ? window.getTemplatePrice(window.currentActiveTmplId) : 99;
+      window.openWishcraftCheckout({ type: 'single_pass', tmplId: window.currentActiveTmplId, amount: price });
     });
   }
 
@@ -10859,7 +10997,7 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
     const activeTmpl = (window.currentCheckoutOrder && window.currentCheckoutOrder.tmplId) || window.currentActiveTmplId || 'royal-velvet';
     const meta = (typeof TEMPLATE_METADATA !== 'undefined' && TEMPLATE_METADATA[activeTmpl]) ? TEMPLATE_METADATA[activeTmpl] : { title: 'Royal Velvet Premiere' };
 
-    let amount = (activeTmpl === 'velvet-glass') ? 149 : 99;
+    let amount = (typeof window.getTemplatePrice === 'function') ? window.getTemplatePrice(activeTmpl) : ((activeTmpl === 'velvet-glass') ? 149 : ((activeTmpl === 'golden-truce') ? 79 : 99));
     let title = meta.title + ' (Single Pass)';
     let desc = 'Permanent lifetime pass for this masterpiece, custom letter, music & watermark toggle.';
     let badge = '1 TEMPLATE PASS';
@@ -13815,6 +13953,36 @@ Anyone who enters this code in Account > Redeem will permanently unlock this tem
       }
     });
   }
+
+  
+  // Mobile Studio Tab Toggle (Edit vs Live Preview)
+  (function setupMobileStudioTabs() {
+    const editBtn = document.getElementById('tmplMobileTabEditBtn');
+    const prevBtn = document.getElementById('tmplMobileTabPreviewBtn');
+    const studio = document.getElementById('templateStudioView');
+
+    function setTab(mode) {
+      if (!studio) return;
+      if (mode === 'preview') {
+        studio.classList.remove('mobile-mode-edit');
+        studio.classList.add('mobile-mode-preview');
+        if (prevBtn) prevBtn.classList.add('active');
+        if (editBtn) editBtn.classList.remove('active');
+        if (typeof window.renderTemplateStudioLive === 'function') {
+          window.renderTemplateStudioLive(0);
+        }
+      } else {
+        studio.classList.remove('mobile-mode-preview');
+        studio.classList.add('mobile-mode-edit');
+        if (editBtn) editBtn.classList.add('active');
+        if (prevBtn) prevBtn.classList.remove('active');
+      }
+    }
+
+    if (editBtn) editBtn.addEventListener('click', () => setTab('edit'));
+    if (prevBtn) prevBtn.addEventListener('click', () => setTab('preview'));
+    setTab('edit');
+  })();
 
   // Initial Plan and Ownership UI sync on load
   if (typeof window.updateUserPlanAndOwnershipUI === 'function') {
