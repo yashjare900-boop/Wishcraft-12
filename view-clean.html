@@ -527,6 +527,24 @@
     });
   }
 
+  function showExpiredState(attemptedId, data) {
+    hideLoader();
+    stateMsg.innerHTML = `
+      <div style="background:var(--glass); border:1px solid rgba(212,175,106,0.35); border-radius:24px; padding:38px 28px; max-width:460px; width:92%; text-align:center; backdrop-filter:blur(30px); -webkit-backdrop-filter:blur(30px); box-shadow:0 24px 70px rgba(0,0,0,0.7); position:relative; z-index:100;">
+        <div style="width:62px; height:62px; margin:0 auto 16px; border-radius:50%; background:rgba(212,175,106,0.15); border:1px solid rgba(212,175,106,0.4); display:flex; align-items:center; justify-content:center; font-size:26px;">⏳</div>
+        <h2 style="color:#fff; font-family:var(--serif); font-size:22px; margin:0 0 10px; font-weight:700;">Live Link Expired</h2>
+        <p style="color:var(--cream-dim); font-size:13.5px; line-height:1.6; margin:0 0 20px;">
+          This interactive gift link was active for <strong>7 days</strong> and has reached its period.<br/>
+          The sender can easily reactivate this link for <strong>+7 more days (₹20)</strong> from their WishCraft dashboard.
+        </p>
+        <a href="/" style="display:inline-flex; align-items:center; gap:6px; background:linear-gradient(135deg, rgba(212,175,106,0.2), rgba(212,175,106,0.08)); border:1px solid var(--gold); color:var(--gold); padding:10px 22px; border-radius:99px; font-size:13px; font-weight:700; text-decoration:none;">
+          <span>Craft a New Wish ✨</span>
+        </a>
+      </div>
+    `;
+    stateMsg.style.display = 'flex';
+  }
+
   function showNotFoundState(attemptedId) {
     hideLoader();
     stateMsg.innerHTML = `
@@ -695,6 +713,12 @@
 
     if (!exists || !data) {
       showNotFoundState(targetId);
+      return;
+    }
+
+    // Expiration check (7-day live window)
+    if (data && data.linkExpiresAtMs && Date.now() > data.linkExpiresAtMs) {
+      showExpiredState(targetId, data);
       return;
     }
 
