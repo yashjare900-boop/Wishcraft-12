@@ -5237,6 +5237,10 @@ we are always connected by the heart.">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
               <span>Refresh Preview</span>
             </button>
+            <button type="button" class="ghost-btn" id="tmplStudioDownloadHtmlBtn" onclick="window.openExportModal()" style="padding:10px 18px; font-size:12.5px; border-radius:10px; border:1px solid rgba(212,175,106,0.35); color:var(--cream); display:inline-flex; align-items:center; gap:6px; cursor:pointer;" title="Download standalone HTML file with or without watermark">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Download HTML</span>
+            </button>
             <button type="button" class="tmpl-btn-primary" id="tmplStudioExportBtn" style="padding:10px 24px; font-size:13px; font-weight:700; display:inline-flex; align-items:center; gap:6px;">
               <span>Deploy Live →</span>
             </button>
@@ -8205,6 +8209,28 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
   // Watermark Toggle Permission:
   // Single Wish Pass purchasers CAN toggle the watermark for their template!
   // Pro/Studio members can toggle watermark across all templates.
+    // Single Wish Pass & Pro members can set a custom site name (slug)!
+  window.isUserAllowedToCustomSlug = function(tmplId) {
+    try {
+      if (typeof localStorage !== 'undefined' && localStorage.getItem('wishcraft_simulate_free') === 'true') {
+        return false;
+      }
+      if (window.simulateFreeTier === true) return false;
+
+      // 1. Pro members can always use custom link
+      if (typeof window.isUserProMember === 'function' && window.isUserProMember()) return true;
+
+      // 2. Single Wish Pass Check (if user owns this template pass, they CAN customize link!)
+      const targetId = tmplId || window.currentActiveTmplId;
+      if (targetId && typeof window.isUserSubscribed === 'function' && window.isUserSubscribed(targetId)) {
+        return true;
+      }
+    } catch(err) {
+      console.warn("Custom slug permission check error:", err);
+    }
+    return false;
+  };
+
   window.isUserAllowedToWhiteLabel = function(tmplId) {
     try {
       if (typeof localStorage !== 'undefined' && localStorage.getItem('wishcraft_simulate_free') === 'true') {
@@ -8558,17 +8584,21 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
     }
 
     function syncSlugGatingUI() {
-      const isPro = (typeof window.isUserProMember === 'function') ? window.isUserProMember() : false;
+      const tmplId = window.currentActiveTmplId || 'royal-velvet';
+      const isAllowed = (typeof window.isUserAllowedToCustomSlug === 'function')
+        ? window.isUserAllowedToCustomSlug(tmplId)
+        : ((typeof window.isUserProMember === 'function') ? window.isUserProMember() : false);
+
       if (tmplInput) {
-        if (!isPro) {
+        if (!isAllowed) {
           tmplInput.readOnly = true;
-          tmplInput.placeholder = '🔒 Studio All-Access Only (₹499)';
-          if (tmplHint) { tmplHint.textContent = '🔒 Pro Only'; tmplHint.style.color = 'var(--gold)'; }
+          tmplInput.placeholder = '🔒 Single Pass (₹99) or Pro';
+          if (tmplHint) { tmplHint.textContent = '🔒 Unlocks with Template Pass'; tmplHint.style.color = 'var(--gold)'; }
           if (tmplWrapper) tmplWrapper.style.cursor = 'pointer';
         } else {
           tmplInput.readOnly = false;
           tmplInput.placeholder = 'custom-site-name';
-          if (tmplHint && tmplHint.textContent.includes('Pro Only')) {
+          if (tmplHint && (tmplHint.textContent.includes('Pro Only') || tmplHint.textContent.includes('Unlocks with Template Pass') || tmplHint.textContent.includes('Single Pass'))) {
             tmplHint.textContent = 'e.g. rohit-turns-21';
             tmplHint.style.color = 'var(--cream-dim)';
           }
@@ -8576,9 +8606,9 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
         }
       }
       if (pubInput) {
-        if (!isPro) {
+        if (!isAllowed) {
           pubInput.readOnly = true;
-          pubInput.placeholder = '🔒 Studio All-Access Only (₹499)';
+          pubInput.placeholder = '🔒 Single Pass (₹99) or Pro';
           if (pubWrapper) pubWrapper.style.cursor = 'pointer';
         } else {
           pubInput.readOnly = false;
@@ -8591,14 +8621,21 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
     syncSlugGatingUI();
 
     function handleSlugInput(e, otherInput) {
-      const isPro = (typeof window.isUserProMember === 'function') ? window.isUserProMember() : false;
+      const tmplId = window.currentActiveTmplId || 'royal-velvet';
+      const isAllowed = (typeof window.isUserAllowedToCustomSlug === 'function')
+        ? window.isUserAllowedToCustomSlug(tmplId)
+        : ((typeof window.isUserProMember === 'function') ? window.isUserProMember() : false);
 
-      if (!isPro) {
+      if (!isAllowed) {
         e.preventDefault();
         e.target.value = '';
         if (otherInput) otherInput.value = '';
         window.updateCustomSlugPreviews('');
-        notifyProRequired();
+        if (typeof window.openTemplatePurchaseModal === 'function') {
+          window.openTemplatePurchaseModal(tmplId);
+        } else {
+          notifyProRequired();
+        }
         return false;
       }
 
@@ -8612,34 +8649,46 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
     if (tmplInput) {
       tmplInput.addEventListener('input', (e) => handleSlugInput(e, pubInput));
       tmplInput.addEventListener('focus', (e) => {
-        const isPro = (typeof window.isUserProMember === 'function') ? window.isUserProMember() : false;
-        if (!isPro) {
+        const tmplId = window.currentActiveTmplId || 'royal-velvet';
+        const isAllowed = (typeof window.isUserAllowedToCustomSlug === 'function') ? window.isUserAllowedToCustomSlug(tmplId) : false;
+        if (!isAllowed) {
           tmplInput.blur();
-          notifyProRequired();
+          if (typeof window.openTemplatePurchaseModal === 'function') window.openTemplatePurchaseModal(tmplId);
+          else notifyProRequired();
         }
       });
     }
     if (tmplWrapper) {
       tmplWrapper.addEventListener('click', () => {
-        const isPro = (typeof window.isUserProMember === 'function') ? window.isUserProMember() : false;
-        if (!isPro) notifyProRequired();
+        const tmplId = window.currentActiveTmplId || 'royal-velvet';
+        const isAllowed = (typeof window.isUserAllowedToCustomSlug === 'function') ? window.isUserAllowedToCustomSlug(tmplId) : false;
+        if (!isAllowed) {
+          if (typeof window.openTemplatePurchaseModal === 'function') window.openTemplatePurchaseModal(tmplId);
+          else notifyProRequired();
+        }
       });
     }
 
     if (pubInput) {
       pubInput.addEventListener('input', (e) => handleSlugInput(e, tmplInput));
       pubInput.addEventListener('focus', (e) => {
-        const isPro = (typeof window.isUserProMember === 'function') ? window.isUserProMember() : false;
-        if (!isPro) {
+        const tmplId = window.currentActiveTmplId || 'royal-velvet';
+        const isAllowed = (typeof window.isUserAllowedToCustomSlug === 'function') ? window.isUserAllowedToCustomSlug(tmplId) : false;
+        if (!isAllowed) {
           pubInput.blur();
-          notifyProRequired();
+          if (typeof window.openTemplatePurchaseModal === 'function') window.openTemplatePurchaseModal(tmplId);
+          else notifyProRequired();
         }
       });
     }
     if (pubWrapper) {
       pubWrapper.addEventListener('click', () => {
-        const isPro = (typeof window.isUserProMember === 'function') ? window.isUserProMember() : false;
-        if (!isPro) notifyProRequired();
+        const tmplId = window.currentActiveTmplId || 'royal-velvet';
+        const isAllowed = (typeof window.isUserAllowedToCustomSlug === 'function') ? window.isUserAllowedToCustomSlug(tmplId) : false;
+        if (!isAllowed) {
+          if (typeof window.openTemplatePurchaseModal === 'function') window.openTemplatePurchaseModal(tmplId);
+          else notifyProRequired();
+        }
       });
     }
 
@@ -8717,6 +8766,40 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
       return;
     }
 
+    // Update Pro Export Card based on ownership
+    const tmplId = window.currentActiveTmplId || 'royal-velvet';
+    const isAllowed = (typeof window.isUserAllowedToWhiteLabel === 'function')
+      ? window.isUserAllowedToWhiteLabel(tmplId)
+      : ((typeof window.isUserProTier === 'function') ? window.isUserProTier() : false);
+
+    const proBtn = document.getElementById('downloadProCodeBtn');
+    const proCard = document.querySelector('.wc-pro-export-card');
+    if (proBtn) {
+      if (isAllowed) {
+        proBtn.innerHTML = `
+          <span style="display:inline-flex;align-items:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+          <span>Download Without Watermark (Clean HTML)</span>
+          <span style="font-size:14px; opacity:0.8;">↓</span>
+        `;
+      } else {
+        proBtn.innerHTML = `
+          <span style="display:inline-flex;align-items:center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg></span>
+          <span>Export White-Label HTML (Unlock Pass)</span>
+          <span style="font-size:14px; opacity:0.8;">↗</span>
+        `;
+      }
+    }
+    if (proCard) {
+      const priceBadge = proCard.querySelector('div[style*="text-align:right"]');
+      if (priceBadge) {
+        if (isAllowed) {
+          priceBadge.innerHTML = `<span style="font-size:12px; color:#4ade80; font-weight:800; background:rgba(74,222,128,0.12); padding:3px 9px; border-radius:6px; border:1px solid rgba(74,222,128,0.3);">✓ UNLOCKED WITH PASS</span>`;
+        } else {
+          priceBadge.innerHTML = `<span style="font-size:13.5px; color:var(--gold); font-weight:800; background:rgba(212,175,106,0.12); padding:3px 9px; border-radius:6px; border:1px solid rgba(212,175,106,0.3);">₹99 Pass / Pro</span>`;
+        }
+      }
+    }
+
     // Close publish modal if open
     const pubModal = document.getElementById('publishConfigModal');
     if (pubModal) pubModal.style.display = 'none';
@@ -8773,15 +8856,21 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
       return;
     }
 
-    const isPro = (typeof window.isUserProTier === 'function') ? window.isUserProTier() : false;
-    if (!isPro) {
-      if (typeof window.appModal === 'function') {
+    const tmplId = window.currentActiveTmplId || 'royal-velvet';
+    const isAllowed = (typeof window.isUserAllowedToWhiteLabel === 'function')
+      ? window.isUserAllowedToWhiteLabel(tmplId)
+      : ((typeof window.isUserProTier === 'function') ? window.isUserProTier() : false);
+
+    if (!isAllowed) {
+      if (typeof window.openTemplatePurchaseModal === 'function') {
+        window.openTemplatePurchaseModal(tmplId);
+      } else if (typeof window.appModal === 'function') {
         window.appModal({
-          title: "Pro License Required",
-          msg: "White-label source code export without any watermarks is a Pro feature.\n\nYou can upgrade in Account Settings, or choose Free Standard Export to download with the WishCraft badge!"
+          title: "Template Pass Required",
+          msg: "White-label source code export without any watermarks is available with an active Single Wish Pass (₹99) or Pro Membership.\n\nYou can unlock this template pass to download 100% clean white-label HTML, or choose Free Standard Export to download with the WishCraft badge!"
         });
       } else {
-        alert("White-label source code export without any watermarks is a Pro feature.");
+        alert("White-label source code export requires an active template pass.");
       }
       return;
     }
@@ -10023,9 +10112,11 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
       if (pubToggle) pubToggle.checked = true;
     }
 
-    const isPro = (typeof window.isUserProMember === 'function') ? window.isUserProMember() : false;
+    const canUseCustomSlug = (typeof window.isUserAllowedToCustomSlug === 'function')
+      ? window.isUserAllowedToCustomSlug(window.currentActiveTmplId)
+      : ((typeof window.isUserProMember === 'function') ? window.isUserProMember() : false);
     const slugInput = document.getElementById('tmplCustomSlugInput') || document.getElementById('publishWishSlugInput');
-    const customSlug = (isPro && slugInput && typeof window.sanitizeCustomSlug === 'function') 
+    const customSlug = (canUseCustomSlug && slugInput && typeof window.sanitizeCustomSlug === 'function') 
       ? window.sanitizeCustomSlug(slugInput.value) 
       : '';
 
@@ -10551,6 +10642,9 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
 
     if (typeof window.syncWatermarkTogglesToTier === 'function') {
       window.syncWatermarkTogglesToTier();
+    }
+    if (typeof window.syncSlugGatingUI === 'function') {
+      window.syncSlugGatingUI();
     }
     if (typeof window.updateUserPlanAndOwnershipUI === 'function') {
       window.updateUserPlanAndOwnershipUI();
@@ -13050,8 +13144,10 @@ Anyone who enters this code in Account > Redeem will permanently unlock this tem
         confirmBtn.onclick = async () => {
           const wishTitle = titleInput.value.trim() || 'My Crafted Wish';
           const pwd = pwdInput.value;
-          const isPro = (typeof window.isUserProMember === 'function') ? window.isUserProMember() : false;
-          const enteredSlug = (slugInput && isPro && typeof window.sanitizeCustomSlug === 'function')
+          const canUseCustomSlug = (typeof window.isUserAllowedToCustomSlug === 'function')
+            ? window.isUserAllowedToCustomSlug(window.currentActiveTmplId)
+            : ((typeof window.isUserProMember === 'function') ? window.isUserProMember() : false);
+          const enteredSlug = (slugInput && canUseCustomSlug && typeof window.sanitizeCustomSlug === 'function')
             ? window.sanitizeCustomSlug(slugInput.value)
             : '';
 
@@ -13429,28 +13525,216 @@ Anyone who enters this code in Account > Redeem will permanently unlock this tem
       baseDir = `${origin}${path}`;
     }
 
-    // Alternating Open Graph Preview Image (Image 1: Sunset Luxury via view.html, Image 2: Midnight Luxury via view2.html)
-    let ogIndex = parseInt(localStorage.getItem('wishcraft_og_variant') || '0', 10);
-    ogIndex = (ogIndex % 2) + 1; // Alternates: 1, 2, 1, 2, ...
-    localStorage.setItem('wishcraft_og_variant', ogIndex);
-
-    let viewUrl = '';
+    // Photo preview mode: 'sunset', 'midnight', 'custom', or 'none'
+    let currentPhotoOption = localStorage.getItem('wishcraft_share_photo_mode') || 'sunset';
+    let customPhotoDataUrl = localStorage.getItem('wishcraft_share_custom_photo') || '';
 
     try {
       localStorage.setItem('wishcraft_last_doc_id', cleanDocId);
     } catch(e) {}
 
-    // Update modal elements
     const shareModal = document.getElementById('shareGiftModal');
     const linkInput = document.getElementById('shareGiftLinkInput');
     const qrContainer = document.getElementById('shareGiftQrContainer');
     const copyBtn = document.getElementById('shareGiftCopyBtn');
     const nativeShareBtn = document.getElementById('shareGiftNativeBtn');
     const openBtn = document.getElementById('shareGiftOpenBtn');
-    const ogThumb = document.getElementById('shareGiftOgThumb');
-    const ogLabel = document.getElementById('shareGiftOgLabel');
-    const switchBtn = document.getElementById('shareGiftSwitchOgBtn');
     const whatsappBtn = document.getElementById('shareGiftWhatsappBtn');
+
+    const ogThumb = document.getElementById('shareGiftOgThumb');
+    const noThumbBadge = document.getElementById('shareGiftNoThumbBadge');
+    const statusBadge = document.getElementById('sharePhotoStatusBadge');
+
+    const btnSunset = document.getElementById('sharePreset1Btn');
+    const btnMidnight = document.getElementById('sharePreset2Btn');
+    const btnCustom = document.getElementById('shareCustomPhotoToggleBtn');
+    const btnDisable = document.getElementById('shareDisablePhotoBtn');
+    const customPanel = document.getElementById('shareCustomPhotoPanel');
+    const customFileInput = document.getElementById('shareCustomPhotoFileInput');
+    const customUrlInput = document.getElementById('shareCustomPhotoUrlInput');
+    const wishPhotosList = document.getElementById('shareWishPhotosList');
+
+    let currentViewUrl = '';
+
+    function highlightActivePhotoBtn(mode) {
+      [btnSunset, btnMidnight, btnCustom, btnDisable].forEach(b => {
+        if (!b) return;
+        b.style.borderColor = 'rgba(255,255,255,0.15)';
+        b.style.color = 'var(--cream-dim)';
+        b.style.background = 'transparent';
+      });
+
+      if (customPanel) customPanel.style.display = (mode === 'custom') ? 'block' : 'none';
+
+      let targetBtn = null;
+      if (mode === 'sunset') targetBtn = btnSunset;
+      else if (mode === 'midnight') targetBtn = btnMidnight;
+      else if (mode === 'custom') targetBtn = btnCustom;
+      else if (mode === 'none') targetBtn = btnDisable;
+
+      if (targetBtn) {
+        targetBtn.style.borderColor = 'var(--gold)';
+        targetBtn.style.color = 'var(--gold)';
+        targetBtn.style.background = 'rgba(212,175,106,0.12)';
+      }
+    }
+
+    function renderShareWishPhotosChips() {
+      if (!wishPhotosList) return;
+      wishPhotosList.innerHTML = '';
+      const photos = (window.customTmplPhotos || []).filter(Boolean);
+      if (photos.length === 0) return;
+
+      const label = document.createElement('div');
+      label.style.cssText = 'font-size:10px; color:var(--cream-dim); width:100%; margin-top:2px;';
+      label.textContent = 'Or use one of your uploaded wish photos:';
+      wishPhotosList.appendChild(label);
+
+      photos.forEach((src, idx) => {
+        const thumb = document.createElement('img');
+        thumb.src = src;
+        thumb.style.cssText = 'width:34px; height:34px; border-radius:6px; object-fit:cover; border:1px solid rgba(212,175,106,0.3); cursor:pointer; transition:transform 0.15s; margin-right:4px;';
+        thumb.title = `Use Memory Photo ${idx + 1}`;
+        thumb.onmouseover = () => thumb.style.transform = 'scale(1.1)';
+        thumb.onmouseout = () => thumb.style.transform = 'scale(1)';
+        thumb.onclick = () => {
+          customPhotoDataUrl = src;
+          try { localStorage.setItem('wishcraft_share_custom_photo', src); } catch(e){}
+          if (customUrlInput) customUrlInput.value = '';
+          applyPhotoOption('custom');
+        };
+        wishPhotosList.appendChild(thumb);
+      });
+    }
+
+    function applyPhotoOption(mode) {
+      currentPhotoOption = mode;
+      try { localStorage.setItem('wishcraft_share_photo_mode', mode); } catch(e){}
+      highlightActivePhotoBtn(mode);
+
+      let targetPage = 'view.html';
+      let extraQuery = '';
+
+      if (mode === 'none') {
+        targetPage = 'view-clean.html';
+        if (ogThumb) ogThumb.style.display = 'none';
+        if (noThumbBadge) noThumbBadge.style.display = 'flex';
+        if (statusBadge) {
+          statusBadge.textContent = '🚫 No Photo (Clean)';
+          statusBadge.style.borderColor = 'rgba(255,255,255,0.2)';
+          statusBadge.style.color = 'var(--cream-dim)';
+        }
+      } else if (mode === 'midnight') {
+        targetPage = 'view2.html';
+        if (ogThumb) {
+          ogThumb.style.display = 'block';
+          ogThumb.src = 'og-preview-2.jpg';
+        }
+        if (noThumbBadge) noThumbBadge.style.display = 'none';
+        if (statusBadge) {
+          statusBadge.textContent = '🌃 Midnight Edition';
+          statusBadge.style.borderColor = 'rgba(212,175,106,0.3)';
+          statusBadge.style.color = 'var(--gold)';
+        }
+      } else if (mode === 'custom') {
+        targetPage = 'view.html';
+        const img = customPhotoDataUrl || 'og-preview-1.jpg';
+        if (ogThumb) {
+          ogThumb.style.display = 'block';
+          ogThumb.src = img;
+        }
+        if (noThumbBadge) noThumbBadge.style.display = 'none';
+        if (statusBadge) {
+          statusBadge.textContent = '📷 Custom Cover';
+          statusBadge.style.borderColor = 'rgba(212,175,106,0.5)';
+          statusBadge.style.color = 'var(--gold)';
+        }
+        if (customPhotoDataUrl && !customPhotoDataUrl.startsWith('data:')) {
+          extraQuery = `&og_img=${encodeURIComponent(customPhotoDataUrl)}`;
+        }
+      } else {
+        // Sunset (Default)
+        targetPage = 'view.html';
+        if (ogThumb) {
+          ogThumb.style.display = 'block';
+          ogThumb.src = 'og-preview-1.jpg';
+        }
+        if (noThumbBadge) noThumbBadge.style.display = 'none';
+        if (statusBadge) {
+          statusBadge.textContent = '🌅 Sunset Edition';
+          statusBadge.style.borderColor = 'rgba(212,175,106,0.3)';
+          statusBadge.style.color = 'var(--gold)';
+        }
+      }
+
+      currentViewUrl = `${baseDir}${targetPage}?id=${encodeURIComponent(cleanDocId)}${extraQuery}`;
+      if (linkInput) linkInput.value = currentViewUrl;
+      if (openBtn) openBtn.href = currentViewUrl;
+
+      if (whatsappBtn) {
+        const shareMsg = effectiveSlug
+          ? `${currentViewUrl}\n\n✨ Open my custom keepsake on WishCraft: wishcraft.live/${effectiveSlug}!`
+          : `${currentViewUrl}\n\n✨ A special interactive digital gift awaits you on WishCraft!`;
+        whatsappBtn.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareMsg)}`;
+      }
+
+      if (qrContainer) {
+        qrContainer.innerHTML = '';
+        try {
+          const qrCanvas = document.createElement('canvas');
+          QRCode.toCanvas(qrCanvas, currentViewUrl, { 
+            width: 190, 
+            margin: 1, 
+            color: { dark: '#D4AF6A', light: '#14161C' } 
+          });
+          qrCanvas.style.borderRadius = '10px';
+          qrCanvas.style.display = 'block';
+          qrCanvas.style.boxShadow = '0 6px 20px rgba(0,0,0,0.5)';
+          qrContainer.appendChild(qrCanvas);
+        } catch (qrErr) {
+          console.warn("QR code generation failed:", qrErr);
+        }
+      }
+    }
+
+    // Bind Photo Selection Buttons
+    if (btnSunset) btnSunset.onclick = () => applyPhotoOption('sunset');
+    if (btnMidnight) btnMidnight.onclick = () => applyPhotoOption('midnight');
+    if (btnCustom) btnCustom.onclick = () => {
+      highlightActivePhotoBtn('custom');
+      if (customPhotoDataUrl) applyPhotoOption('custom');
+      else if (customPanel) customPanel.style.display = 'block';
+    };
+    if (btnDisable) btnDisable.onclick = () => applyPhotoOption('none');
+
+    if (customFileInput) {
+      customFileInput.onchange = (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = (re) => {
+            customPhotoDataUrl = re.target.result;
+            try { localStorage.setItem('wishcraft_share_custom_photo', customPhotoDataUrl); } catch(err){}
+            applyPhotoOption('custom');
+          };
+          reader.readAsDataURL(file);
+        }
+      };
+    }
+
+    if (customUrlInput) {
+      customUrlInput.oninput = (e) => {
+        const url = e.target.value.trim();
+        if (url) {
+          customPhotoDataUrl = url;
+          try { localStorage.setItem('wishcraft_share_custom_photo', url); } catch(err){}
+          applyPhotoOption('custom');
+        }
+      };
+    }
+
+    renderShareWishPhotosChips();
+    applyPhotoOption(currentPhotoOption);
 
     // Custom Site badge container in share modal
     let customSlugBadge = document.getElementById('shareGiftCustomSlugBadge');
@@ -13465,59 +13749,11 @@ Anyone who enters this code in Account > Redeem will permanently unlock this tem
     }
     if (customSlugBadge) {
       if (effectiveSlug) {
-        customSlugBadge.innerHTML = `<span>👑 Custom Site Name:</span> <strong style="font-family:var(--mono); color:#fff; letter-spacing:0.02em;">wishcraft.live/${escapeHtml(effectiveSlug)}</strong>`;
+        customSlugBadge.innerHTML = `<span>👑 Custom Link:</span> <strong style="font-family:var(--mono); color:#fff; letter-spacing:0.02em;">wishcraft.live/${escapeHtml(effectiveSlug)}</strong>`;
         customSlugBadge.style.display = 'inline-flex';
       } else {
         customSlugBadge.style.display = 'none';
       }
-    }
-
-    function updateOgDisplay(idx) {
-      const targetPage = (idx === 2) ? 'view2.html' : 'view.html';
-      if (ogThumb) ogThumb.src = idx === 2 ? 'og-preview-2.jpg' : 'og-preview-1.jpg';
-      if (ogLabel) ogLabel.textContent = idx === 2 ? '✨ Social Preview: Midnight Edition (2/2)' : '✨ Social Preview: Sunset Edition (1/2)';
-      viewUrl = `${baseDir}${targetPage}?id=${encodeURIComponent(cleanDocId)}`;
-      if (linkInput) linkInput.value = viewUrl;
-      if (openBtn) openBtn.href = viewUrl;
-      if (whatsappBtn) {
-        // Putting the URL on line 1 guarantees WhatsApp, iMessage, and Telegram scrapers detect and load the preview immediately
-        const shareMsg = effectiveSlug
-          ? `${viewUrl}\n\n✨ Open my custom keepsake on WishCraft: wishcraft.live/${effectiveSlug}!`
-          : `${viewUrl}\n\n✨ A special interactive digital gift awaits you on WishCraft!`;
-        whatsappBtn.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareMsg)}`;
-      }
-      if (qrContainer) {
-        qrContainer.innerHTML = '';
-        try {
-          const qrCanvas = document.createElement('canvas');
-          QRCode.toCanvas(qrCanvas, viewUrl, { 
-            width: 200, 
-            margin: 1, 
-            color: { dark: '#D4AF6A', light: '#14161C' } 
-          });
-          qrCanvas.style.borderRadius = '12px';
-          qrCanvas.style.display = 'block';
-          qrCanvas.style.boxShadow = '0 8px 24px rgba(0,0,0,0.5)';
-          qrContainer.appendChild(qrCanvas);
-        } catch (qrErr) {
-          console.warn("QR code generation failed:", qrErr);
-        }
-      }
-    }
-
-    updateOgDisplay(ogIndex);
-
-    if (switchBtn) {
-      switchBtn.onclick = () => {
-        ogIndex = (ogIndex === 1) ? 2 : 1;
-        localStorage.setItem('wishcraft_og_variant', ogIndex);
-        updateOgDisplay(ogIndex);
-      };
-    }
-
-    if (copyBtn) {
-      copyBtn.textContent = "📋 Copy Link";
-      copyBtn.style.background = "";
     }
 
     // Native Web Share API if supported on mobile
@@ -13528,8 +13764,8 @@ Anyone who enters this code in Account > Redeem will permanently unlock this tem
           try {
             await navigator.share({
               title: 'A Gift for You ✨',
-              text: 'I crafted an interactive experience for you!',
-              url: viewUrl
+              text: 'I crafted an interactive keepsake experience for you!',
+              url: currentViewUrl
             });
           } catch(err) {
             if (err.name !== 'AbortError') console.warn(err);
@@ -13542,18 +13778,9 @@ Anyone who enters this code in Account > Redeem will permanently unlock this tem
 
     if (shareModal) {
       shareModal.style.display = 'flex';
-    } else {
-      // Fallback
-      window.appModal({
-        title: "Share Your Gift",
-        msg: "Copy the link below:\n\n" + viewUrl,
-        type: 'prompt',
-        inputVal: viewUrl
-      });
     }
   }
 
-  // Setup Share Gift Modal click events
   const closeShareGiftBtn = document.getElementById('closeShareGiftBtn');
   const shareGiftModal = document.getElementById('shareGiftModal');
   const shareGiftCopyBtn = document.getElementById('shareGiftCopyBtn');
@@ -13663,50 +13890,113 @@ Anyone who enters this code in Account > Redeem will permanently unlock this tem
   </div>
 
   <!-- ================= DEDICATED SHARE GIFT MODAL ================= -->
-  <div id="shareGiftModal" style="display:none; position:fixed; inset:0; z-index:999999; background:rgba(0,0,0,0.78); backdrop-filter:blur(10px); align-items:center; justify-content:center; padding:16px;">
-    <div style="background:#12141a; border:1px solid rgba(212,175,106,0.3); border-radius:20px; width:min(480px,94vw); padding:26px 20px 22px; display:flex; flex-direction:column; align-items:center; text-align:center; position:relative; box-shadow:0 24px 60px rgba(0,0,0,0.85);">
-      <button id="closeShareGiftBtn" style="position:absolute; top:16px; right:16px; background:none; border:none; color:#888; font-size:22px; cursor:pointer; line-height:1; width:32px; height:32px; display:flex; align-items:center; justify-content:center; border-radius:50%; transition:0.2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#888'">&times;</button>
+  <div id="shareGiftModal" style="display:none; position:fixed; inset:0; z-index:999999; background:rgba(0,0,0,0.85); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); align-items:center; justify-content:center; padding:16px;">
+    <div class="custom-scroll" style="background:linear-gradient(168deg, #13161f 0%, #0c0e14 100%); border:1px solid rgba(212,175,106,0.38); border-radius:24px; width:min(520px,94vw); max-height:92vh; overflow-y:auto; padding:26px 22px 22px; display:flex; flex-direction:column; align-items:center; text-align:center; position:relative; box-shadow:0 28px 80px rgba(0,0,0,0.92), 0 0 45px rgba(212,175,106,0.12);">
       
-      <div style="width:46px; height:46px; border-radius:50%; background:rgba(212,175,106,0.12); border:1px solid rgba(212,175,106,0.4); display:flex; align-items:center; justify-content:center; font-size:22px; margin-bottom:10px;">✨</div>
-      <h3 style="margin:0 0 4px 0; font-family:var(--serif); font-size:21px; color:#fff;">Your Keepsake is Deployed!</h3>
-      <p style="margin:0 0 16px 0; font-size:12.5px; color:var(--cream-dim); max-width:340px;">Share this exclusive live link or scan the QR code to open the experience.</p>
+      <!-- Close Button -->
+      <button id="closeShareGiftBtn" style="position:absolute; top:16px; right:16px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); color:#aaa; font-size:20px; cursor:pointer; line-height:1; width:34px; height:34px; display:flex; align-items:center; justify-content:center; border-radius:50%; transition:all 0.2s;" onmouseover="this.style.color='#fff'; this.style.borderColor='var(--gold)';" onmouseout="this.style.color='#aaa'; this.style.borderColor='rgba(255,255,255,0.12)';">&times;</button>
       
-      <div id="shareGiftQrContainer" style="margin-bottom:14px;"></div>
+      <!-- Top Status Pill -->
+      <div style="display:inline-flex; align-items:center; gap:6px; background:rgba(37,211,102,0.14); border:1px solid rgba(37,211,102,0.35); padding:4px 12px; border-radius:99px; font-size:11px; font-weight:700; color:#4ade80; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:10px;">
+        <span style="width:7px; height:7px; border-radius:50%; background:#4ade80; box-shadow:0 0 8px #4ade80; display:inline-block;"></span>
+        <span>Live & Ready to Share</span>
+      </div>
 
-      <!-- Social Media Card Preview (Alternates between 2 luxury covers) -->
-      <div id="shareGiftOgPreview" style="width:100%; background:rgba(255,255,255,0.03); border:1px solid rgba(212,175,106,0.25); border-radius:12px; padding:9px 11px; margin-bottom:12px; display:flex; align-items:center; gap:10px; text-align:left;">
-        <img id="shareGiftOgThumb" src="og-preview-1.jpg" alt="Preview Cover" style="width:52px; height:52px; object-fit:cover; border-radius:8px; border:1px solid rgba(212,175,106,0.3); flex-shrink:0;">
-        <div style="flex:1; min-width:0;">
-          <div id="shareGiftOgLabel" style="font-size:11.5px; font-weight:600; color:var(--gold); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">✨ Social Preview: Sunset Edition (1/2)</div>
-          <div style="font-size:10px; color:var(--cream-dim); margin-top:2px; line-height:1.3;">Shows up on WhatsApp, iMessage, and Instagram when shared.</div>
+      <h3 style="margin:0 0 4px 0; font-family:var(--serif); font-size:23px; color:#fff; font-weight:700; letter-spacing:0.01em;">Your Keepsake is Live!</h3>
+      <p style="margin:0 0 14px 0; font-size:12.5px; color:var(--cream-dim); max-width:380px; line-height:1.45;">Share this exclusive experience directly with your recipient.</p>
+
+      <!-- HERO PRIMARY ACTION: WhatsApp Share Button -->
+      <a id="shareGiftWhatsappBtn" href="#" target="_blank" style="width:100%; padding:13px 18px; font-size:14px; font-weight:700; border-radius:14px; display:flex; justify-content:center; align-items:center; gap:10px; cursor:pointer; text-decoration:none; background:linear-gradient(135deg, #25D366 0%, #128C7E 100%); color:#05240f; border:1px solid rgba(255,255,255,0.25); box-shadow:0 6px 24px rgba(37,211,102,0.35); transition:transform 0.15s, box-shadow 0.15s; margin-bottom:14px;" onmouseover="this.style.transform='translateY(-1px)'; this.style.boxShadow='0 8px 28px rgba(37,211,102,0.45)';" onmouseout="this.style.transform='none'; this.style.boxShadow='0 6px 24px rgba(37,211,102,0.35)';">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+        <span>Share Directly on WhatsApp</span>
+      </a>
+
+      <!-- Link Copy & Open Bar -->
+      <div style="display:flex; width:100%; gap:8px; margin-bottom:14px;">
+        <input id="shareGiftLinkInput" type="text" readonly style="flex:1; background:rgba(0,0,0,0.5); border:1px solid rgba(212,175,106,0.3); border-radius:10px; padding:10px 12px; font-family:var(--mono); font-size:12px; color:var(--gold); outline:none; text-overflow:ellipsis;" onclick="this.select();">
+        <button id="shareGiftCopyBtn" class="primary-btn" style="padding:10px 16px; font-size:12.5px; font-weight:700; white-space:nowrap; border-radius:10px; cursor:pointer;">📋 Copy</button>
+        <a id="shareGiftOpenBtn" href="#" target="_blank" class="ghost-btn" style="padding:10px 14px; font-size:12px; border-radius:10px; justify-content:center; align-items:center; gap:5px; cursor:pointer; text-decoration:none; display:inline-flex; border:1px solid rgba(212,175,106,0.35); color:var(--cream); background:rgba(212,175,106,0.08);" title="Open live preview in new tab">
+          👁 Open
+        </a>
+      </div>
+
+      <!-- SOCIAL CARD & PHOTO CONTROLLER SECTION -->
+      <div id="shareSocialCardSection" style="width:100%; background:rgba(255,255,255,0.025); border:1px solid rgba(212,175,106,0.25); border-radius:14px; padding:12px 14px; margin-bottom:14px; text-align:left;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <div style="font-size:11.5px; font-weight:700; color:var(--gold); text-transform:uppercase; letter-spacing:0.04em; display:flex; align-items:center; gap:5px;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span>Social Preview Card & Photo</span>
+          </div>
+          <span id="sharePhotoStatusBadge" style="font-size:10px; font-weight:600; padding:2px 8px; border-radius:99px; background:rgba(212,175,106,0.15); color:var(--gold); border:1px solid rgba(212,175,106,0.3);">Sunset Edition</span>
         </div>
-        <button id="shareGiftSwitchOgBtn" type="button" class="ghost-btn" style="padding:5px 9px; font-size:10.5px; border-radius:8px; white-space:nowrap; cursor:pointer; border-color:rgba(212,175,106,0.35); color:var(--gold);" title="Switch preview card">
-          ↺ Switch Photo
-        </button>
+
+        <!-- Simulated Social Link Card -->
+        <div id="shareGiftOgPreview" style="background:rgba(0,0,0,0.4); border:1px solid rgba(255,255,255,0.1); border-radius:10px; padding:9px 11px; margin-bottom:10px; display:flex; align-items:center; gap:11px;">
+          <img id="shareGiftOgThumb" src="og-preview-1.jpg" alt="Preview Cover" style="width:54px; height:54px; object-fit:cover; border-radius:8px; border:1px solid rgba(212,175,106,0.3); flex-shrink:0;">
+          <div id="shareGiftNoThumbBadge" style="display:none; width:54px; height:54px; border-radius:8px; background:rgba(255,255,255,0.05); border:1px dashed rgba(255,255,255,0.2); align-items:center; justify-content:center; flex-shrink:0; font-size:18px;">
+            🚫
+          </div>
+          <div style="flex:1; min-width:0;">
+            <div id="shareGiftOgTitle" style="font-size:12px; font-weight:700; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">A Special Gift For You ✨</div>
+            <div id="shareGiftOgLabel" style="font-size:10.5px; color:var(--cream-dim); margin-top:2px; line-height:1.3; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Open this interactive digital keepsake...</div>
+            <div style="font-size:9.5px; color:var(--gold); font-family:var(--mono); margin-top:2px; opacity:0.85;">wishcraft.live</div>
+          </div>
+        </div>
+
+        <!-- Photo Selection Toolbar -->
+        <div style="font-size:10.5px; color:var(--cream-dim); margin-bottom:6px;">Choose cover photo for WhatsApp & social shares:</div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+          <button type="button" id="sharePreset1Btn" class="ghost-btn" style="padding:5px 9px; font-size:11px; border-radius:8px; border-color:rgba(212,175,106,0.4); color:var(--gold); cursor:pointer;">
+            🌅 Sunset
+          </button>
+          <button type="button" id="sharePreset2Btn" class="ghost-btn" style="padding:5px 9px; font-size:11px; border-radius:8px; border-color:rgba(255,255,255,0.15); color:var(--cream-dim); cursor:pointer;">
+            🌃 Midnight
+          </button>
+          <button type="button" id="shareCustomPhotoToggleBtn" class="ghost-btn" style="padding:5px 9px; font-size:11px; border-radius:8px; border-color:rgba(255,255,255,0.15); color:var(--cream-dim); cursor:pointer;">
+            📷 Custom Photo
+          </button>
+          <button type="button" id="shareDisablePhotoBtn" class="ghost-btn" style="padding:5px 9px; font-size:11px; border-radius:8px; border-color:rgba(255,255,255,0.15); color:var(--cream-dim); cursor:pointer;">
+            🚫 No Photo (Text Only)
+          </button>
+        </div>
+
+        <!-- Hidden input and dropdown for custom photo -->
+        <input type="file" id="shareCustomPhotoFileInput" accept="image/*" style="display:none;">
+        <div id="shareCustomPhotoPanel" style="display:none; background:rgba(0,0,0,0.3); border:1px solid rgba(212,175,106,0.25); border-radius:8px; padding:8px 10px; margin-top:6px;">
+          <div style="display:flex; gap:6px; align-items:center; margin-bottom:6px;">
+            <button type="button" class="ghost-btn" onclick="document.getElementById('shareCustomPhotoFileInput').click()" style="padding:5px 9px; font-size:10.5px; border-radius:6px; cursor:pointer; color:var(--gold); border-color:rgba(212,175,106,0.4); white-space:nowrap;">
+              📁 Upload Image
+            </button>
+            <input type="text" id="shareCustomPhotoUrlInput" placeholder="or paste image URL (https://...)" style="flex:1; background:rgba(0,0,0,0.4); border:1px solid rgba(255,255,255,0.12); border-radius:6px; padding:5px 8px; font-size:11px; color:#fff; outline:none;">
+          </div>
+          <!-- Wish uploaded memory photos chips if available -->
+          <div id="shareWishPhotosList" style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;"></div>
+        </div>
       </div>
 
-      <div style="display:flex; width:100%; gap:8px; margin-bottom:10px;">
-        <input id="shareGiftLinkInput" type="text" readonly style="flex:1; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:10px 12px; font-family:var(--mono); font-size:12px; color:var(--gold); outline:none; text-overflow:ellipsis;" onclick="this.select();">
-        <button id="shareGiftCopyBtn" class="primary-btn" style="padding:10px 14px; font-size:12px; font-weight:600; white-space:nowrap; border-radius:10px; cursor:pointer;">📋 Copy Link</button>
+      <!-- QR Code Showcase Box -->
+      <div style="background:rgba(0,0,0,0.3); border:1px solid rgba(212,175,106,0.2); border-radius:14px; padding:12px; margin-bottom:14px; width:100%; display:flex; flex-direction:column; align-items:center;">
+        <div id="shareGiftQrContainer" style="margin-bottom:6px;"></div>
+        <div style="font-size:11px; color:var(--cream-dim);">Scan with camera to preview or open instantly on mobile</div>
       </div>
 
-      <div style="display:flex; width:100%; gap:8px; margin-bottom:10px;">
-        <a id="shareGiftWhatsappBtn" href="#" target="_blank" class="primary-btn" style="flex:1; padding:10px 12px; font-size:12px; font-weight:600; border-radius:10px; justify-content:center; align-items:center; gap:6px; cursor:pointer; text-decoration:none; display:inline-flex; background:#25D366; color:#0b2912; border:none;">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-          Share on WhatsApp
-        </a>
-        <a id="shareGiftOpenBtn" href="#" target="_blank" class="ghost-btn" style="flex:1; padding:10px 12px; font-size:12px; border-radius:10px; justify-content:center; align-items:center; gap:6px; cursor:pointer; text-decoration:none; display:inline-flex; border:1px solid rgba(212,175,106,0.35); color:var(--cream); background:rgba(212,175,106,0.08);">
-          👁 Open Live
-        </a>
+      <!-- STANDALONE HTML DOWNLOAD SECTION -->
+      <div style="width:100%; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:10px 12px; margin-bottom:8px;">
+        <div style="font-size:11px; font-weight:700; color:var(--gold); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:8px; text-align:left; display:flex; align-items:center; justify-content:space-between;">
+          <span>💾 Download Standalone File</span>
+          <span style="font-size:10px; color:var(--cream-dim); text-transform:none;">Offline & self-host ready</span>
+        </div>
+        <div style="display:flex; gap:8px; width:100%;">
+          <button id="shareDownloadCleanBtn" type="button" class="tmpl-btn-primary" style="flex:1; padding:9px 10px; font-size:11.5px; font-weight:700; border-radius:8px; justify-content:center; align-items:center; gap:5px; cursor:pointer; background:linear-gradient(135deg, rgba(212,175,106,0.35), rgba(212,175,106,0.15)); border:1px solid rgba(212,175,106,0.5); color:#fff;" onclick="window.downloadProCode()">
+            <span>✨ Clean (No Watermark)</span>
+          </button>
+          <button id="shareDownloadWatermarkBtn" type="button" class="ghost-btn" style="flex:1; padding:9px 10px; font-size:11.5px; border-radius:8px; justify-content:center; align-items:center; gap:5px; cursor:pointer; border-color:rgba(255,255,255,0.18); color:var(--cream-dim);" onclick="window.downloadFreeCode()">
+            <span>📄 With Watermark</span>
+          </button>
+        </div>
       </div>
 
-      <div style="width:100%; margin-top:2px;">
-        <button type="button" onclick="window.openExportModal()" class="ghost-btn" style="width:100%; justify-content:center; padding:8px; font-size:11.5px; border-radius:8px; border-color:rgba(255,255,255,0.12); color:var(--cream-dim); cursor:pointer;">
-          💾 Download Standalone HTML Backup
-        </button>
-      </div>
-
-      <button id="shareGiftNativeBtn" class="ghost-btn" style="display:none; width:100%; padding:9px; font-size:12px; border-radius:8px; justify-content:center; align-items:center; gap:8px; cursor:pointer; margin-top:8px;">📲 Open Mobile Share Menu</button>
+      <button id="shareGiftNativeBtn" class="ghost-btn" style="display:none; width:100%; padding:9px; font-size:12px; border-radius:8px; justify-content:center; align-items:center; gap:8px; cursor:pointer; margin-top:4px;">📲 Open Mobile Share Menu</button>
     </div>
   </div>
 

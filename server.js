@@ -1,3 +1,4 @@
+import fs from 'fs';
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
@@ -22,6 +23,29 @@ app.use(express.static(__dirname));
 
 // Clean routes for About / Creator
 app.get('/about', (req, res) => res.sendFile(path.join(__dirname, 'about.html')));
+
+// Dynamic View Route for Open Graph previews (Clean/Custom/No-photo)
+app.get('/view.html', (req, res) => {
+  if (req.query.no_og === '1' || req.query.og === 'none') {
+    return res.sendFile(path.join(__dirname, 'view-clean.html'));
+  }
+  const customImg = req.query.og_img || req.query.custom_img;
+  if (customImg && typeof customImg === 'string') {
+    try {
+      let html = fs.readFileSync(path.join(__dirname, 'view.html'), 'utf8');
+      const safeImg = customImg.replace(/"/g, '&quot;');
+      html = html.replace(/https:\/\/wishcraft-12\.netlify\.app\/og-preview-1\.jpg/g, safeImg);
+      return res.send(html);
+    } catch(e) {
+      console.warn("Custom OG injection error:", e);
+    }
+  }
+  return res.sendFile(path.join(__dirname, 'view.html'));
+});
+
+app.get('/view-clean.html', (req, res) => {
+  return res.sendFile(path.join(__dirname, 'view-clean.html'));
+});
 app.get('/creator', (req, res) => res.redirect(301, '/about'));
 
 // Favicon handler
