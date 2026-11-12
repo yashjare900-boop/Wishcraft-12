@@ -4832,35 +4832,7 @@
       <div class="tmpl-studio-controls-col" id="tmplStudioControlsCol">
         <div class="tmpl-customizer open" id="tmplCustomizerView" style="display: flex; background: transparent; border: none; padding: 0; gap: 14px;">
           
-          <!-- Palette / Look Picker -->
-          <div class="tmpl-sec-group">
-            <div class="tmpl-sec-header">
-              <div class="tmpl-sec-header-left">
-                <span style="color:var(--gold);">✦</span>
-                <span>Pick a Look & Atmosphere</span>
-              </div>
-              <div class="tmpl-sec-chevron">⌄</div>
-            </div>
-            <div class="tmpl-sec-body">
-              <div class="tmpl-looks-bar" id="tmplLooksBar">
-                <div class="tmpl-look-chip active" data-look="royal-velvet" data-color="#d4af6a">
-                  <span class="tmpl-look-dot" style="background:#d4af6a;"></span>
-                  <span>Royal Velvet (Gold)</span>
-                </div>
-                <div class="tmpl-look-chip" data-look="sunset-romance" data-color="#ff758c">
-                  <span class="tmpl-look-dot" style="background:#ff758c;"></span>
-                  <span>Sunset Glow (Rose)</span>
-                </div>
-                <div class="tmpl-look-chip" data-look="sapphire-vault" data-color="#38bdf8">
-                  <span class="tmpl-look-dot" style="background:#38bdf8;"></span>
-                  <span>Sapphire Star (Cyan)</span>
-                </div>
-                <div class="tmpl-look-chip" data-look="emerald-vault" data-color="#10b981">
-                  <span class="tmpl-look-dot" style="background:#10b981;"></span>
-                  <span>Emerald Luxury (Green)</span>
-                </div>
-              </div>
-            </div>
+          
           </div>
 
           <!-- UNLOCKED / GATED BANNER FOR NON-SUBSCRIBED PREVIEW -->
@@ -5085,6 +5057,27 @@ we are always connected by the heart.">
             </div>
           </div>
 
+          
+              <!-- Grand Finale Question & 10/10 Box -->
+              <div id="tmplFinaleBoxGroup" style="margin-top:14px; padding-top:14px; border-top:1px dashed rgba(255,255,255,0.15);">
+                <div style="font-size:12px; font-weight:700; color:var(--gold); margin-bottom:8px; display:flex; align-items:center; gap:6px;">
+                  <span>✨</span>
+                  <span>Grand Finale Question / 10/10 Box</span>
+                </div>
+                <div class="tmpl-input-group" style="margin-bottom:8px;">
+                  <label id="tmplFinaleIntroLabel">Finale Question Heading</label>
+                  <input type="text" id="tmplFinaleIntro" value="Anddd in the end I have a small question 🙈" placeholder="e.g. Anddd in the end I have a small question 🙈">
+                </div>
+                <div class="tmpl-input-group" style="margin-bottom:8px;">
+                  <label id="tmplFinaleQuestionLabel">Finale Question Hook</label>
+                  <input type="text" id="tmplFinaleQuestion" value="Know what you are to me? 🥹✨" placeholder="e.g. Know what you are to me? 🥹✨">
+                </div>
+                <div class="tmpl-input-group">
+                  <label id="tmplFinaleAnswerLabel">Finale 10/10 Golden Answer</label>
+                  <input type="text" id="tmplFinaleAnswer" value="An absolute 10/10, forever and always! 💖👑" placeholder="e.g. An absolute 10/10, forever and always! 💖👑">
+                </div>
+              </div>
+
           <!-- GROUP 6: Photo Memories -->
           <div class="tmpl-sec-group" id="tmplPhotosGroup">
             <div class="tmpl-sec-header">
@@ -5146,14 +5139,7 @@ we are always connected by the heart.">
                     <span>🎵</span>
                     <span>Khat (Acoustic Vinyl)</span>
                   </button>
-                  <button type="button" class="tmpl-song-chip" data-song="https://assets.mixkit.co/music/preview/mixkit-romantic-moment-1033.mp3" data-name="Acoustic Romance">
-                    <span>✨</span>
-                    <span>Acoustic Romance</span>
-                  </button>
-                  <button type="button" class="tmpl-song-chip" data-song="https://assets.mixkit.co/music/preview/mixkit-chill-bro-494.mp3" data-name="Lofi Velvet Nights">
-                    <span>🌙</span>
-                    <span>Lofi Velvet Nights</span>
-                  </button>
+                  
                 </div>
               </div>
 
@@ -9511,10 +9497,17 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
       birthYear: 2012,
       passcode: '151012',
       passcodeHint: 'Day of Birth (DDMMYY) — 151012',
-      scratchGift1Name: 'Luxury Nail & Spa Session',
+      treat1Title: 'Luxury Nail Session',
+      scratchGift1Name: 'Luxury Nail Session',
+      treat1Desc: 'Full custom manicure, gel extensions & luxury pamper day!',
       scratchGift1Note: 'Full custom manicure, gel extensions & luxury pamper day!',
-      scratchGift2Name: 'Designer Lip Gloss & Treat',
+      treat2Title: 'Designer Lip Gloss',
+      scratchGift2Name: 'Designer Lip Gloss',
+      treat2Desc: 'Exclusive designer cosmetics & favorite sweet treats!',
       scratchGift2Note: 'Exclusive designer cosmetics & favorite sweet treats!',
+      finaleIntro: 'Anddd in the end I have a small question 🙈',
+      finaleQuestion: 'Know what you are to me? 🥹✨',
+      finaleAnswer: 'An absolute 10/10, forever and always! 💖👑',
       letter1: 'You are not just an incredible person in my life; you bring a warmth, laughter, and rare brilliance that makes every single day vastly more colorful.',
       letter2: 'From our quietest conversations to our biggest milestones, having you along for the journey is one of the greatest blessings imaginable.',
       letter3: 'Always stay the fierce, genuine, radiant soul that you are. May all your dreams unfold with effortless grace and triumph.',
@@ -10008,6 +10001,9 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
     const letter2 = getVal('tmplLetter2', preset.letter2 || "");
     const letter3 = getVal('tmplLetter3', preset.letter3 || "");
     const letter4 = getVal('tmplLetter4', preset.letter4 || "");
+    const finaleIntro = getVal('tmplFinaleIntro', preset.finaleIntro || "Anddd in the end I have a small question 🙈");
+    const finaleQuestion = getVal('tmplFinaleQuestion', preset.finaleQuestion || "Know what you are to me? 🥹✨");
+    const finaleAnswer = getVal('tmplFinaleAnswer', preset.finaleAnswer || "An absolute 10/10, forever and always! 💖👑");
     const songUrl = window._customSongDataUrl || getVal('tmplSongUrlInput', preset.musicUrl || preset.songUrl || "khat.mp3");
 
     const tmplToggle = document.getElementById('tmplShowWatermark');
@@ -10063,6 +10059,9 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
       letter4: letter4,
       songUrl: songUrl,
       musicUrl: songUrl,
+      finaleIntro: finaleIntro,
+      finaleQuestion: finaleQuestion,
+      finaleAnswer: finaleAnswer,
       disabledScenes: disabledList,
       photos: (window.customTmplPhotos || []).filter(Boolean),
       showWatermark: showWatermark,
@@ -10307,6 +10306,11 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
       fill('tmplLetter2', preset.letter2 || '');
       fill('tmplLetter3', preset.letter3 || '');
       fill('tmplLetter4', preset.letter4 || '');
+      fill('tmplFinaleIntro', preset.finaleIntro || 'Anddd in the end I have a small question 🙈');
+      fill('tmplFinaleQuestion', preset.finaleQuestion || 'Know what you are to me? 🥹✨');
+      fill('tmplFinaleAnswer', preset.finaleAnswer || 'An absolute 10/10, forever and always! 💖👑');
+      const finaleBox = document.getElementById('tmplFinaleBoxGroup');
+      if (finaleBox) finaleBox.style.display = isVelvetGlass ? 'block' : 'none';
       const songInp = document.getElementById('tmplSongUrlInput');
       if (songInp && !window._customSongDataUrl) {
         songInp.value = preset.musicUrl || preset.songUrl || "khat.mp3";
@@ -11849,24 +11853,39 @@ https://wishcraft-12.netlify.app
 
     if (playBtn && previewAudio) {
       playBtn.addEventListener('click', () => {
-        const currentSrc = window._customSongDataUrl || (songInput ? songInput.value.trim() : 'khat.mp3') || 'khat.mp3';
-        if (!previewAudio.src || previewAudio.src !== currentSrc) {
-          previewAudio.src = currentSrc;
-        }
-        if (previewAudio.paused) {
-          previewAudio.play().then(() => {
-            if (playIcon) playIcon.textContent = '⏸';
-            if (playText) playText.textContent = 'Pause';
-          }).catch(err => {
-            console.warn('Playback error:', err);
-          });
-        } else {
+        const rawSrc = window._customSongDataUrl || (songInput ? songInput.value.trim() : 'khat.mp3') || 'khat.mp3';
+        let resolvedSrc = rawSrc;
+        try {
+          resolvedSrc = new URL(rawSrc, window.location.href).href;
+        } catch(e) {}
+
+        // If audio is currently playing, pause it immediately
+        if (!previewAudio.paused) {
           previewAudio.pause();
           if (playIcon) playIcon.textContent = '▶';
           if (playText) playText.textContent = 'Preview';
+          return;
         }
+
+        // If paused, ensure source is loaded then play
+        if (previewAudio.src !== resolvedSrc) {
+          previewAudio.src = resolvedSrc;
+        }
+
+        previewAudio.play().then(() => {
+          if (playIcon) playIcon.textContent = '⏸';
+          if (playText) playText.textContent = 'Pause';
+        }).catch(err => {
+          console.warn('Playback error:', err);
+          if (playIcon) playIcon.textContent = '▶';
+          if (playText) playText.textContent = 'Preview';
+        });
       });
       previewAudio.addEventListener('ended', () => {
+        if (playIcon) playIcon.textContent = '▶';
+        if (playText) playText.textContent = 'Preview';
+      });
+      previewAudio.addEventListener('pause', () => {
         if (playIcon) playIcon.textContent = '▶';
         if (playText) playText.textContent = 'Preview';
       });
