@@ -2377,6 +2377,46 @@
     box-shadow: 0 35px 90px rgba(0,0,0,0.96), 0 0 50px rgba(212,175,106,0.12), inset 0 1px 1px rgba(255,255,255,0.12);
     background: linear-gradient(175deg, #130f1e 0%, #09070f 100%);
     border-radius: 22px;
+    overflow: hidden !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+  }
+  .wc-checkout-body {
+    padding: 20px 18px 24px;
+    display: flex; flex-direction: column; gap: 16px;
+    max-height: 84vh; overflow-y: auto;
+    overflow-x: hidden !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  @media (max-width: 600px) {
+    .wc-checkout-card {
+      border-radius: 16px !important;
+      width: 95vw !important;
+      margin: 0 auto !important;
+    }
+    .wc-checkout-body {
+      padding: 16px 12px 20px !important;
+    }
+    .checkout-identity-row {
+      flex-direction: column !important;
+      gap: 10px !important;
+    }
+    .upi-luxury-box {
+      padding: 14px 12px !important;
+      gap: 14px !important;
+    }
+    .upi-qr-gold-frame {
+      width: 140px !important;
+      height: 140px !important;
+    }
+  }
+  .wc-checkout-card-old {
+    max-width: 660px; width: 100%;
+    border: 1px solid rgba(212,175,106,0.38);
+    box-shadow: 0 35px 90px rgba(0,0,0,0.96), 0 0 50px rgba(212,175,106,0.12), inset 0 1px 1px rgba(255,255,255,0.12);
+    background: linear-gradient(175deg, #130f1e 0%, #09070f 100%);
+    border-radius: 22px;
     overflow: hidden;
   }
   .wc-checkout-body {
@@ -3348,44 +3388,51 @@
     display: none;
   }
   @media (max-width: 991px) {
+    /* iPhone Floating Bottom Switcher Dock (< 992px) */
     .tmpl-mobile-view-tabs {
       display: flex !important;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 8px 14px;
-      background: rgba(14, 12, 18, 0.98);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      position: sticky;
-      top: 50px;
-      z-index: 999;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      width: 100%;
-      box-sizing: border-box;
+      gap: 6px;
+      padding: 5px !important;
+      background: rgba(18, 14, 25, 0.95) !important;
+      backdrop-filter: blur(24px) !important;
+      -webkit-backdrop-filter: blur(24px) !important;
+      border: 1px solid rgba(212, 175, 106, 0.45) !important;
+      position: fixed !important;
+      bottom: 20px !important;
+      top: auto !important;
+      left: 50% !important;
+      transform: translateX(-50%) !important;
+      z-index: 1050 !important;
+      width: auto !important;
+      max-width: 92vw !important;
+      border-radius: 99px !important;
+      box-shadow: 0 12px 38px rgba(0, 0, 0, 0.9), 0 0 25px rgba(212, 175, 106, 0.28) !important;
+      box-sizing: border-box !important;
     }
     .tmpl-mobile-tab-btn {
-      flex: 1;
-      max-width: 200px;
-      padding: 8px 14px;
-      font-size: 12px;
-      font-weight: 600;
-      border-radius: 99px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--cream-dim);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      cursor: pointer;
-      transition: all 0.2s ease;
+      flex: 0 1 auto !important;
+      padding: 10px 22px !important;
+      font-size: 13px !important;
+      font-weight: 700 !important;
+      border-radius: 99px !important;
+      border: 1px solid transparent !important;
+      background: transparent !important;
+      color: var(--cream-dim) !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 6px !important;
+      cursor: pointer !important;
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
+      white-space: nowrap !important;
     }
     .tmpl-mobile-tab-btn.active {
-      background: rgba(212, 175, 106, 0.22) !important;
+      background: linear-gradient(135deg, rgba(212,175,106,0.38), rgba(212,175,106,0.18)) !important;
       border-color: var(--gold) !important;
-      color: var(--gold) !important;
-      box-shadow: 0 0 14px rgba(212, 175, 106, 0.3) !important;
+      color: #fff !important;
+      box-shadow: 0 3px 16px rgba(212, 175, 106, 0.45) !important;
     }
 
     /* Mobile Separate Edit vs Preview Tabs */
@@ -3394,12 +3441,27 @@
     }
     .template-studio-view.mobile-mode-edit .tmpl-studio-controls-col {
       display: flex !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      padding-bottom: 95px !important;
     }
     .template-studio-view.mobile-mode-preview .tmpl-studio-controls-col {
       display: none !important;
     }
     .template-studio-view.mobile-mode-preview .tmpl-studio-preview-col {
       display: flex !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      padding-bottom: 95px !important;
+    }
+    .template-studio-view.mobile-mode-preview .tmpl-studio-viewport-wrap {
+      width: 100% !important;
+      max-width: 100vw !important;
+      height: calc(100vh - 140px) !important;
+      min-height: 480px !important;
+      overflow: hidden !important;
+      position: relative !important;
+      box-sizing: border-box !important;
     }
   }
 
@@ -5950,15 +6012,20 @@ we are always connected by the heart.">
         </div>
 
         <!-- Payment Method Tabs (Strictly Real Payment Rails: Direct UPI & Razorpay) -->
-        <div class="checkout-method-tabs" id="checkoutMethodTabs">
+        <div class="checkout-method-tabs" id="checkoutMethodTabs" style="display:none !important;">
           <button type="button" class="checkout-tab-btn active" data-tab="upi">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
             <span>Direct UPI QR & 1-Tap Pay</span>
           </button>
-          <button type="button" class="checkout-tab-btn" data-tab="razorpay">
+          <button type="button" class="checkout-tab-btn" data-tab="razorpay" style="display:none !important;">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
             <span>Razorpay / Cards / NetBanking</span>
           </button>
+        </div>
+        <!-- Single Official Payment Rail Badge (Direct UPI QR) -->
+        <div style="display:flex; align-items:center; justify-content:center; gap:8px; background:rgba(212,175,106,0.1); border:1px solid rgba(212,175,106,0.35); border-radius:12px; padding:10px 14px; margin-bottom:4px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span style="font-size:12.5px; font-weight:700; color:#fff;">Direct Merchant UPI QR (Zero Gateway Fees)</span>
         </div>
 
         <!-- RAIL 1: Direct Instant UPI Content -->
@@ -6010,7 +6077,7 @@ we are always connected by the heart.">
         </div>
 
         <!-- RAIL 2: Razorpay Gateway Content -->
-        <div class="checkout-tab-panel" id="tabPanelRazorpay">
+        <div class="checkout-tab-panel" id="tabPanelRazorpay" style="display:none !important;">
           <div class="razorpay-luxury-box">
             <div class="razorpay-card-brands">
               <span class="rzp-brand-badge">VISA</span>
@@ -10539,6 +10606,8 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
       if (Array.isArray(history)) {
         const hasPurchased = history.some(tx => {
           if (!tx) return false;
+          // STRICT SECURITY: Only COMPLETED or APPROVED transactions unlock templates!
+          if (tx.status && tx.status !== 'COMPLETED' && tx.status !== 'APPROVED') return false;
           if (tx.tmplId === targetId) return true;
           if (Array.isArray(tx.unlockedTemplates) && tx.unlockedTemplates.includes(targetId)) return true;
           if (tx.itemType === 'studio_all_access' || tx.itemType === 'all_access' || tx.itemType === 'bundle_all') return true;
@@ -11458,23 +11527,27 @@ https://wishcraft-12.netlify.app
         return;
       }
 
-      verifyUpiPaymentBtn.textContent = 'Recording Reference...';
+      verifyUpiPaymentBtn.textContent = 'Submitting Reference...';
       verifyUpiPaymentBtn.disabled = true;
-
-      // Admin accounts get instant verified unlock for testing; customers get recorded for admin reconciliation
-      const currentEmail = (window.currentUserEmail || (typeof auth !== 'undefined' && auth && auth.currentUser ? auth.currentUser.email : '')).toLowerCase();
-      const adminList = ["yashjare12@gmail.com", "yashjare081@gmail.com", "yashjare900@gmail.com"];
-      const isAdmin = adminList.includes(currentEmail);
 
       setTimeout(() => {
         verifyUpiPaymentBtn.textContent = 'Verify & Activate';
         verifyUpiPaymentBtn.disabled = false;
 
+        // UTR submission is strictly PENDING until verified by admin/bank!
+        // Entering random 12-digit numbers will NOT unlock the template.
         window.completeWishcraftPayment({
           paymentMethod: 'Direct UPI QR',
           utr: utrVal,
-          isVerified: isAdmin // Admin gets instant unlock; normal users get pending verification
+          isVerified: false // Strictly false: requires admin/bank verification!
         });
+
+        if (typeof window.appModal === 'function') {
+          window.appModal({
+            title: "UTR Submitted for Verification ⏳",
+            msg: "Your UPI Reference (UTR: " + utrVal + ") has been recorded and submitted for review.\n\nOur admin team is verifying the payment against our merchant bank account. Once confirmed, your template pass will activate automatically within a few minutes!"
+          });
+        }
       }, 700);
     });
   }
