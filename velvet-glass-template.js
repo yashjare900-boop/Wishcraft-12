@@ -76,7 +76,7 @@
     const defaultPasscode = birthDayStr + birthMonthNum + String(birthYear).slice(-2);
     const passcode = String(data.passcode || defaultPasscode).trim();
     const targetDateTime = data.targetDateTime || (birthYear + "-" + birthMonthNum + "-" + birthDayStr + "T" + String(birthHours).padStart(2, "0") + ":" + String(birthMins).padStart(2, "0") + ":00");
-    const songUrl = data.songUrl || "khat.mp3";
+    const songUrl = data.songUrl || data.musicUrl || "khat.mp3";
     const photos = Array.isArray(data.photos) ? data.photos.filter(Boolean) : [];
 
     // Customizable letter paragraphs

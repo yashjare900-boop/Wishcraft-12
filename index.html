@@ -3167,6 +3167,34 @@
     border: 1px solid rgba(212, 175, 106, 0.3);
   }
 
+  
+  .tmpl-song-chip {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 11.5px;
+    font-weight: 500;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.04);
+    color: #ddd;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+  }
+  .tmpl-song-chip:hover {
+    background: rgba(212, 175, 106, 0.12);
+    border-color: rgba(212, 175, 106, 0.4);
+    color: var(--gold);
+  }
+  .tmpl-song-chip.active {
+    background: rgba(212, 175, 106, 0.2) !important;
+    border-color: var(--gold) !important;
+    color: var(--gold) !important;
+    box-shadow: 0 0 12px rgba(212, 175, 106, 0.25);
+    font-weight: 600;
+  }
+
   /* Dual-Pane Workspace */
   .tmpl-studio-workspace {
     display: grid;
@@ -5093,14 +5121,86 @@ we are always connected by the heart.">
             </div>
           </div>
 
-          <!-- GROUP 7: Branding & Watermark Toggle -->
+          
+          <!-- GROUP 7: Background Music & Continuous Soundtrack -->
+          <div class="tmpl-sec-group" id="tmplSongGroup">
+            <div class="tmpl-sec-header">
+              <div class="tmpl-sec-header-left">
+                <span style="color:var(--gold);">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                </span>
+                <span id="tmplSongGroupTitle">7. Background Music &amp; Soundtrack</span>
+              </div>
+              <div class="tmpl-sec-chevron">⌄</div>
+            </div>
+            <div class="tmpl-sec-body">
+              <p style="font-size:11.5px; color:var(--cream-dim); margin:0 0 10px 0; line-height:1.5;">
+                Choose the continuous soundtrack that loops seamlessly across all story scenes, or upload your own audio file.
+              </p>
+
+              <!-- Track Presets Selector -->
+              <div style="margin-bottom:12px;">
+                <label style="font-size:11px; text-transform:uppercase; letter-spacing:1px; color:rgba(255,255,255,0.7); display:block; margin-bottom:6px;">Curated Soundtracks</label>
+                <div class="tmpl-song-presets-bar" id="tmplSongPresetsBar" style="display:flex; flex-wrap:wrap; gap:8px;">
+                  <button type="button" class="tmpl-song-chip active" data-song="khat.mp3" data-name="Khat (Acoustic Vinyl)">
+                    <span>🎵</span>
+                    <span>Khat (Acoustic Vinyl)</span>
+                  </button>
+                  <button type="button" class="tmpl-song-chip" data-song="https://assets.mixkit.co/music/preview/mixkit-romantic-moment-1033.mp3" data-name="Acoustic Romance">
+                    <span>✨</span>
+                    <span>Acoustic Romance</span>
+                  </button>
+                  <button type="button" class="tmpl-song-chip" data-song="https://assets.mixkit.co/music/preview/mixkit-chill-bro-494.mp3" data-name="Lofi Velvet Nights">
+                    <span>🌙</span>
+                    <span>Lofi Velvet Nights</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Custom Song URL / Name Input -->
+              <div class="tmpl-input-group" style="margin-bottom:10px;">
+                <label id="tmplSongUrlLabel" style="display:flex; justify-content:space-between; align-items:center;">
+                  <span>Song Track / Audio URL</span>
+                  <span id="tmplSongStatusBadge" style="font-size:10px; color:var(--gold); font-weight:600;">Active: Khat (Acoustic Vinyl)</span>
+                </label>
+                <div style="display:flex; gap:8px;">
+                  <input type="text" id="tmplSongUrlInput" value="khat.mp3" placeholder="khat.mp3 or https://.../song.mp3" style="flex:1;">
+                  <button type="button" id="tmplSongPlayPreviewBtn" class="tmpl-btn-ghost" style="padding:8px 12px; font-size:11.5px; white-space:nowrap; display:inline-flex; align-items:center; gap:5px; flex-shrink:0;" title="Test sound in studio">
+                    <span id="tmplSongPlayIcon">▶</span>
+                    <span id="tmplSongPlayText">Preview</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Upload Custom MP3 Button -->
+              <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:8px; padding:10px 12px; background:rgba(255,255,255,0.03); border:1px dashed rgba(255,255,255,0.15); border-radius:8px;">
+                <div style="font-size:11.5px; color:var(--cream-dim);">
+                  <span style="color:#fff; font-weight:600;">Upload Custom Audio:</span>
+                  <span id="tmplSongFileNameText" style="display:block; font-size:10.5px; color:#aaa; margin-top:2px;">Supports MP3, M4A, WAV up to 12MB</span>
+                </div>
+                <div style="display:flex; gap:6px;">
+                  <label for="tmplSongFileInput" style="background:linear-gradient(135deg, rgba(212,175,106,0.2), rgba(212,175,106,0.08)); border:1px solid rgba(212,175,106,0.45); color:var(--gold); border-radius:6px; padding:6px 12px; font-size:11px; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:5px; margin:0;">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    <span>Upload Song</span>
+                  </label>
+                  <button type="button" id="tmplSongResetBtn" style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.15); color:#aaa; border-radius:6px; padding:6px 10px; font-size:11px; cursor:pointer;" title="Reset back to default khat.mp3">
+                    ↺ Default
+                  </button>
+                </div>
+                <input type="file" id="tmplSongFileInput" accept="audio/*" style="display:none;">
+                <audio id="tmplStudioPreviewAudio" preload="none" style="display:none;"></audio>
+              </div>
+            </div>
+          </div>
+
+          <!-- GROUP 8: Branding & Watermark Toggle -->
           <div class="tmpl-sec-group">
             <div class="tmpl-sec-header">
               <div class="tmpl-sec-header-left">
                 <span style="color:var(--gold);">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
                 </span>
-                <span>7. Branding & Watermark</span>
+                <span>8. Branding & Watermark</span>
               </div>
               <div class="tmpl-sec-chevron">⌄</div>
             </div>
@@ -5123,14 +5223,14 @@ we are always connected by the heart.">
             </div>
           </div>
 
-          <!-- GROUP 8: Custom Site Name / Personalized Link -->
+          <!-- GROUP 9: Custom Site Name / Personalized Link -->
           <div class="tmpl-sec-group">
             <div class="tmpl-sec-header">
               <div class="tmpl-sec-header-left">
                 <span style="color:var(--gold);">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
                 </span>
-                <span>8. Custom Personalized Link</span>
+                <span>9. Custom Personalized Link</span>
                 <span id="tmplSlugProBadge" style="font-size:9.5px; background:rgba(212,175,106,0.18); border:1px solid rgba(212,175,106,0.35); color:var(--gold); padding:2px 7px; border-radius:4px; font-weight:700;">PRO</span>
               </div>
               <div class="tmpl-sec-chevron">⌄</div>
@@ -9908,6 +10008,7 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
     const letter2 = getVal('tmplLetter2', preset.letter2 || "");
     const letter3 = getVal('tmplLetter3', preset.letter3 || "");
     const letter4 = getVal('tmplLetter4', preset.letter4 || "");
+    const songUrl = window._customSongDataUrl || getVal('tmplSongUrlInput', preset.musicUrl || preset.songUrl || "khat.mp3");
 
     const tmplToggle = document.getElementById('tmplShowWatermark');
     const pubToggle = document.getElementById('publishWatermarkToggle');
@@ -9960,6 +10061,8 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
       letter2: letter2,
       letter3: letter3,
       letter4: letter4,
+      songUrl: songUrl,
+      musicUrl: songUrl,
       disabledScenes: disabledList,
       photos: (window.customTmplPhotos || []).filter(Boolean),
       showWatermark: showWatermark,
@@ -10204,6 +10307,10 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
       fill('tmplLetter2', preset.letter2 || '');
       fill('tmplLetter3', preset.letter3 || '');
       fill('tmplLetter4', preset.letter4 || '');
+      const songInp = document.getElementById('tmplSongUrlInput');
+      if (songInp && !window._customSongDataUrl) {
+        songInp.value = preset.musicUrl || preset.songUrl || "khat.mp3";
+      }
     } catch (err) {
       console.error("Error adapting customizer to template:", err);
     }
@@ -11655,6 +11762,136 @@ https://wishcraft-12.netlify.app
       setTimeout(() => window.updateTmplStudioScale(), 100);
       setTimeout(() => window.updateTmplStudioScale(), 300);
     };
+  })();
+
+  
+  // Background Soundtrack & Song Selector Logic
+  (function initSongCustomizerLogic() {
+    window._customSongDataUrl = null;
+    const songInput = document.getElementById('tmplSongUrlInput');
+    const fileInput = document.getElementById('tmplSongFileInput');
+    const presetChips = document.querySelectorAll('.tmpl-song-chip');
+    const playBtn = document.getElementById('tmplSongPlayPreviewBtn');
+    const playIcon = document.getElementById('tmplSongPlayIcon');
+    const playText = document.getElementById('tmplSongPlayText');
+    const statusBadge = document.getElementById('tmplSongStatusBadge');
+    const fileNameText = document.getElementById('tmplSongFileNameText');
+    const resetBtn = document.getElementById('tmplSongResetBtn');
+    const previewAudio = document.getElementById('tmplStudioPreviewAudio');
+
+    function updateActiveChip(activeUrl) {
+      presetChips.forEach(chip => {
+        const match = chip.getAttribute('data-song') === activeUrl;
+        chip.classList.toggle('active', match);
+      });
+    }
+
+    presetChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        const song = chip.getAttribute('data-song');
+        const name = chip.getAttribute('data-name');
+        window._customSongDataUrl = null;
+        if (songInput) songInput.value = song;
+        if (statusBadge) statusBadge.textContent = 'Active: ' + name;
+        if (fileNameText) fileNameText.textContent = 'Curated Preset: ' + name;
+        updateActiveChip(song);
+        if (previewAudio) {
+          previewAudio.pause();
+          previewAudio.src = song;
+          if (playIcon) playIcon.textContent = '▶';
+          if (playText) playText.textContent = 'Preview';
+        }
+        if (typeof window.renderTemplateStudioLive === 'function') {
+          window.renderTemplateStudioLive();
+        }
+      });
+    });
+
+    if (songInput) {
+      songInput.addEventListener('input', () => {
+        window._customSongDataUrl = null;
+        updateActiveChip(songInput.value.trim());
+        if (statusBadge) statusBadge.textContent = 'Custom Audio URL';
+        if (typeof window.renderTemplateStudioLive === 'function') {
+          window.renderTemplateStudioLive();
+        }
+      });
+    }
+
+    if (fileInput) {
+      fileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (file.size > 12 * 1024 * 1024) {
+          alert('Audio file exceeds 12MB. Please choose a slightly smaller file.');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = (loadEvt) => {
+          window._customSongDataUrl = loadEvt.target.result;
+          if (songInput) songInput.value = file.name;
+          if (statusBadge) statusBadge.textContent = 'Custom File Uploaded';
+          if (fileNameText) fileNameText.textContent = 'Loaded: ' + file.name + ' (' + (file.size / (1024 * 1024)).toFixed(2) + ' MB)';
+          updateActiveChip('');
+          if (previewAudio) {
+            previewAudio.pause();
+            previewAudio.src = window._customSongDataUrl;
+            if (playIcon) playIcon.textContent = '▶';
+            if (playText) playText.textContent = 'Preview';
+          }
+          if (typeof window.renderTemplateStudioLive === 'function') {
+            window.renderTemplateStudioLive();
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    if (playBtn && previewAudio) {
+      playBtn.addEventListener('click', () => {
+        const currentSrc = window._customSongDataUrl || (songInput ? songInput.value.trim() : 'khat.mp3') || 'khat.mp3';
+        if (!previewAudio.src || previewAudio.src !== currentSrc) {
+          previewAudio.src = currentSrc;
+        }
+        if (previewAudio.paused) {
+          previewAudio.play().then(() => {
+            if (playIcon) playIcon.textContent = '⏸';
+            if (playText) playText.textContent = 'Pause';
+          }).catch(err => {
+            console.warn('Playback error:', err);
+          });
+        } else {
+          previewAudio.pause();
+          if (playIcon) playIcon.textContent = '▶';
+          if (playText) playText.textContent = 'Preview';
+        }
+      });
+      previewAudio.addEventListener('ended', () => {
+        if (playIcon) playIcon.textContent = '▶';
+        if (playText) playText.textContent = 'Preview';
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        const preset = (window.curatedTemplatePresets && window.curatedTemplatePresets[window.currentActiveTmplId]) || {};
+        const defSong = preset.musicUrl || preset.songUrl || 'khat.mp3';
+        window._customSongDataUrl = null;
+        if (songInput) songInput.value = defSong;
+        if (statusBadge) statusBadge.textContent = 'Active: Khat (Acoustic Vinyl)';
+        if (fileNameText) fileNameText.textContent = 'Curated Default: ' + defSong;
+        updateActiveChip(defSong);
+        if (previewAudio) {
+          previewAudio.pause();
+          previewAudio.src = defSong;
+          if (playIcon) playIcon.textContent = '▶';
+          if (playText) playText.textContent = 'Preview';
+        }
+        if (typeof window.renderTemplateStudioLive === 'function') {
+          window.renderTemplateStudioLive();
+        }
+      });
+    }
   })();
 
   // 7. PHONE WATERMARK PILL — Toggle visibility with watermark checkbox
