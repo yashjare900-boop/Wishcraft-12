@@ -5754,7 +5754,7 @@ we are always connected by the heart.">
                   <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                   <span>Ultra-Premium Masterpiece</span>
                 </div>
-                <div class="tmpl-price-pill"><span class="tmpl-price-amt">₹149</span> <span class="tmpl-price-sub">/ wish</span></div>
+                <div class="tmpl-price-pill"><span class="tmpl-price-amt">₹99</span> <span class="tmpl-price-sub">/ wish</span></div>
               </div>
               <div class="tmpl-info">
                 <h4>Liquid Glass // Velvet Memory Realm</h4>
@@ -5771,7 +5771,7 @@ we are always connected by the heart.">
                   <span class="tmpl-tag">Continuous Khat Audio</span>
                 </div>
                 <div class="tmpl-pricing-row">
-                  <span class="tmpl-price-tag"><strong>₹149</strong> Ultra-Premium Pass</span>
+                  <span class="tmpl-price-tag"><strong>₹99</strong> Single Wish Pass</span>
                   <span class="tmpl-price-pass">7-Day Live Link • +7 Days for ₹20</span>
                 </div>
               </div>
@@ -10560,7 +10560,7 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
 
   // Template Subscription & Single Pass Gating (Strict Template-Specific Ownership)
   window.TEMPLATE_PRICES = {
-    'velvet-glass': 149,
+    'velvet-glass': 99,
     'royal-velvet': 99,
     'obsidian-vault': 99,
     'sapphire-vault': 99,
@@ -11079,7 +11079,9 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
     const activeTmpl = (window.currentCheckoutOrder && window.currentCheckoutOrder.tmplId) || window.currentActiveTmplId || 'royal-velvet';
     const meta = (typeof TEMPLATE_METADATA !== 'undefined' && TEMPLATE_METADATA[activeTmpl]) ? TEMPLATE_METADATA[activeTmpl] : { title: 'Royal Velvet Premiere' };
 
-    let amount = (typeof window.getTemplatePrice === 'function') ? window.getTemplatePrice(activeTmpl) : ((activeTmpl === 'velvet-glass') ? 149 : 99);
+    let amount = (typeof window.getTemplatePrice === 'function') ? window.getTemplatePrice(activeTmpl) : 99;
+    const singlePriceSpan = singleCard ? singleCard.querySelector('.plan-card-price') : null;
+    if (singlePriceSpan) singlePriceSpan.textContent = '₹' + amount;
     let title = meta.title + ' (Single Pass)';
     let desc = 'Permanent lifetime pass for this masterpiece. Includes 7 Days Active Live Link (extend anytime for ₹20 / 7 days).';
     let badge = '1 TEMPLATE PASS';
@@ -12867,6 +12869,9 @@ https://wishcraft-12.netlify.app
         const uid = user ? user.uid : null;
         const email = (user && user.email) ? user.email : (receiptRecord.email || '');
 
+        const isTxPending = receiptRecord.status === 'PENDING_VERIFICATION';
+        const txStatus = isTxPending ? 'pending' : 'completed';
+
         // 1. Write transaction document in transactions collection
         await setDoc(doc(db, "transactions", receiptRecord.txId), {
           txId: receiptRecord.txId,
@@ -12875,18 +12880,19 @@ https://wishcraft-12.netlify.app
           customerName: receiptRecord.name || '',
           itemType: receiptRecord.itemType,
           tmplId: receiptRecord.tmplId || null,
+          unlockedTemplates: receiptRecord.unlockedTemplates || (receiptRecord.tmplId ? [receiptRecord.tmplId] : []),
           title: receiptRecord.title,
           amount: receiptRecord.amount,
           currency: 'INR',
           paymentMethod: receiptRecord.paymentMethod,
           utr: receiptRecord.utr || '',
-          status: 'completed',
+          status: txStatus,
           date: receiptRecord.date,
           createdAt: serverTimestamp()
         });
 
-        // 2. If authenticated user, update their profile doc
-        if (user) {
+        // 2. If authenticated user and already verified, update their profile doc
+        if (user && !isTxPending) {
           const userRef = doc(db, "users", user.uid);
           const updates = {
             updatedAt: serverTimestamp(),
@@ -12945,47 +12951,80 @@ https://wishcraft-12.netlify.app
     // --- ADMIN DIRECT UPI PENDING APPROVALS QUEUE ---
     async function loadAdminPendingUtrs() {
       const container = document.getElementById('adminPendingUtrList');
-      if (!container || !db) return;
+      if (!container) return;
       container.innerHTML = '<div style="font-size:11.5px; color:var(--cream-dim); padding:6px 0;">Scanning pending verifications...</div>';
 
-      try {
-        const q = query(collection(db, "transactions"), orderBy("createdAt", "desc"));
-        const snap = await getDocs(q);
-        const pendings = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(t => t.status === 'pending' || t.status === 'PENDING_VERIFICATION');
+      const pendings = [];
+      const seenTxIds = new Set();
+      const seenUtrs = new Set();
 
-        if (pendings.length === 0) {
-          container.innerHTML = '<div style="font-size:11.5px; color:#4ECDC4; padding:6px 0;">✓ Zero pending transactions. All verified!</div>';
-          return;
+      // 1. Check Firestore transactions collection
+      if (typeof db !== 'undefined' && db && typeof getDocs === 'function') {
+        try {
+          const q = query(collection(db, "transactions"), orderBy("createdAt", "desc"));
+          const snap = await getDocs(q);
+          snap.docs.forEach(d => {
+            const data = d.data();
+            if (data.status === 'pending' || data.status === 'PENDING_VERIFICATION') {
+              pendings.push({ id: d.id, isFirestore: true, ...data });
+              seenTxIds.add(d.id);
+              if (data.utr) seenUtrs.add(data.utr);
+            }
+          });
+        } catch(fsErr) {
+          console.warn("Firestore pending query warning:", fsErr);
         }
+      }
 
-        container.innerHTML = '';
-        pendings.forEach(tx => {
-          const item = document.createElement('div');
-          item.style.cssText = 'background:rgba(0,0,0,0.5); border:1px solid rgba(212,175,106,0.3); border-radius:10px; padding:10px 12px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;';
-          
-          const tmpls = (tx.unlockedTemplates && tx.unlockedTemplates.length) ? tx.unlockedTemplates.join(', ') : (tx.tmplId || 'Template Pass');
-          item.innerHTML = `
-            <div style="font-size:11.5px; flex:1; min-width:200px;">
-              <div style="display:flex; align-items:center; gap:8px;">
-                <strong style="color:var(--gold); font-size:12.5px;">₹${tx.amount} • ${tx.title || 'Bundle'}</strong>
-                <span style="font-size:9.5px; background:rgba(212,175,106,0.2); color:var(--gold); padding:1px 6px; border-radius:4px;">${tx.paymentMethod || 'UPI'}</span>
-              </div>
-              <div style="color:#fff; margin-top:3px;">User: <strong>${tx.email || 'Guest'}</strong></div>
-              <div style="color:var(--cream-dim); font-family:var(--mono); margin-top:2px;">UTR: <span style="color:#4ECDC4; font-weight:700;">${tx.utr || 'N/A'}</span> • Items: ${tmpls}</div>
+      // 2. Also merge local pending transactions (for local dev / testing)
+      try {
+        const localHist = JSON.parse(localStorage.getItem('wishcraft_purchase_history') || '[]');
+        localHist.forEach((tx, idx) => {
+          if ((tx.status === 'pending' || tx.status === 'PENDING_VERIFICATION') && !seenTxIds.has(tx.txId) && (!tx.utr || !seenUtrs.has(tx.utr))) {
+            pendings.push({ id: tx.txId || ('local-' + idx), isLocalOnly: true, ...tx });
+            if (tx.txId) seenTxIds.add(tx.txId);
+            if (tx.utr) seenUtrs.add(tx.utr);
+          }
+        });
+      } catch(e) {}
+
+      if (pendings.length === 0) {
+        container.innerHTML = '<div style="font-size:11.5px; color:#4ECDC4; padding:6px 0;">✓ Zero pending transactions. All verified!</div>';
+        return;
+      }
+
+      container.innerHTML = '';
+      pendings.forEach(tx => {
+        const item = document.createElement('div');
+        item.style.cssText = 'background:rgba(0,0,0,0.5); border:1px solid rgba(212,175,106,0.3); border-radius:10px; padding:10px 12px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;';
+        
+        const tmpls = (tx.unlockedTemplates && tx.unlockedTemplates.length) ? tx.unlockedTemplates.join(', ') : (tx.tmplId || 'Template Pass');
+        item.innerHTML = `
+          <div style="font-size:11.5px; flex:1; min-width:200px;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <strong style="color:var(--gold); font-size:12.5px;">₹${tx.amount} • ${tx.title || 'Template Pass'}</strong>
+              <span style="font-size:9.5px; background:rgba(212,175,106,0.2); color:var(--gold); padding:1px 6px; border-radius:4px;">${tx.paymentMethod || 'UPI'}</span>
             </div>
-            <div style="display:flex; gap:6px;">
-              <button type="button" class="dash-btn confirm-tx-btn" style="padding:6px 10px; font-size:11px; background:rgba(16,185,129,0.2); border-color:#10b981; color:#10b981;">✓ Confirm & Unlock</button>
-              <button type="button" class="dash-btn reject-tx-btn" style="padding:6px 10px; font-size:11px; background:rgba(239,68,68,0.2); border-color:#ef4444; color:#ef4444;">✕ Reject</button>
-            </div>
-          `;
+            <div style="color:#fff; margin-top:3px;">User: <strong>${tx.email || 'Guest'}</strong></div>
+            <div style="color:var(--cream-dim); font-family:var(--mono); margin-top:2px;">UTR: <span style="color:#4ECDC4; font-weight:700;">${tx.utr || 'N/A'}</span> • Items: ${tmpls}</div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="dash-btn confirm-tx-btn" style="padding:6px 10px; font-size:11px; background:rgba(16,185,129,0.2); border-color:#10b981; color:#10b981;">✓ Confirm & Unlock</button>
+            <button type="button" class="dash-btn reject-tx-btn" style="padding:6px 10px; font-size:11px; background:rgba(239,68,68,0.2); border-color:#ef4444; color:#ef4444;">✕ Reject</button>
+          </div>
+        `;
 
-          const confirmBtn = item.querySelector('.confirm-tx-btn');
-          const rejectBtn = item.querySelector('.reject-tx-btn');
+        const confirmBtn = item.querySelector('.confirm-tx-btn');
+        const rejectBtn = item.querySelector('.reject-tx-btn');
 
-          confirmBtn.addEventListener('click', async () => {
-            confirmBtn.textContent = 'Unlocking...';
-            confirmBtn.disabled = true;
-            try {
+        confirmBtn.addEventListener('click', async () => {
+          confirmBtn.textContent = 'Unlocking...';
+          confirmBtn.disabled = true;
+          try {
+            const toUnlock = tx.unlockedTemplates || [tx.tmplId || 'royal-velvet'];
+
+            // 1. Update Firestore if connected
+            if (tx.isFirestore && typeof updateDoc === 'function' && db) {
               await updateDoc(doc(db, "transactions", tx.id), {
                 status: 'completed',
                 verifiedAt: serverTimestamp()
@@ -12993,53 +13032,87 @@ https://wishcraft-12.netlify.app
 
               if (tx.uid) {
                 const userRef = doc(db, "users", tx.uid);
-                const toUnlock = tx.unlockedTemplates || [tx.tmplId || 'royal-velvet'];
                 await setDoc(userRef, {
                   unlocked_templates: arrayUnion(...toUnlock),
                   updatedAt: serverTimestamp()
                 }, { merge: true });
               }
-
-              if (auth.currentUser && tx.uid === auth.currentUser.uid) {
-                const localUnlocked = JSON.parse(localStorage.getItem('wishcraft_unlocked_templates') || '[]');
-                const toUnlock = tx.unlockedTemplates || [tx.tmplId || 'royal-velvet'];
-                toUnlock.forEach(id => { if (!localUnlocked.includes(id)) localUnlocked.push(id); });
-                localStorage.setItem('wishcraft_unlocked_templates', JSON.stringify(localUnlocked));
-                if (window.refreshTemplateGatingState) window.refreshTemplateGatingState();
-              }
-
-              item.remove();
-              if (window.appModal) {
-                window.appModal({
-                  title: "Payment Confirmed & Unlocked",
-                  msg: `Transaction ${tx.id} has been marked COMPLETED. The requested templates have been unlocked for ${tx.email}!`
-                });
-              }
-            } catch(err) {
-              console.error("Error approving transaction:", err);
-              confirmBtn.textContent = 'Retry';
-              confirmBtn.disabled = false;
             }
-          });
 
-          rejectBtn.addEventListener('click', async () => {
-            if (!confirm(`Are you sure you want to reject UTR ${tx.utr}?`)) return;
+            // 2. Update local storage history and unlocked templates
+            const localUnlocked = JSON.parse(localStorage.getItem('wishcraft_unlocked_templates') || '[]');
+            toUnlock.forEach(id => { if (!localUnlocked.includes(id)) localUnlocked.push(id); });
+            localStorage.setItem('wishcraft_unlocked_templates', JSON.stringify(localUnlocked));
+
             try {
+              const hist = JSON.parse(localStorage.getItem('wishcraft_purchase_history') || '[]');
+              const itemInHist = hist.find(h => h.txId === tx.txId || h.txId === tx.id || (tx.utr && h.utr === tx.utr));
+              if (itemInHist) itemInHist.status = 'COMPLETED';
+              localStorage.setItem('wishcraft_purchase_history', JSON.stringify(hist));
+            } catch(e) {}
+
+            if (window.refreshTemplateGatingState) window.refreshTemplateGatingState();
+            if (window.syncWatermarkTogglesToTier) window.syncWatermarkTogglesToTier();
+
+            item.remove();
+            if (container.children.length === 0) {
+              container.innerHTML = '<div style="font-size:11.5px; color:#4ECDC4; padding:6px 0;">✓ Zero pending transactions. All verified!</div>';
+            }
+
+            if (window.appModal) {
+              window.appModal({
+                title: "Payment Confirmed & Unlocked",
+                msg: `Transaction ${tx.id || tx.txId} (UTR: ${tx.utr}) has been marked COMPLETED.\n\nThe requested templates (${toUnlock.join(', ')}) are now permanently UNLOCKED!`
+              });
+            }
+          } catch(err) {
+            console.error("Error approving transaction:", err);
+            confirmBtn.textContent = 'Retry';
+            confirmBtn.disabled = false;
+          }
+        });
+
+        rejectBtn.addEventListener('click', async () => {
+          if (!confirm(`Are you sure you want to reject UTR ${tx.utr}?`)) return;
+          try {
+            if (tx.isFirestore && typeof updateDoc === 'function' && db) {
               await updateDoc(doc(db, "transactions", tx.id), {
                 status: 'rejected',
                 rejectedAt: serverTimestamp()
               });
-              item.remove();
-            } catch(e) { console.error("Error rejecting transaction:", e); }
-          });
+            }
+            try {
+              const hist = JSON.parse(localStorage.getItem('wishcraft_purchase_history') || '[]');
+              const itemInHist = hist.find(h => h.txId === tx.txId || h.txId === tx.id || (tx.utr && h.utr === tx.utr));
+              if (itemInHist) itemInHist.status = 'REJECTED';
+              localStorage.setItem('wishcraft_purchase_history', JSON.stringify(hist));
+            } catch(e) {}
 
-          container.appendChild(item);
+            item.remove();
+            if (container.children.length === 0) {
+              container.innerHTML = '<div style="font-size:11.5px; color:#4ECDC4; padding:6px 0;">✓ Zero pending transactions. All verified!</div>';
+            }
+          } catch(e) { console.error("Error rejecting transaction:", e); }
         });
-      } catch(e) {
-        console.warn("Could not load pending UTRs:", e);
-        container.innerHTML = '<div style="font-size:11.5px; color:#ff8888; padding:6px 0;">Error loading transactions. Check console or permissions.</div>';
-      }
+
+        container.appendChild(item);
+      });
     }
+
+    window.loadAdminPendingUtrsGlobal = loadAdminPendingUtrs;
+
+    window.toggleAdminPortalView = function() {
+      const panel = document.getElementById('adminPanel');
+      if (!panel) return;
+      const isHidden = (panel.style.display === 'none' || window.getComputedStyle(panel).display === 'none');
+      panel.style.display = isHidden ? 'block' : 'none';
+      if (isHidden) {
+        if (typeof window.loadAdminPendingUtrsGlobal === 'function') {
+          window.loadAdminPendingUtrsGlobal();
+        }
+        setTimeout(() => panel.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+      }
+    };
 
     const refreshPendingUtrBtn = document.getElementById('refreshPendingUtrBtn');
     if (refreshPendingUtrBtn) {
@@ -14331,6 +14404,11 @@ Anyone who enters this code in Account > Redeem will permanently unlock this tem
         <p class="fs-subtitle">Manage your profile, active subscriptions, and redeem codes.</p>
         
         <div class="account-profile-card">
+          <div style="display:flex; justify-content:flex-end; margin-bottom:8px;">
+            <button type="button" class="dash-btn" id="toggleAdminPortalBtn" style="padding:6px 14px; font-size:11.5px; color:var(--gold); border-color:rgba(212,175,106,0.5); display:inline-flex; align-items:center; gap:6px;" onclick="window.toggleAdminPortalView()">
+              <span>👑</span> Admin Portal & UTR Verifications
+            </button>
+          </div>
           <div style="display:flex; align-items:center; gap:20px;">
             <div style="width:64px; height:64px; background: linear-gradient(135deg, var(--gold), #c79a52); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:28px; font-weight:bold; color:var(--ink); box-shadow: inset 0 -3px 6px rgba(0,0,0,0.2);" id="panelAvatar">U</div>
             <div>
