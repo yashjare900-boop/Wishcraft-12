@@ -5723,7 +5723,7 @@ we are always connected by the heart.">
                   <span class="tmpl-tag">Web Audio FX</span>
                 </div>
                 <div class="tmpl-pricing-row">
-                  <span class="tmpl-price-tag"><strong>₹79</strong> Single Wish Pass</span>
+                  <span class="tmpl-price-tag"><strong>₹99</strong> Single Wish Pass</span>
                   <span class="tmpl-price-pass">7-Day Live Link • +7 Days for ₹20</span>
                 </div>
               </div>
@@ -5964,10 +5964,6 @@ we are always connected by the heart.">
             <label class="bundle-template-chip" data-tmpl="golden-truce">
               <input type="checkbox" value="golden-truce" />
               <span>🕊️ Golden Truce</span>
-            </label>
-            <label class="bundle-template-chip" data-tmpl="velvet-glass">
-              <input type="checkbox" value="velvet-glass" />
-              <span>🍷 Liquid Velvet</span>
             </label>
           </div>
         </div>
@@ -10568,7 +10564,7 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
     'royal-velvet': 99,
     'obsidian-vault': 99,
     'sapphire-vault': 99,
-    'golden-truce': 79
+    'golden-truce': 99
   };
 
   window.getTemplatePrice = function(tmplId) {
@@ -11016,11 +11012,14 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
     picker.style.display = 'block';
     if (quotaText) quotaText.textContent = maxQuota;
 
-    // Ensure currently active template is included
+    // Ensure currently active template is included ONLY if it is a ₹99 template (never ₹149 velvet-glass)
     const activeTmpl = window.currentActiveTmplId || 'royal-velvet';
-    if (!window.selectedBundleTemplates.includes(activeTmpl)) {
+    if (activeTmpl !== 'velvet-glass' && !window.selectedBundleTemplates.includes(activeTmpl)) {
       window.selectedBundleTemplates.unshift(activeTmpl);
     }
+    // Strict security: bundles ONLY contain ₹99 templates!
+    window.selectedBundleTemplates = window.selectedBundleTemplates.filter(t => t !== 'velvet-glass');
+    if (window.selectedBundleTemplates.length === 0) window.selectedBundleTemplates = ['royal-velvet', 'obsidian-vault'];
     // Trim to quota
     if (window.selectedBundleTemplates.length > maxQuota) {
       window.selectedBundleTemplates = window.selectedBundleTemplates.slice(0, maxQuota);
@@ -11045,6 +11044,10 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
     if (e.target && e.target.closest('.bundle-template-chip')) {
       const chip = e.target.closest('.bundle-template-chip');
       const tmpl = chip.getAttribute('data-tmpl');
+      if (tmpl === 'velvet-glass') {
+        e.target.checked = false;
+        return;
+      }
       const maxQuota = (window.currentCheckoutOrder && window.currentCheckoutOrder.maxQuota) || 2;
 
       if (e.target.checked) {
@@ -11076,7 +11079,7 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
     const activeTmpl = (window.currentCheckoutOrder && window.currentCheckoutOrder.tmplId) || window.currentActiveTmplId || 'royal-velvet';
     const meta = (typeof TEMPLATE_METADATA !== 'undefined' && TEMPLATE_METADATA[activeTmpl]) ? TEMPLATE_METADATA[activeTmpl] : { title: 'Royal Velvet Premiere' };
 
-    let amount = (typeof window.getTemplatePrice === 'function') ? window.getTemplatePrice(activeTmpl) : ((activeTmpl === 'velvet-glass') ? 149 : ((activeTmpl === 'golden-truce') ? 79 : 99));
+    let amount = (typeof window.getTemplatePrice === 'function') ? window.getTemplatePrice(activeTmpl) : ((activeTmpl === 'velvet-glass') ? 149 : 99);
     let title = meta.title + ' (Single Pass)';
     let desc = 'Permanent lifetime pass for this masterpiece. Includes 7 Days Active Live Link (extend anytime for ₹20 / 7 days).';
     let badge = '1 TEMPLATE PASS';
@@ -14362,29 +14365,7 @@ Anyone who enters this code in Account > Redeem will permanently unlock this tem
             </div>
           </div>
 
-          <!-- Card B: Owned Templates & Passes -->
-          <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.1); border-radius:16px; padding:18px 20px; display:flex; flex-direction:column; gap:8px;">
-            <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.8px; color:var(--cream-dim); font-weight:700;">Masterpiece Templates Owned</div>
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
-              <div id="panelOwnedCount" style="font-size:22px; font-weight:800; color:var(--gold);">0 / 4</div>
-              <span id="panelOwnershipBadge" style="font-size:11px; font-weight:600; padding:3px 10px; border-radius:20px; background:rgba(255,255,255,0.06); color:#aaa; border:1px solid rgba(255,255,255,0.12);">Preview Mode</span>
-            </div>
-            <div id="panelOwnedList" style="display:flex; flex-direction:column; gap:6px; margin-top:4px;">
-              <!-- Populated dynamically via JS -->
-            </div>
           </div>
-        </div>
-
-        <!-- Card C: Payment History & Invoices -->
-        <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.1); border-radius:16px; padding:18px 20px; margin-bottom:28px;">
-          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
-            <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.8px; color:var(--cream-dim); font-weight:700;">Purchase History & Invoices</div>
-            <span id="panelTxnCount" style="font-size:11px; font-weight:600; color:var(--gold); background:rgba(212,175,106,0.15); border:1px solid rgba(212,175,106,0.3); padding:2px 8px; border-radius:12px;">0 Transactions</span>
-          </div>
-          <div id="panelTxnList" style="display:flex; flex-direction:column; gap:8px;">
-            <div style="font-size:12px; color:var(--cream-dim); text-align:center; padding:16px 10px;">No purchases recorded yet. Your purchased wish passes and receipts will appear here.</div>
-          </div>
-        </div>
 
         <div id="adminPanel" style="display:none; margin-bottom: 30px; padding: 20px; background: rgba(212,175,106,0.05); border: 1px solid rgba(212,175,106,0.3); border-radius: 16px; backdrop-filter: blur(10px);">
             <div style="display:flex; align-items:center; gap: 10px; margin-bottom: 12px;">
@@ -14463,52 +14444,7 @@ Anyone who enters this code in Account > Redeem will permanently unlock this tem
             </div>
         </div>
 
-        <div style="font-family: var(--serif); font-size: 26px; color: #fff; margin-bottom: 6px;">Masterpiece Templates</div>
-        <p style="font-size: 14px; color: var(--cream-dim);">Purchase templates once to own forever. Full access to interactive vaults, music, custom letters, and zero watermarks.</p>
-
-        <div class="pricing-grid" style="grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px;">
-          <!-- CARD 1: 1 Template -->
-          <div class="pricing-card">
-              <div class="pricing-title">1 Template</div>
-              <div class="pricing-price">₹99</div>
-              <ul class="pricing-features">
-                <li>Permanent Lifetime Access</li>
-                <li>Pick ANY 1 Masterpiece template</li>
-                <li>Full custom letters & scenes</li>
-                <li>Watermark toggle unlocked</li>
-              </ul>
-              <button class="dash-btn" style="justify-content:center; width:100%;" onclick="window.openWishcraftCheckout({ type: 'single_pass', amount: 99, title: 'Single Template Pass' })">Buy 1 Template (₹99)</button>
-          </div>
-
-          <!-- CARD 2: 2 Templates Bundle -->
-          <div class="pricing-card popular">
-              <div class="pricing-title">2 Templates Bundle</div>
-              <div class="pricing-price">₹149 <span style="font-size:11px; color:var(--gold); font-weight:700;">SAVE ₹49</span></div>
-              <ul class="pricing-features">
-                <li>Pick ANY 2 Masterpieces</li>
-                <li>Save ₹49 over single price</li>
-                <li>Permanent Lifetime Access</li>
-                <li>Watermark toggle unlocked</li>
-              </ul>
-              <button class="generate-btn" style="width:100%; padding:12px; font-size:14px; margin:0;" onclick="window.openWishcraftCheckout({ type: 'duo_bundle', amount: 149, title: 'Duo Masterpiece Bundle (2 Templates)' })">Get 2 Templates (₹149)</button>
-          </div>
-
-          <!-- CARD 3: 3 Templates Bundle -->
-          <div class="pricing-card">
-              <div class="pricing-title">3 Templates Bundle</div>
-              <div class="pricing-price">₹249 <span style="font-size:11px; color:var(--gold); font-weight:700;">SAVE ₹48</span></div>
-              <ul class="pricing-features">
-                <li>Pick ANY 3 Masterpieces</li>
-                <li>Save ₹48 over single price</li>
-                <li>Permanent Lifetime Access</li>
-                <li>Watermark toggle unlocked</li>
-              </ul>
-              <button class="dash-btn" style="justify-content:center; width:100%;" onclick="window.openWishcraftCheckout({ type: 'trio_bundle', amount: 249, title: 'Trio Masterpiece Bundle (3 Templates)' })">Get 3 Templates (₹249)</button>
-          </div>
-
-
         </div>
-      </div>
     </div>
   </div>
 
