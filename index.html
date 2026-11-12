@@ -5754,7 +5754,7 @@ we are always connected by the heart.">
                   <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                   <span>Ultra-Premium Masterpiece</span>
                 </div>
-                <div class="tmpl-price-pill"><span class="tmpl-price-amt">₹99</span> <span class="tmpl-price-sub">/ wish</span></div>
+                <div class="tmpl-price-pill"><span class="tmpl-price-amt">₹149</span> <span class="tmpl-price-sub">/ wish</span></div>
               </div>
               <div class="tmpl-info">
                 <h4>Liquid Glass // Velvet Memory Realm</h4>
@@ -5771,7 +5771,7 @@ we are always connected by the heart.">
                   <span class="tmpl-tag">Continuous Khat Audio</span>
                 </div>
                 <div class="tmpl-pricing-row">
-                  <span class="tmpl-price-tag"><strong>₹99</strong> Single Wish Pass</span>
+                  <span class="tmpl-price-tag"><strong>₹149</strong> Ultra-Premium Pass</span>
                   <span class="tmpl-price-pass">7-Day Live Link • +7 Days for ₹20</span>
                 </div>
               </div>
@@ -5905,7 +5905,7 @@ we are always connected by the heart.">
             <div class="plan-card-body">
               <div class="plan-card-title-row">
                 <span class="plan-card-name">1 Template</span>
-                <span class="plan-card-price">₹99</span>
+                <span class="plan-card-price" id="planCardSinglePrice">₹99</span>
               </div>
               <p class="plan-card-sub">Includes 7 Days Active Live Link. Extend anytime for ₹20 / +7 days.</p>
             </div>
@@ -10560,7 +10560,7 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
 
   // Template Subscription & Single Pass Gating (Strict Template-Specific Ownership)
   window.TEMPLATE_PRICES = {
-    'velvet-glass': 99,
+    'velvet-glass': 149,
     'royal-velvet': 99,
     'obsidian-vault': 99,
     'sapphire-vault': 99,
@@ -11079,9 +11079,11 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
     const activeTmpl = (window.currentCheckoutOrder && window.currentCheckoutOrder.tmplId) || window.currentActiveTmplId || 'royal-velvet';
     const meta = (typeof TEMPLATE_METADATA !== 'undefined' && TEMPLATE_METADATA[activeTmpl]) ? TEMPLATE_METADATA[activeTmpl] : { title: 'Royal Velvet Premiere' };
 
-    let amount = (typeof window.getTemplatePrice === 'function') ? window.getTemplatePrice(activeTmpl) : 99;
-    const singlePriceSpan = singleCard ? singleCard.querySelector('.plan-card-price') : null;
-    if (singlePriceSpan) singlePriceSpan.textContent = '₹' + amount;
+    const singleTemplatePrice = (typeof window.getTemplatePrice === 'function') ? window.getTemplatePrice(activeTmpl) : ((activeTmpl === 'velvet-glass') ? 149 : 99);
+    const singlePriceSpan = document.getElementById('planCardSinglePrice') || (singleCard ? singleCard.querySelector('.plan-card-price') : null);
+    if (singlePriceSpan) singlePriceSpan.textContent = '₹' + singleTemplatePrice;
+
+    let amount = singleTemplatePrice;
     let title = meta.title + ' (Single Pass)';
     let desc = 'Permanent lifetime pass for this masterpiece. Includes 7 Days Active Live Link (extend anytime for ₹20 / 7 days).';
     let badge = '1 TEMPLATE PASS';
@@ -11172,6 +11174,11 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
     };
 
     window.closeTemplatePurchaseModal();
+
+        // Dynamically update the single plan price in selector to match this template immediately
+    const singlePrice = (typeof window.getTemplatePrice === 'function') ? window.getTemplatePrice(tmplId) : ((tmplId === 'velvet-glass') ? 149 : 99);
+    const singlePriceSpan = document.getElementById('planCardSinglePrice');
+    if (singlePriceSpan) singlePriceSpan.textContent = '₹' + singlePrice;
 
     const modal = document.getElementById('wishcraftCheckoutModal');
     if (!modal) return;
