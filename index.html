@@ -10817,7 +10817,6 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
     }
 const modal = document.getElementById('tmplPurchaseModal');
     if (!modal) return;
-    const targetId = tmplId || window.currentActiveTmplId || 'velvet-glass';
     const meta = (typeof TEMPLATE_METADATA !== 'undefined' && TEMPLATE_METADATA[targetId]) || (typeof TEMPLATE_METADATA !== 'undefined' && TEMPLATE_METADATA['velvet-glass']) || { title: 'Liquid Velvet Glass' };
     const price = (typeof window.getTemplatePrice === 'function') ? window.getTemplatePrice(targetId) : 99;
 
