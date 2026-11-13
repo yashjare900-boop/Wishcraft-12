@@ -1198,6 +1198,7 @@
 
     const disabledScenes = ` + JSON.stringify(Array.isArray(c.disabledScenes) ? c.disabledScenes.map(Number) : []) + `;
     function showScene(sceneNum) {
+    window.nextScene = showScene;
       while (disabledScenes.includes(sceneNum) && sceneNum < 6) {
         sceneNum++;
       }

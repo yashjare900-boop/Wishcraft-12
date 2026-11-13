@@ -984,6 +984,7 @@
         let currentSceneNum = 1;
         const disabledScenes = ` + JSON.stringify(Array.isArray(c.disabledScenes) ? c.disabledScenes.map(Number) : []) + `;
         function transitionToScene(targetNum) {
+        window.nextScene = transitionToScene;
             while (disabledScenes.includes(targetNum) && targetNum < 4) {
                 targetNum++;
             }

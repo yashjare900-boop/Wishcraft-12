@@ -6197,34 +6197,7 @@ we are always connected by the heart.">
       <h3 style="margin:0 0 4px 0; font-family:var(--serif); font-size:22px; color:#fff; text-align:center;">Export Standalone HTML</h3>
       <p style="margin:0 0 16px 0; font-size:12.5px; color:var(--cream-dim); text-align:center; line-height:1.45;">Download this experience ready to open offline or host on your server.</p>
 
-      <!-- Option 1: Standard Free Export -->
-      <div class="wc-free-export-card">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-          <div style="display:flex; align-items:center; gap:8px;">
-            <span style="font-size:14px; font-weight:700; color:#fff;">Free Standard Export</span>
-            <span style="font-size:9.5px; background:rgba(255,255,255,0.1); color:var(--cream-dim); padding:2px 7px; border-radius:4px; font-weight:700;">FREE</span>
-          </div>
-          <span style="font-size:12px; color:var(--cream-dim); font-weight:600;">₹0 Free</span>
-        </div>
-        <div style="font-size:11.5px; color:var(--cream-dim); line-height:1.4; margin-bottom:8px;">
-          Includes "Crafted with WishCraft" watermark. Ideal for sharing directly.
-        </div>
-        <button id="downloadFreeCodeBtn" class="wc-free-export-btn" onclick="window.downloadFreeCode()" style="display:inline-flex; align-items:center; justify-content:center; gap:6px;">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span>Download Free HTML</span>
-        </button>
-      </div>
-
-      <!-- Option 2: Pro White-Label Export -->
-      <div class="wc-pro-export-card">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:8px;">
-          <div>
-            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-              <span style="font-size:14.5px; font-weight:700; color:var(--gold);">White-Label License</span>
-              <span class="wc-pro-export-badge" style="display:inline-flex;align-items:center;gap:4px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg> PRO</span>
-            </div>
-            <div style="font-size:11px; color:var(--gold); opacity:0.85; margin-top:2px;">Zero branding & custom domain ready</div>
-          </div>
+      <!-- Free export removed: template downloads strictly require unlocked pass -->
           <div style="text-align:right; flex-shrink:0;">
             <span style="font-size:13.5px; color:var(--gold); font-weight:800; background:rgba(212,175,106,0.12); padding:3px 9px; border-radius:6px; border:1px solid rgba(212,175,106,0.3);">₹199 / Pro License</span>
           </div>
@@ -9063,7 +9036,7 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
       } else if (typeof window.appModal === 'function') {
         window.appModal({
           title: "Template Pass Required",
-          msg: "White-label source code export without any watermarks is available with an active Single Wish Pass (₹99) or Pro Membership.\n\nYou can unlock this template pass to download 100% clean white-label HTML, or choose Free Standard Export to download with the WishCraft badge!"
+          msg: "White-label source code export without any watermarks is available with an active Single Wish Pass (₹99) or Pro Membership.\n\nYou can unlock this template pass to download 100% clean white-label HTML, Please unlock this template pass to export your permanent standalone HTML."
         });
       } else {
         alert("White-label source code export requires an active template pass.");
@@ -10354,6 +10327,143 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
 
   // Live rendering into #tmplStudioFrame
   let liveRenderDebounceTimer = null;
+  
+  // Package HTML into an instant, protected preview player shell so source code is never exposed in Page Source (Ctrl+U)
+  window.wrapWithProtectedRuntime = function(rawHtml, title) {
+    title = title || "WishCraft Protected Experience";
+    try {
+      let innerHtml = rawHtml;
+      const innerGuard = `
+<script>
+  (function() {
+    document.addEventListener('contextmenu', function(e) { e.preventDefault(); return false; }, true);
+    document.addEventListener('keydown', function(e) {
+      if ((e.ctrlKey && (e.key === 'u' || e.key === 's' || e.key === 'U' || e.key === 'S')) ||
+          (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'J' || e.key === 'j' || e.key === 'C' || e.key === 'c')) ||
+          e.key === 'F12') {
+        e.preventDefault();
+        e.stopPropagation();
+        return false;
+      }
+    }, true);
+  })();
+<\/script>`;
+      if (innerHtml.includes('</body>')) {
+        innerHtml = innerHtml.replace('</body>', innerGuard + '\n</body>');
+      } else {
+        innerHtml += innerGuard;
+      }
+
+      try {
+        sessionStorage.setItem('wc_preview_runtime_payload', innerHtml);
+      } catch(e) {}
+
+      return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>${title}</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin:0; padding:0; width:100%; height:100%; overflow:hidden; background:#08090d; }
+    #wcExperienceFrame { width:100vw; height:100vh; border:none; display:block; }
+    #wcPreviewPill {
+      position: fixed; top: 12px; left: 50%; transform: translateX(-50%);
+      z-index: 99999999; background: rgba(12,10,15,0.92);
+      border: 1px solid rgba(212,175,106,0.6); color: #d4af6a;
+      padding: 6px 18px; border-radius: 30px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.85);
+      pointer-events: none; display: flex; align-items: center; gap: 8px;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="wcPreviewPill">
+    <span>🔒</span> WishCraft Protected Preview • Unlock to Export
+  </div>
+  <iframe id="wcExperienceFrame" allow="autoplay; fullscreen; clipboard-write"></iframe>
+  <script>
+    (function(){
+      document.addEventListener('contextmenu', function(e){ e.preventDefault(); return false; }, true);
+      document.addEventListener('keydown', function(e){
+        if ((e.ctrlKey && (e.key === 'u' || e.key === 's' || e.key === 'U' || e.key === 'S')) ||
+            (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'J' || e.key === 'j' || e.key === 'C' || e.key === 'c')) ||
+            e.key === 'F12') {
+          e.preventDefault(); e.stopPropagation(); return false;
+        }
+      }, true);
+
+      var frame = document.getElementById('wcExperienceFrame');
+      var payload = null;
+      try {
+        if (window.opener && window.opener.__wcActivePayload) {
+          payload = window.opener.__wcActivePayload;
+        }
+      } catch(err) {}
+      if (!payload) {
+        try { payload = sessionStorage.getItem('wc_preview_runtime_payload'); } catch(err) {}
+      }
+      if (!payload) {
+        try {
+          if (window.opener && window.opener.currentHtml) {
+            payload = window.opener.currentHtml;
+          }
+        } catch(err) {}
+      }
+
+      if (frame && payload) {
+        frame.srcdoc = payload;
+      }
+    })();
+  <\/script>
+</body>
+</html>`;
+    } catch(err) {
+      console.warn("Protected runtime error, falling back:", err);
+      return rawHtml;
+    }
+  };
+
+  // Wire Open in Tab Button with Anti-Theft Guard
+  window.initStudioOpenTabBtn = function() {
+    const openTabBtn = document.getElementById('tmplStudioOpenTabBtn');
+    if (!openTabBtn) return;
+    openTabBtn.onclick = function() {
+      const tmplId = window.currentActiveTmplId || 'royal-velvet';
+      const meta = (typeof TEMPLATE_METADATA !== 'undefined' && TEMPLATE_METADATA[tmplId]) ? TEMPLATE_METADATA[tmplId] : null;
+      const title = meta ? meta.title : 'WishCraft Experience';
+
+      if (!window.currentHtml) {
+        if (typeof window.renderTemplateStudioLive === 'function') window.renderTemplateStudioLive(0);
+      }
+
+      const isSubscribed = (typeof window.isUserSubscribed === 'function') ? window.isUserSubscribed(tmplId) : false;
+
+      if (!isSubscribed) {
+        // Protected anti-theft shell
+        window.__wcActivePayload = window.currentHtml;
+        const shellHtml = window.wrapWithProtectedRuntime(window.currentHtml, title);
+        const blob = new Blob([shellHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const newTab = window.open(url, '_blank');
+        if (newTab) {
+          try { newTab.__wcActivePayload = window.currentHtml; } catch(e) {}
+        }
+      } else {
+        // Subscribed users get raw HTML
+        const blob = new Blob([window.currentHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        window.open(url, '_blank');
+      }
+    };
+  };
+
   window.renderTemplateStudioLive = function(delay) {
     if (typeof delay === 'number' && delay > 0) {
       clearTimeout(liveRenderDebounceTimer);
@@ -10429,6 +10539,10 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
 
       // Render Scene Manager
       window.renderSceneManager(tmplId);
+      const tmplScenes = (meta && meta.scenes && meta.scenes.length) ? meta.scenes.length : 8;
+      if (typeof window.buildStoryDashes === 'function') {
+        window.buildStoryDashes(tmplScenes);
+      }
 
       // Group 3 (Treats) — Royal Velvet and Velvet Glass
       const treatsGroup = document.getElementById('tmplTreatsGroup');
@@ -10939,7 +11053,22 @@ const modal = document.getElementById('tmplPurchaseModal');
   // Open Template Studio
   window.openTemplateStudio = function(tmplId, autoScrollDown) {
     try {
+      // GUEST MODE ENFORCEMENT: Guests can only explore previews; editing & saving require login!
+      const isLoggedIn = (typeof auth !== 'undefined' && auth && auth.currentUser) || !!window._currentAuthUid;
+      if (!isLoggedIn) {
+        if (typeof window.appModal === 'function') {
+          window.appModal({
+            title: "Sign In to Customize ✦",
+            msg: "Guests can explore interactive previews! To customize texts, upload photos, and save drafts, please sign in or create a free account."
+          });
+        }
+        if (typeof window.openLoginModal === 'function') {
+          window.openLoginModal();
+        }
+        return;
+      }
       window.currentActiveTmplId = tmplId || 'royal-velvet';
+      if (typeof window.initStudioOpenTabBtn === 'function') window.initStudioOpenTabBtn();
 
       // Close curated templates modal
       window.closeTemplatesModal();
@@ -11445,6 +11574,19 @@ const modal = document.getElementById('tmplPurchaseModal');
   
   window.openWishcraftCheckout = function(opts) {
     opts = opts || {};
+    const isUserLoggedIn = (typeof auth !== 'undefined' && auth && auth.currentUser) || !!window._currentAuthUid;
+    if (!isUserLoggedIn) {
+      if (typeof window.appModal === 'function') {
+        window.appModal({
+          title: "Sign In Required for Purchase 👑",
+          msg: "Please sign in or create an account so your payment reference and template pass are permanently saved to your profile."
+        });
+      }
+      if (typeof window.openLoginModal === 'function') {
+        window.openLoginModal();
+      }
+      return;
+    }
     const type = opts.type || 'single_pass';
     const tmplId = opts.tmplId || window.currentActiveTmplId || 'royal-velvet';
 
@@ -12058,6 +12200,34 @@ https://wishcraft-12.netlify.app
       }
     });
   }
+  
+  window.stopAllTemplateAudio = function() {
+    try {
+      const previewAudio = document.getElementById('tmplStudioPreviewAudio');
+      if (previewAudio) {
+        previewAudio.pause();
+        previewAudio.currentTime = 0;
+      }
+      const playIcon = document.getElementById('tmplSongPlayIcon');
+      const playText = document.getElementById('tmplSongPlayText');
+      if (playIcon) playIcon.textContent = '▶';
+      if (playText) playText.textContent = 'Preview';
+
+      const frame = document.getElementById('tmplStudioFrame');
+      if (frame) {
+        try {
+          if (frame.contentWindow && frame.contentWindow.document) {
+            const audios = frame.contentWindow.document.querySelectorAll('audio');
+            if (audios) audios.forEach(a => { a.pause(); a.currentTime = 0; });
+          }
+        } catch(e) {}
+        frame.srcdoc = 'about:blank';
+      }
+    } catch(err) {
+      console.warn("stopAllTemplateAudio error:", err);
+    }
+  };
+
   // Wire Template Studio Topbar & Footer Buttons
   const studioBackBtn = document.getElementById('tmplStudioBackBtn');
   if (studioBackBtn) {
@@ -12357,8 +12527,17 @@ https://wishcraft-12.netlify.app
       window.updateStoryBar(targetStep);
       try {
         const frame = document.getElementById('tmplStudioFrame');
-        if (frame && frame.contentWindow && typeof frame.contentWindow.nextScene === 'function') {
-          frame.contentWindow.nextScene(targetStep);
+        if (frame && frame.contentWindow) {
+          const win = frame.contentWindow;
+          if (typeof win.nextScene === 'function') {
+            win.nextScene(targetStep);
+          } else if (typeof win.transitionToScene === 'function') {
+            win.transitionToScene(targetStep);
+          } else if (typeof win.showScene === 'function') {
+            win.showScene(targetStep);
+          } else if (typeof win.loadChapter === 'function') {
+            win.loadChapter(targetStep - 1);
+          }
         }
       } catch(e) { console.warn('Scene nav:', e); }
     }
@@ -12664,7 +12843,7 @@ https://wishcraft-12.netlify.app
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
   import { getAuth, signInWithPopup, GoogleAuthProvider, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
-  import { getFirestore, collection, addDoc, serverTimestamp, query, where, orderBy, getDocs, deleteDoc, doc, updateDoc, getDoc, setDoc, arrayUnion } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+  import { getFirestore, collection, addDoc, serverTimestamp, query, where, orderBy, getDocs, deleteDoc, doc, updateDoc, getDoc, setDoc, arrayUnion, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyByEAwr9i5ijcRA1a2z-FsUinwENmnEfQA",
@@ -13176,6 +13355,72 @@ https://wishcraft-12.netlify.app
             } else {
               updateTierUI(isAdmin ? "Studio" : "Hobbyist");
             }
+            // REAL-TIME FIRESTORE LISTENER: Instantly unlock template across devices on Netlify!
+            try {
+              if (typeof onSnapshot === 'function') {
+                // Real-time listener for user document (unlocked_templates array)
+                onSnapshot(doc(db, "users", user.uid), (uSnap) => {
+                  if (uSnap.exists()) {
+                    const uData = uSnap.data();
+                    if (Array.isArray(uData.unlocked_templates)) {
+                      localStorage.setItem('wishcraft_unlocked_templates', JSON.stringify(uData.unlocked_templates));
+                      uData.unlocked_templates.forEach(tId => {
+                        if (typeof window.clearTemplatePendingVerification === 'function') {
+                          window.clearTemplatePendingVerification(tId);
+                        }
+                      });
+                      if (typeof window.refreshTemplateGatingState === 'function') {
+                        window.refreshTemplateGatingState();
+                      }
+                      if (typeof window.updateUserPlanAndOwnershipUI === 'function') {
+                        window.updateUserPlanAndOwnershipUI();
+                      }
+                    }
+                  }
+                }, (err) => console.warn("User onSnapshot warning:", err));
+
+                // Real-time listener for transactions: instant status change detection
+                const txQuery = query(collection(db, "transactions"), where("uid", "==", user.uid));
+                onSnapshot(txQuery, (txSnap) => {
+                  let hasNewlyUnlocked = false;
+                  const unlockedList = JSON.parse(localStorage.getItem('wishcraft_unlocked_templates') || '[]');
+                  txSnap.docs.forEach(docSnap => {
+                    const tData = docSnap.data();
+                    const statusStr = (tData.status || '').toLowerCase();
+                    if (statusStr === 'completed' || statusStr === 'approved') {
+                      const targets = tData.unlockedTemplates || (tData.tmplId ? [tData.tmplId] : []);
+                      targets.forEach(tid => {
+                        if (!unlockedList.includes(tid)) {
+                          unlockedList.push(tid);
+                          hasNewlyUnlocked = true;
+                        }
+                        if (typeof window.clearTemplatePendingVerification === 'function') {
+                          window.clearTemplatePendingVerification(tid);
+                        }
+                      });
+                    }
+                  });
+                  if (hasNewlyUnlocked) {
+                    localStorage.setItem('wishcraft_unlocked_templates', JSON.stringify(unlockedList));
+                    if (typeof window.refreshTemplateGatingState === 'function') {
+                      window.refreshTemplateGatingState();
+                    }
+                    if (typeof window.updateUserPlanAndOwnershipUI === 'function') {
+                      window.updateUserPlanAndOwnershipUI();
+                    }
+                    if (typeof window.appModal === 'function') {
+                      window.appModal({
+                        title: "✦ Payment Approved & Unlocked!",
+                        msg: "Your payment reference has been verified by the WishCraft Admin! Your template is now 100% unlocked with lifetime ownership."
+                      });
+                    }
+                  }
+                }, (err) => console.warn("Transactions onSnapshot warning:", err));
+              }
+            } catch(realtimeErr) {
+              console.warn("Realtime Firestore listener setup note:", realtimeErr);
+            }
+
 
             // Fetch ONLY this user's transactions from Firestore
             const q = query(collection(db, "transactions"), where("uid", "==", user.uid));
@@ -13430,12 +13675,37 @@ https://wishcraft-12.netlify.app
           try {
             const toUnlock = tx.unlockedTemplates || [tx.tmplId || 'royal-velvet'];
 
-            // 1. Update Firestore if connected
-            if (tx.isFirestore && typeof updateDoc === 'function' && db) {
-              await updateDoc(doc(db, "transactions", tx.id), {
-                status: 'completed',
-                verifiedAt: serverTimestamp()
-              });
+            // 1. Update Firestore (both transaction doc and user doc for real-time unlock)
+            if (typeof updateDoc === 'function' && db) {
+              // Batch update all matching UTR transactions to completed
+              try {
+                if (tx.utr && typeof query === 'function' && typeof getDocs === 'function') {
+                  const qSame = query(collection(db, "transactions"), where("utr", "==", tx.utr));
+                  const snapSame = await getDocs(qSame);
+                  for (const sDoc of snapSame.docs) {
+                    await updateDoc(sDoc.ref, {
+                      status: 'completed',
+                      verifiedAt: serverTimestamp()
+                    });
+                    const dUid = sDoc.data().uid;
+                    if (dUid) {
+                      await setDoc(doc(db, "users", dUid), {
+                        unlocked_templates: arrayUnion(...toUnlock),
+                        updatedAt: serverTimestamp()
+                      }, { merge: true });
+                    }
+                  }
+                }
+              } catch(e) {
+                console.warn("Batch UTR update notice:", e);
+              }
+
+              if (tx.isFirestore && tx.id) {
+                await updateDoc(doc(db, "transactions", tx.id), {
+                  status: 'completed',
+                  verifiedAt: serverTimestamp()
+                });
+              }
 
               if (tx.uid) {
                 const userRef = doc(db, "users", tx.uid);
