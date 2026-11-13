@@ -10728,6 +10728,12 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
     try {
       const targetId = tmplId || window.currentActiveTmplId || 'velvet-glass';
 
+      // 0. If actively pending verification, NEVER consider unlocked!
+      const pendings = (typeof window.getPendingVerificationTmpls === 'function') ? window.getPendingVerificationTmpls() : {};
+      if (pendings[targetId]) {
+        return false;
+      }
+
       // 1. Check unlocked templates array in localStorage
       let unlocked = [];
       try {
@@ -11017,13 +11023,35 @@ const modal = document.getElementById('tmplPurchaseModal');
     const tmplId = window.currentActiveTmplId || 'royal-velvet';
     const isSubscribed = window.isUserSubscribed(tmplId);
     const price = (typeof window.getTemplatePrice === 'function') ? window.getTemplatePrice(tmplId) : 99;
+    const pendings = (typeof window.getPendingVerificationTmpls === 'function') ? window.getPendingVerificationTmpls() : {};
+    const isPending = Boolean(pendings[tmplId]);
+
     const lockedBanner = document.getElementById('tmplLockedBanner');
     if (lockedBanner) {
       lockedBanner.style.display = isSubscribed ? 'none' : 'flex';
       const unlockBtn = document.getElementById('tmplLockedUnlockBtn');
-      if (unlockBtn) unlockBtn.innerHTML = `<span>Unlock for ₹${price}</span>`;
       const bannerHelp = lockedBanner.querySelector('div[style*="font-size:11.5px"]');
-      if (bannerHelp) bannerHelp.textContent = `Personalize freely! Permanent cloud deployment requires an unlocked pass (₹${price}).`;
+      if (isPending) {
+        if (unlockBtn) {
+          unlockBtn.innerHTML = `<span>⏳ Under Review (UTR: ${pendings[tmplId].utr || 'Submitted'})</span>`;
+          unlockBtn.style.background = 'rgba(212,175,106,0.15)';
+          unlockBtn.style.borderColor = 'rgba(212,175,106,0.4)';
+          unlockBtn.style.color = 'var(--gold)';
+        }
+        if (bannerHelp) {
+          bannerHelp.textContent = `Your payment reference is under verification by our admin team. Once confirmed, this template unlocks automatically!`;
+        }
+      } else {
+        if (unlockBtn) {
+          unlockBtn.innerHTML = `<span>Unlock for ₹${price}</span>`;
+          unlockBtn.style.background = '';
+          unlockBtn.style.borderColor = '';
+          unlockBtn.style.color = '';
+        }
+        if (bannerHelp) {
+          bannerHelp.textContent = `Personalize freely! Permanent cloud deployment requires an unlocked pass (₹${price}).`;
+        }
+      }
     }
 
     const openTabBtn = document.getElementById('tmplStudioOpenTabBtn');
@@ -11214,8 +11242,19 @@ const modal = document.getElementById('tmplPurchaseModal');
         if (typeof window.openLoginModal === 'function') window.openLoginModal();
         return;
       }
-      const price = (typeof window.getTemplatePrice === 'function') ? window.getTemplatePrice(window.currentActiveTmplId) : 99;
-      window.openWishcraftCheckout({ type: 'single_pass', tmplId: window.currentActiveTmplId, amount: price });
+      const curTmpl = window.currentActiveTmplId || 'velvet-glass';
+      const pendings = (typeof window.getPendingVerificationTmpls === 'function') ? window.getPendingVerificationTmpls() : {};
+      if (pendings[curTmpl]) {
+        if (typeof window.appModal === 'function') {
+          window.appModal({
+            title: "Waiting for Verification ⏳",
+            msg: "Your payment reference (UTR: " + (pendings[curTmpl].utr || 'Submitted') + ") for this template is currently under review by our admin team.\n\nOnce verified against our merchant bank account, this template will unlock automatically.\n\nPlease wait for approval, or contact wishcraft12@gmail.com for assistance."
+          });
+        }
+        return;
+      }
+      const price = (typeof window.getTemplatePrice === 'function') ? window.getTemplatePrice(curTmpl) : 99;
+      window.openWishcraftCheckout({ type: 'single_pass', tmplId: curTmpl, amount: price });
     });
   }
 
@@ -11706,12 +11745,14 @@ window.closeTemplatePurchaseModal();
 
     // Determine templates being unlocked
     let templatesToUnlock = [];
-    if (order.maxQuota === 1) {
-      templatesToUnlock = [order.tmplId];
-    } else if (order.maxQuota === 4 || order.maxQuota === 5) {
+    if (order.type === 'single_pass' || (!order.type && order.tmplId) || order.maxQuota === 1) {
+      templatesToUnlock = [order.tmplId || window.currentActiveTmplId || 'velvet-glass'];
+    } else if (order.type === 'studio_all_access' || order.maxQuota === 4 || order.maxQuota === 5) {
       templatesToUnlock = ['royal-velvet', 'obsidian-vault', 'sapphire-vault', 'golden-truce', 'velvet-glass'];
+    } else if (Array.isArray(order.targetTemplates) && order.targetTemplates.length > 0) {
+      templatesToUnlock = Array.from(order.targetTemplates);
     } else {
-      templatesToUnlock = Array.from(window.selectedBundleTemplates);
+      templatesToUnlock = Array.from(window.selectedBundleTemplates || ['royal-velvet', 'obsidian-vault']);
     }
 
     const isVerified = Boolean(paymentInfo.isVerified || paymentInfo.razorpayPaymentId);
@@ -13419,27 +13460,70 @@ https://wishcraft-12.netlify.app
                 }, (err) => console.warn("User onSnapshot warning:", err));
 
                 // Real-time listener for transactions: instant status change detection
+                let isInitialTxSync = true;
                 const txQuery = query(collection(db, "transactions"), where("uid", "==", user.uid));
                 onSnapshot(txQuery, (txSnap) => {
-                  let hasNewlyUnlocked = false;
                   const unlockedList = JSON.parse(localStorage.getItem('wishcraft_unlocked_templates') || '[]');
-                  txSnap.docs.forEach(docSnap => {
-                    const tData = docSnap.data();
-                    const statusStr = (tData.status || '').toLowerCase();
-                    if (statusStr === 'completed' || statusStr === 'approved') {
-                      const targets = tData.unlockedTemplates || (tData.tmplId ? [tData.tmplId] : []);
-                      targets.forEach(tid => {
-                        if (!unlockedList.includes(tid)) {
-                          unlockedList.push(tid);
-                          hasNewlyUnlocked = true;
-                        }
-                        if (typeof window.clearTemplatePendingVerification === 'function') {
-                          window.clearTemplatePendingVerification(tid);
-                        }
-                      });
+
+                  // 1. Initial snapshot on page load:
+                  // Silently synchronize already-completed templates to localStorage WITHOUT modal alerts!
+                  if (isInitialTxSync) {
+                    isInitialTxSync = false;
+                    let hasSyncedAny = false;
+                    txSnap.docs.forEach(docSnap => {
+                      const tData = docSnap.data();
+                      const statusStr = (tData.status || '').toLowerCase();
+                      if (statusStr === 'completed' || statusStr === 'approved') {
+                        const targets = tData.unlockedTemplates || (tData.tmplId ? [tData.tmplId] : []);
+                        targets.forEach(tid => {
+                          if (!unlockedList.includes(tid)) {
+                            unlockedList.push(tid);
+                            hasSyncedAny = true;
+                          }
+                          if (typeof window.clearTemplatePendingVerification === 'function') {
+                            window.clearTemplatePendingVerification(tid);
+                          }
+                        });
+                      }
+                    });
+                    if (hasSyncedAny) {
+                      localStorage.setItem('wishcraft_unlocked_templates', JSON.stringify(unlockedList));
+                      if (typeof window.refreshTemplateGatingState === 'function') {
+                        window.refreshTemplateGatingState();
+                      }
+                      if (typeof window.updateUserPlanAndOwnershipUI === 'function') {
+                        window.updateUserPlanAndOwnershipUI();
+                      }
+                    }
+                    return;
+                  }
+
+                  // 2. Subsequent live changes:
+                  // ONLY trigger when an admin actually MODIFIED a transaction document to 'completed' or 'approved'!
+                  // STRICT SECURITY: Ignore 'added' changes (when user submits a pending UTR)!
+                  const newlyApprovedTemplates = [];
+                  txSnap.docChanges().forEach(change => {
+                    if (change.type === 'modified') {
+                      const tData = change.doc.data();
+                      const statusStr = (tData.status || '').toLowerCase();
+                      if (statusStr === 'completed' || statusStr === 'approved') {
+                        const targets = tData.unlockedTemplates || (tData.tmplId ? [tData.tmplId] : []);
+                        targets.forEach(tid => {
+                          if (!newlyApprovedTemplates.includes(tid)) {
+                            newlyApprovedTemplates.push(tid);
+                          }
+                          if (typeof window.clearTemplatePendingVerification === 'function') {
+                            window.clearTemplatePendingVerification(tid);
+                          }
+                        });
+                      }
                     }
                   });
-                  if (hasNewlyUnlocked) {
+
+                  if (newlyApprovedTemplates.length > 0) {
+                    newlyApprovedTemplates.forEach(tid => {
+                      if (!unlockedList.includes(tid)) unlockedList.push(tid);
+                    });
                     localStorage.setItem('wishcraft_unlocked_templates', JSON.stringify(unlockedList));
                     if (typeof window.refreshTemplateGatingState === 'function') {
                       window.refreshTemplateGatingState();
@@ -13447,10 +13531,16 @@ https://wishcraft-12.netlify.app
                     if (typeof window.updateUserPlanAndOwnershipUI === 'function') {
                       window.updateUserPlanAndOwnershipUI();
                     }
+                    const templateTitles = newlyApprovedTemplates.map(id => {
+                      return (typeof TEMPLATE_METADATA !== 'undefined' && TEMPLATE_METADATA[id] && TEMPLATE_METADATA[id].title)
+                        ? TEMPLATE_METADATA[id].title
+                        : id;
+                    }).join(', ');
+
                     if (typeof window.appModal === 'function') {
                       window.appModal({
                         title: "✦ Payment Approved & Unlocked!",
-                        msg: "Your payment reference has been verified by the WishCraft Admin! Your template is now 100% unlocked with lifetime ownership."
+                        msg: `Your payment reference has been verified by the WishCraft Admin!\n\nUnlocked: ${templateTitles}\n\nYour template is now 100% unlocked with lifetime ownership.`
                       });
                     }
                   }
