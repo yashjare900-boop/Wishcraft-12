@@ -6500,8 +6500,8 @@ we are always connected by the heart.">
     
     aiCard.classList.add('locked');
     aiLockBadge.style.display = 'flex';
-    if (templateCard) templateCard.classList.add('locked');
-    if (templateLockBadge) templateLockBadge.style.display = 'flex';
+    if (templateCard) templateCard.classList.remove('locked');
+    if (templateLockBadge) templateLockBadge.style.display = 'none';
     topbarLoginBtn.style.display = 'inline-flex';
     
     // Force scroll to top when entering app
@@ -6602,13 +6602,6 @@ we are always connected by the heart.">
 
   if (templateCard) {
     templateCard.addEventListener('click', () => {
-      if (window.isGuest) {
-        window.appModal({
-          title: "Authentication Required",
-          msg: "Curated Templates are exclusive to logged-in members.\n\nPlease log in to access, customize, and launch handcrafted cinematic experiences!"
-        });
-        return;
-      }
       window.openTemplatesModal();
     });
   }
@@ -10910,7 +10903,18 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
   };
 
   window.openTemplatePurchaseModal = function(tmplId) {
-        const targetId = tmplId || window.currentActiveTmplId || 'velvet-glass';
+    const isLoggedIn = (typeof auth !== 'undefined' && auth && auth.currentUser) || !!window._currentAuthUid;
+    if (!isLoggedIn) {
+      if (typeof window.appModal === 'function') {
+        window.appModal({
+          title: "Sign In Required 👑",
+          msg: "Please sign in or create an account so your payment reference and template pass are permanently saved to your profile."
+        });
+      }
+      if (typeof window.openLoginModal === 'function') window.openLoginModal();
+      return;
+    }
+    const targetId = tmplId || window.currentActiveTmplId || 'velvet-glass';
 
     // 1. Check if user already owns this template!
     if (typeof window.isUserSubscribed === 'function' && window.isUserSubscribed(targetId)) {
@@ -11053,13 +11057,13 @@ const modal = document.getElementById('tmplPurchaseModal');
   // Open Template Studio
   window.openTemplateStudio = function(tmplId, autoScrollDown) {
     try {
-      // GUEST MODE ENFORCEMENT: Guests can only explore previews; editing & saving require login!
+      // GUEST MODE ENFORCEMENT: Guests can freely explore interactive previews! Customizing and saving drafts require login.
       const isLoggedIn = (typeof auth !== 'undefined' && auth && auth.currentUser) || !!window._currentAuthUid;
-      if (!isLoggedIn) {
+      if (autoScrollDown && !isLoggedIn) {
         if (typeof window.appModal === 'function') {
           window.appModal({
             title: "Sign In to Customize ✦",
-            msg: "Guests can explore interactive previews! To customize texts, upload photos, and save drafts, please sign in or create a free account."
+            msg: "Guests can freely explore interactive previews! To customize texts, upload photos, and save drafts, please sign in or create an account."
           });
         }
         if (typeof window.openLoginModal === 'function') {
@@ -11144,6 +11148,19 @@ const modal = document.getElementById('tmplPurchaseModal');
   document.querySelectorAll('.tmpl-customize-action').forEach(btn => {
     btn.addEventListener('click', (e) => {
       const tmplId = e.currentTarget.getAttribute('data-tmpl') || 'royal-velvet';
+      const isLoggedIn = (typeof auth !== 'undefined' && auth && auth.currentUser) || !!window._currentAuthUid;
+      if (!isLoggedIn) {
+        if (typeof window.appModal === 'function') {
+          window.appModal({
+            title: "Sign In to Customize ✦",
+            msg: "Guests can freely explore interactive previews! To customize texts, upload photos, and save drafts, please sign in or create an account."
+          });
+        }
+        if (typeof window.openLoginModal === 'function') {
+          window.openLoginModal();
+        }
+        return;
+      }
       if (window.isUserSubscribed(tmplId)) {
         window.openTemplateStudio(tmplId, true);
       } else {
@@ -11186,6 +11203,17 @@ const modal = document.getElementById('tmplPurchaseModal');
   const tmplLockedUnlockBtn = document.getElementById('tmplLockedUnlockBtn');
   if (tmplLockedUnlockBtn) {
     tmplLockedUnlockBtn.addEventListener('click', () => {
+      const isLoggedIn = (typeof auth !== 'undefined' && auth && auth.currentUser) || !!window._currentAuthUid;
+      if (!isLoggedIn) {
+        if (typeof window.appModal === 'function') {
+          window.appModal({
+            title: "Sign In Required 👑",
+            msg: "Please sign in or create an account so your payment reference and template pass are permanently saved to your profile."
+          });
+        }
+        if (typeof window.openLoginModal === 'function') window.openLoginModal();
+        return;
+      }
       const price = (typeof window.getTemplatePrice === 'function') ? window.getTemplatePrice(window.currentActiveTmplId) : 99;
       window.openWishcraftCheckout({ type: 'single_pass', tmplId: window.currentActiveTmplId, amount: price });
     });
@@ -12405,6 +12433,17 @@ https://wishcraft-12.netlify.app
   const studioExportBtn = document.getElementById('tmplStudioExportBtn');
   if (studioExportBtn) {
     studioExportBtn.addEventListener('click', () => {
+      const isLoggedIn = (typeof auth !== 'undefined' && auth && auth.currentUser) || !!window._currentAuthUid;
+      if (!isLoggedIn) {
+        if (typeof window.appModal === 'function') {
+          window.appModal({
+            title: "Sign In Required",
+            msg: "Please sign in or create an account to deploy and launch your experience."
+          });
+        }
+        if (typeof window.openLoginModal === 'function') window.openLoginModal();
+        return;
+      }
       const tmplId = window.currentActiveTmplId || 'royal-velvet';
       if (!window.isUserSubscribed(tmplId)) {
         window.openTemplatePurchaseModal(tmplId);
@@ -13472,8 +13511,8 @@ https://wishcraft-12.netlify.app
         if (document.getElementById('apiKeyModalBtn')) document.getElementById('apiKeyModalBtn').style.display = 'none';
         const tCard = document.getElementById('hubTemplateCard');
         const tBadge = document.getElementById('templateLockBadge');
-        if (tCard) tCard.classList.add('locked');
-        if (tBadge) tBadge.style.display = 'flex';
+        if (tCard) tCard.classList.remove('locked');
+        if (tBadge) tBadge.style.display = 'none';
         if (window.isGuest) topbarLoginBtn.style.display = 'inline-flex';
         else { landingPage.classList.remove('hidden'); mainApp.classList.add('app-hidden'); document.body.style.overflow = "hidden"; }
       }
