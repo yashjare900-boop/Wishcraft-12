@@ -24,6 +24,11 @@ app.use(express.static(__dirname));
 // Clean routes for About / Creator
 app.get('/about', (req, res) => res.sendFile(path.join(__dirname, 'about.html')));
 
+// Clean routes for WishCraft Creator Studio & Design System
+app.get(['/studio', '/design-system', '/creator-studio', '/studio.html'], (req, res) => {
+  res.sendFile(path.join(__dirname, 'dist', 'design-system.html'));
+});
+
 // Dynamic View Route for Open Graph previews (Clean/Custom/No-photo)
 app.get('/view.html', (req, res) => {
   if (req.query.no_og === '1' || req.query.og === 'none') {

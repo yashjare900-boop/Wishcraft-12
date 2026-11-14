@@ -22,6 +22,9 @@ import {
 } from '../../ui';
 import { CreatorStudioApp } from '../components/CreatorStudioApp';
 import { CreatorAppShell } from '../shell/CreatorAppShell';
+import { WishEditor } from '../editor/WishEditor';
+import { STARTER_TEMPLATES } from '../data/starterTemplates';
+import { CreatorProject } from '../types/schema';
 
 export const DesignSystemPreview: React.FC = () => {
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
@@ -145,6 +148,7 @@ export const DesignSystemPreview: React.FC = () => {
           <Tabs
             variant="segmented"
             tabs={[
+              { id: 'editor', label: '🎨 Wish Editor (Stage 1)', badge: 'Stage 1' },
               { id: 'shell', label: '📱 Creator App Shell', badge: 'Shell' },
               { id: 'studio', label: '🚀 Creator Studio (Phase 1)', badge: 'Live' },
               { id: 'components', label: 'All UI Components', badge: 14 },
@@ -155,6 +159,59 @@ export const DesignSystemPreview: React.FC = () => {
             onChange={setActiveTab}
           />
         </div>
+
+        {/* ================= SECTION 0: WISH EDITOR CANVAS (STAGE 1 STITCH SPEC) ================= */}
+        {activeTab === 'editor' && (
+          <div className="space-y-6">
+            <div className="rounded-3xl overflow-hidden border border-outline-variant/30 shadow-2xl bg-surface h-[880px]">
+              <WishEditor
+                project={{
+                  id: 'demo_anniversary_project',
+                  creatorId: 'mock_creator_1',
+                  title: 'qaz - Anniversary Keepsake',
+                  occasion: 'anniversary',
+                  status: 'draft',
+                  priceINR: 199,
+                  designData: {
+                    format: 'interactive_story',
+                    theme: 'lavender-peach',
+                    musicTrack: 'Acoustic Sunset',
+                    pages: [
+                      {
+                        id: 'page_1',
+                        title: 'Page 1',
+                        order: 0,
+                        background: 'linear-gradient(180deg, #fcd5be 0%, #fab1bc 48%, #fcd6be 100%)',
+                        pieces: [
+                          {
+                            id: 'piece_text_1',
+                            type: 'letter',
+                            order: 0,
+                            props: {
+                              body: 'Some people make the whole world feel softer. You’re one of them.'
+                            }
+                          },
+                          {
+                            id: 'piece_music_1',
+                            type: 'music_player',
+                            order: 1,
+                            props: {
+                              track: 'Acoustic Sunset'
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  createdAt: new Date().toISOString(),
+                  updatedAt: new Date().toISOString(),
+                }}
+                onBack={() => setActiveTab('shell')}
+                onSubmitForReview={() => alert('Wish submitted for review successfully!')}
+              />
+            </div>
+          </div>
+        )}
 
         {/* ================= SECTION 0A: CREATOR APP SHELL (STITCH SPEC) ================= */}
         {activeTab === 'shell' && (
