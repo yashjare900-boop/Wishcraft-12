@@ -502,17 +502,25 @@ export const WishEditor: React.FC<WishEditorProps> = ({
 
         {/* CENTER STAGE: Phone Frame Canvas */}
         <section className={`flex-1 flex flex-col items-center justify-center relative overflow-hidden bg-[#090b14] transition-colors ${isMobileScreen ? 'p-0 w-full h-full' : 'p-4 sm:p-6 pb-20'}`}>
-          {/* Wish Canvas Component */}
-          <WishCanvas
-            page={currentPage}
-            theme={activeThemeKey}
-            selectedPieceId={selectedPieceId}
-            onSelectPiece={setSelectedPieceId}
-            onDuplicatePiece={handleDuplicatePiece}
-            onDeletePiece={handleDeletePiece}
-            onAddPiece={handleAddPieceToPage}
-            isMobileFullscreen={isMobileScreen}
-          />
+          {/* Zoomable Wrapper for Phone Canvas */}
+          <div
+            className="transition-transform duration-200 flex items-center justify-center"
+            style={{
+              transform: isMobileScreen ? undefined : `scale(${zoomLevel / 100})`,
+              transformOrigin: 'center center',
+            }}
+          >
+            <WishCanvas
+              page={currentPage}
+              theme={activeThemeKey}
+              selectedPieceId={selectedPieceId}
+              onSelectPiece={setSelectedPieceId}
+              onDuplicatePiece={handleDuplicatePiece}
+              onDeletePiece={handleDeletePiece}
+              onAddPiece={handleAddPieceToPage}
+              isMobileFullscreen={isMobileScreen}
+            />
+          </div>
 
           {/* Floating Zoom / Pan Canvas Controller (Safe distance at bottom center) */}
           <div className="hidden sm:flex absolute bottom-4 items-center liquid-glass shadow-2xl border border-white/20 dark:border-white/10 rounded-full p-1 space-x-1 z-30">
