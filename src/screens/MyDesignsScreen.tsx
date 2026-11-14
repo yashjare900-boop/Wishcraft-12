@@ -97,7 +97,7 @@ export const MyDesignsScreen: React.FC<MyDesignsScreenProps> = ({
 
           <button
             onClick={onNewDesign}
-            className="h-10 px-5 rounded-full bg-gradient-to-r from-secondary via-primary-container to-tertiary text-white font-medium text-xs flex items-center gap-2 shadow-[0_8px_24px_rgba(94,57,224,0.3)] hover:shadow-[0_12px_28px_rgba(94,57,224,0.45)] hover:scale-[1.02] active:scale-[0.98] transition-all"
+            className="h-10 px-5 rounded-full bg-gradient-to-r from-[#7C5CFF] via-[#8B6BFF] to-[#FF8FB8] text-white font-semibold text-xs flex items-center gap-2 shadow-[0_4px_18px_rgba(124,92,255,0.35)] hover:shadow-[0_6px_22px_rgba(124,92,255,0.5)] hover:scale-[1.03] active:scale-[0.98] transition-all"
           >
             <span className="material-symbols-outlined text-[18px]">add</span>
             <span>New design</span>
@@ -199,7 +199,7 @@ export const MyDesignsScreen: React.FC<MyDesignsScreenProps> = ({
           </div>
           <button
             onClick={onNewDesign}
-            className="px-5 py-2.5 rounded-full bg-primary text-white text-xs font-semibold shadow-md shadow-primary/20 hover:scale-105 active:scale-95 transition-all inline-flex items-center gap-1.5"
+            className="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#7C5CFF] to-[#FF8FB8] text-white text-xs font-semibold shadow-md hover:scale-105 active:scale-95 transition-all inline-flex items-center gap-1.5"
           >
             <span className="material-symbols-outlined text-[16px]">add</span>
             <span>Create new wish</span>
@@ -213,7 +213,7 @@ export const MyDesignsScreen: React.FC<MyDesignsScreenProps> = ({
           {displayProjects.map((project) => (
             <div
               key={project.id}
-              className="flex flex-col group relative bg-surface-container-lowest rounded-3xl p-2.5 md:p-3 shadow-[0_4px_24px_-4px_rgba(13,14,21,0.04)] hover:shadow-[0_12px_32px_-6px_rgba(13,14,21,0.08)] border border-outline-variant/20 transition-all"
+              className="flex flex-col group relative bg-white dark:bg-[#10101A] rounded-3xl p-3 shadow-[0_4px_24px_-4px_rgba(13,14,21,0.06)] hover:shadow-[0_12px_32px_-6px_rgba(13,14,21,0.12)] border border-black/[0.08] dark:border-white/10 transition-all hover:-translate-y-1"
             >
               {/* Ethereal Gradient Tile with Realistic Mini Phone */}
               <div 

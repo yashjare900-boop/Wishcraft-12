@@ -20,12 +20,25 @@ app.use(express.urlencoded({ extended: true, limit: '50mb' }));
 
 // Serve static frontend files
 app.use(express.static(__dirname));
+app.use('/assets', express.static(path.join(__dirname, 'dist', 'assets')));
+app.use('/design/stitch', express.static(path.join(__dirname, 'design', 'stitch')));
+app.use(express.static(path.join(__dirname, 'dist')));
 
 // Clean routes for About / Creator
 app.get('/about', (req, res) => res.sendFile(path.join(__dirname, 'about.html')));
 
 // Clean routes for WishCraft Creator Studio & Design System
-app.get(['/studio', '/design-system', '/creator-studio', '/studio.html'], (req, res) => {
+app.get([
+  '/studio',
+  '/studio.html',
+  '/design-system',
+  '/creator-studio',
+  '/plugins',
+  '/designs',
+  '/earnings',
+  '/referrals',
+  '/overview'
+], (req, res) => {
   res.sendFile(path.join(__dirname, 'dist', 'design-system.html'));
 });
 

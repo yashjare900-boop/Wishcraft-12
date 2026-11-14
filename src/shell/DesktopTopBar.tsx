@@ -35,7 +35,7 @@ export const DesktopTopBar: React.FC<DesktopTopBarProps> = ({
   }, [isMenuOpen]);
 
   return (
-    <header className="fixed top-0 left-[72px] right-0 h-16 bg-surface/80 backdrop-blur-xl z-40 shadow-[0_1px_8px_rgba(0,0,0,0.04)] border-b border-black/5 dark:border-white/5 hidden md:block select-none">
+    <header className="fixed top-0 left-[72px] right-0 h-16 bg-white/95 dark:bg-[#0B0B12]/95 backdrop-blur-2xl z-40 shadow-[0_2px_12px_rgba(0,0,0,0.06)] border-b border-black/[0.08] dark:border-white/10 hidden md:block select-none">
       <div className="h-16 w-full max-w-6xl mx-auto px-6 flex items-center justify-between gap-4">
         {/* Search Field matching Stitch export */}
         <div className="flex items-center flex-1 max-w-md">
@@ -63,7 +63,7 @@ export const DesktopTopBar: React.FC<DesktopTopBarProps> = ({
           {onNewDesign && (
             <button
               onClick={onNewDesign}
-              className="h-10 px-4 rounded-full bg-gradient-to-r from-secondary-container via-primary-container to-tertiary-container text-white font-medium text-xs flex items-center gap-1.5 shadow-[0_4px_16px_rgba(119,87,250,0.28)] hover:shadow-[0_6px_20px_rgba(119,87,250,0.38)] transition-all hover:scale-[1.02] active:scale-[0.98]"
+              className="h-10 px-5 rounded-full bg-gradient-to-r from-[#7C5CFF] via-[#9B7DFF] to-[#FF8FB8] text-white font-semibold text-xs flex items-center gap-1.5 shadow-[0_4px_16px_rgba(124,92,255,0.35)] hover:shadow-[0_6px_22px_rgba(124,92,255,0.5)] transition-all hover:scale-[1.03] active:scale-[0.98]"
             >
               <span className="material-symbols-outlined text-[18px]">add</span>
               <span>New design</span>
@@ -88,7 +88,7 @@ export const DesktopTopBar: React.FC<DesktopTopBarProps> = ({
             </button>
 
             {isMenuOpen && (
-              <div className="absolute right-0 top-12 w-64 rounded-2xl bg-surface-container-lowest border border-outline-variant/30 shadow-2xl p-3 z-50 animate-in fade-in zoom-in-95 duration-150">
+              <div className="absolute right-0 top-12 w-64 rounded-2xl bg-white dark:bg-[#12121E] border border-black/10 dark:border-white/15 shadow-2xl p-3 z-50 backdrop-blur-2xl animate-in fade-in zoom-in-95 duration-150">
                 <div className="p-3 rounded-xl bg-surface-container-low border border-outline-variant/20 mb-2">
                   <div className="text-xs font-semibold text-on-surface">{userName}</div>
                   <div className="text-[10.5px] text-on-surface-variant truncate">{userEmail}</div>

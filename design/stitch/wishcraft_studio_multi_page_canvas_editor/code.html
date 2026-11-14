@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Wish Card &amp; Story Studio Editor</title>
+<!-- Tailwind CSS v3 with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Inter, Caveat, Playfair Display for visual presets -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;display=swap" rel="stylesheet"/>
+<script data-purpose="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            script: ['Caveat', 'cursive'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            studio: {
+              bg: '#f3f4f6',
+              primary: '#1a7cff',
+              pill: '#6366f1',
+            }
+          },
+          boxShadow: {
+            'floating': '0 12px 36px -4px rgba(0, 0, 0, 0.12), 0 4px 16px -2px rgba(0, 0, 0, 0.05)',
+            'sheet': '0 -8px 30px rgba(0, 0, 0, 0.08)',
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-layout">
+    /* Custom scrollbars for clean studio feel */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(0, 0, 0, 0.15);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(0, 0, 0, 0.25);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style data-purpose="card-gradients">
+    /* Reference delicate peach-to-pink gradient */
+    .card-gradient-peach {
+      background: linear-gradient(180deg, #F8C3A4 0%, #F5ACB8 50%, #F196AB 100%);
+    }
+    .card-gradient-lavender {
+      background: linear-gradient(180deg, #E6D5F7 0%, #D8C3F5 50%, #F4C4DC 100%);
+    }
+  </style>
+</head>
+<body class="h-full bg-[#EFEFF3] text-gray-900 font-sans antialiased overflow-hidden flex flex-col select-none">
+<!-- BEGIN: TopAppBar -->
+<header class="h-14 bg-white/95 backdrop-blur border-b border-gray-200/80 px-4 md:px-6 flex items-center justify-between z-30 shrink-0">
+<!-- Document Info & Back -->
+<div class="flex items-center space-x-3">
+<button aria-label="Go back" class="p-2 -ml-1 text-gray-700 hover:text-black hover:bg-gray-100 rounded-full transition-colors" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+<path d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<div>
+<div class="flex items-center space-x-2">
+<input aria-label="Story Title" class="font-semibold text-gray-900 text-sm md:text-base border-none p-0 focus:ring-0 focus:outline-none bg-transparent hover:bg-gray-100/80 rounded px-1 -mx-1 w-28 md:w-36 transition" type="text" value="qaz"/>
+</div>
+<p class="text-[11px] text-gray-400 font-medium leading-tight">Saved</p>
+</div>
+</div>
+<!-- Center Mode / Breadcrumb Indicator (Desktop) -->
+<div class="hidden md:flex items-center space-x-2 text-xs font-medium text-gray-500 bg-gray-100/90 py-1.5 px-3 rounded-full">
+<span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
+<span>Live Canvas Editor</span>
+<span class="text-gray-300">•</span>
+<span class="text-gray-700 font-semibold">Page 1 of 3</span>
+</div>
+<!-- Undo / Redo & Sharing Actions -->
+<div class="flex items-center space-x-1 sm:space-x-2">
+<button class="p-2 text-gray-700 hover:text-black hover:bg-gray-100 rounded-full transition-colors" title="Undo" type="button">
+<svg class="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+<path d="M9 15L3 9m0 0l6-6M3 9h12a6 6 0 010 12h-3" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<button class="p-2 text-gray-400 hover:text-black hover:bg-gray-100 rounded-full transition-colors" title="Redo" type="button">
+<svg class="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+<path d="M15 15l6-6m0 0l-6-6m6 6H9a6 6 0 000 12h3" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<div class="h-4 w-px bg-gray-200 mx-1"></div>
+<button class="hidden sm:inline-flex items-center space-x-1.5 px-3 py-1.5 text-xs font-semibold text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-full transition" type="button">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>Share</span>
+</button>
+</div>
+</header>
+<!-- END: TopAppBar -->
+<!-- BEGIN: MainWorkspace -->
+<main class="flex-1 relative flex overflow-hidden">
+<!-- Scrollable Canvas Stage: Multi-page Deck -->
+<div class="flex-1 overflow-y-auto px-4 py-8 md:py-12 flex flex-col items-center space-y-12 pb-44" id="canvas-stage">
+<!-- Studio Page 1 (Active) -->
+<section class="relative w-full max-w-[420px] h-[720px] rounded-3xl shadow-xl card-gradient-peach flex flex-col justify-between p-6 overflow-hidden transition-all duration-300 ring-2 ring-blue-500/20" data-purpose="card-page">
+<!-- Subtle Top Page Number Badge -->
+<div class="flex justify-between items-center text-xs font-semibold text-amber-950/40">
+<span class="tracking-wide uppercase">Page 1</span>
+<span>1 / 3</span>
+</div>
+<!-- Canvas Active Content Element (As seen in IMAGE_2) -->
+<div class="relative w-full my-auto flex flex-col items-center">
+<!-- Bounding Box for Selected Text -->
+<div class="relative group cursor-move w-full px-5 py-4 border-2 border-indigo-500 bg-white/5 rounded-md backdrop-blur-[1px] transition-shadow" data-purpose="selected-element">
+<!-- Corner Handles -->
+<div class="absolute -top-1.5 -left-1.5 w-3 h-3 bg-white border-2 border-indigo-600 rounded-full shadow"></div>
+<div class="absolute -top-1.5 -right-1.5 w-3 h-3 bg-white border-2 border-indigo-600 rounded-full shadow"></div>
+<div class="absolute -bottom-1.5 -left-1.5 w-3 h-3 bg-white border-2 border-indigo-600 rounded-full shadow"></div>
+<div class="absolute -bottom-1.5 -right-1.5 w-3 h-3 bg-white border-2 border-indigo-600 rounded-full shadow"></div>
+<!-- Side Edge Resize Indicators -->
+<div class="absolute top-1/2 -left-1.5 -translate-y-1/2 w-3 h-3 bg-white border-2 border-indigo-600 rounded-full shadow"></div>
+<div class="absolute top-1/2 -right-1.5 -translate-y-1/2 w-3 h-3 bg-white border-2 border-indigo-600 rounded-full shadow"></div>
+<!-- Card Typography -->
+<p class="text-center text-gray-900 font-sans text-lg sm:text-xl font-medium leading-relaxed tracking-tight">
+              Some people make the whole world feel softer. You're one of them.
+            </p>
+</div>
+<!-- Floating Contextual Pill Action Bar (Reference IMAGE_2) -->
+<div class="mt-4 inline-flex items-center bg-indigo-600 text-white rounded-full px-3 py-1.5 shadow-lg shadow-indigo-600/30 space-x-3 text-xs font-medium" data-purpose="element-floating-pill">
+<span class="font-semibold pl-1">Text</span>
+<div class="w-px h-3.5 bg-indigo-400/60"></div>
+<!-- Transform/Crop Icon -->
+<button class="hover:text-indigo-200 transition" title="Transform bounding" type="button">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<!-- Duplicate Icon -->
+<button class="hover:text-indigo-200 transition" title="Duplicate element" type="button">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<rect height="12" rx="2" width="12" x="8" y="8"></rect>
+<path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+</svg>
+</button>
+<!-- Delete Icon -->
+<button class="hover:text-red-200 transition" title="Delete element" type="button">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+</div>
+<!-- Page Bottom Replay Floating Button (from IMAGE_4) -->
+<div class="flex justify-center pb-2">
+<button class="inline-flex items-center space-x-1.5 px-4 py-1.5 rounded-full bg-white/70 hover:bg-white text-indigo-900 border border-purple-200/60 shadow-sm backdrop-blur-md text-xs font-semibold tracking-wide transition hover:shadow" type="button">
+<span>Replay</span>
+<svg class="w-3.5 h-3.5 stroke-[2.5]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+</section>
+<!-- Studio Page 2 (Vertical Scroll Continuation) -->
+<section class="relative w-full max-w-[420px] h-[720px] rounded-3xl shadow-md card-gradient-lavender flex flex-col justify-between p-6 opacity-90 hover:opacity-100 transition-opacity" data-purpose="card-page">
+<div class="flex justify-between items-center text-xs font-semibold text-purple-950/40">
+<span class="tracking-wide uppercase">Page 2</span>
+<span>2 / 3</span>
+</div>
+<!-- Page 2 Content Mock -->
+<div class="my-auto flex flex-col items-center text-center space-y-4">
+<span class="text-4xl">✨</span>
+<h2 class="font-serif text-3xl font-bold text-gray-800">Wishing you joy and quiet magic</h2>
+<p class="text-sm text-gray-700/80 max-w-xs">Double click any section or browse the pieces drawer to build interactive games, audio, and reveals.</p>
+</div>
+<div class="text-center text-xs font-medium text-purple-900/60">
+          Tap to edit this card
+        </div>
+</section>
+<!-- Add New Page CTA Trigger -->
+<div class="w-full max-w-[420px] border-2 border-dashed border-gray-300 rounded-3xl p-6 flex flex-col items-center justify-center text-gray-500 hover:text-indigo-600 hover:border-indigo-400 hover:bg-white/40 cursor-pointer transition">
+<div class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center mb-2">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24">
+<path d="M12 4.5v15m7.5-7.5h-15" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<span class="text-sm font-semibold">Add New Page Card</span>
+</div>
+</div>
+</main>
+<!-- END: MainWorkspace -->
+<!-- BEGIN: BottomStudioDrawerAndDock -->
+<footer class="fixed bottom-0 inset-x-0 z-40 flex flex-col items-center pointer-events-none">
+<!-- Slide-up Interactive Drawer (Replicating IMAGE_3 and IMAGE_2 Inspector) -->
+<div class="w-full max-w-2xl bg-white border-t border-x border-gray-200/90 rounded-t-3xl shadow-sheet pointer-events-auto transition-transform duration-300 flex flex-col max-h-[46vh] sm:max-h-[50vh]" id="inspector-drawer">
+<!-- Drag Handle & Drawer Header Controls -->
+<div class="pt-2.5 pb-2 px-5 flex flex-col border-b border-gray-100 shrink-0">
+<!-- Gray drag bar -->
+<div class="w-10 h-1 bg-gray-300 rounded-full mx-auto mb-2 cursor-pointer hover:bg-gray-400 transition"></div>
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-3">
+<h3 class="text-base font-bold text-gray-900">Add</h3>
+<!-- Segmented Switcher: Pieces / Pages -->
+<div class="bg-gray-100 p-0.5 rounded-lg flex items-center text-xs font-semibold">
+<button class="bg-white text-gray-900 shadow-sm px-3.5 py-1 rounded-md" type="button">Pieces</button>
+<button class="text-gray-500 hover:text-gray-800 px-3.5 py-1 rounded-md transition" type="button">Pages</button>
+</div>
+</div>
+<!-- Close / Toggle Drawer Button -->
+<button aria-label="Dismiss inspector drawer" class="p-1 text-gray-400 hover:text-gray-600 rounded-full hover:bg-gray-100 transition" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
+<path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+</div>
+<!-- Drawer Scrollable Content -->
+<div class="overflow-y-auto px-5 py-3 space-y-4 flex-1">
+<!-- Search Input Bar -->
+<div class="relative">
+<svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<input class="w-full bg-gray-100 text-gray-800 placeholder-gray-400 text-xs sm:text-sm pl-9 pr-4 py-2 rounded-xl border-none focus:ring-2 focus:ring-indigo-500" placeholder="Search pieces" type="text"/>
+</div>
+<!-- Filter Chips Carousel (from IMAGE_3) -->
+<div class="flex items-center space-x-2 overflow-x-auto no-scrollbar py-1 text-xs font-medium">
+<button class="bg-black text-white px-3 py-1.5 rounded-full shrink-0" type="button">All</button>
+<button class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1.5 rounded-full shrink-0" type="button">Words</button>
+<button class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1.5 rounded-full shrink-0" type="button">Photos</button>
+<button class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1.5 rounded-full shrink-0" type="button">Layout</button>
+<button class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1.5 rounded-full shrink-0" type="button">Music &amp; media</button>
+<button class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1.5 rounded-full shrink-0" type="button">Cards</button>
+<button class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1.5 rounded-full shrink-0" type="button">Charts &amp; stats</button>
+<button class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1.5 rounded-full shrink-0" type="button">Tap &amp; reveal</button>
+<button class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1.5 rounded-full shrink-0" type="button">Games</button>
+<button class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1.5 rounded-full shrink-0" type="button">Story pieces</button>
+<button class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1.5 rounded-full shrink-0" type="button">Festive</button>
+<button class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1.5 rounded-full shrink-0" type="button">Draw</button>
+<button class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1.5 rounded-full shrink-0" type="button">Decor</button>
+<button class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1.5 rounded-full shrink-0" type="button">GIFs</button>
+<button class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1.5 rounded-full shrink-0" type="button">3D</button>
+<button class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1.5 rounded-full shrink-0" type="button">Buttons</button>
+</div>
+<!-- Recent Quick Adds -->
+<div class="flex items-center space-x-2 text-xs text-gray-400">
+<span class="font-medium uppercase tracking-wider text-[10px]">Recent</span>
+<button class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-2.5 py-1 rounded-md flex items-center space-x-1" type="button">
+<span>+</span> <span>Photo</span>
+</button>
+<button class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-2.5 py-1 rounded-md flex items-center space-x-1" type="button">
+<span>+</span> <span>Big number</span>
+</button>
+</div>
+<!-- Section: Words 45 (Typographic Presets) -->
+<div class="pt-1">
+<div class="flex justify-between items-center mb-2">
+<span class="text-xs font-bold text-gray-400 tracking-wider">WORDS <span class="font-normal">45</span></span>
+</div>
+<div class="grid grid-cols-2 gap-3 pb-2">
+<!-- Preset 1: Cutie script -->
+<div class="cursor-pointer group">
+<div class="h-28 bg-gray-50 group-hover:bg-indigo-50/50 rounded-2xl flex items-center justify-center border border-gray-100 group-hover:border-indigo-200 transition-all">
+<span class="font-script text-4xl text-indigo-500 tracking-normal drop-shadow-sm select-none">Cutie</span>
+</div>
+<p class="mt-1 text-xs font-medium text-gray-600 pl-0.5">Name</p>
+</div>
+<!-- Preset 2: Editorial Serif Heading -->
+<div class="cursor-pointer group">
+<div class="h-28 bg-gray-50 group-hover:bg-indigo-50/50 rounded-2xl flex items-center justify-center p-3 text-center border border-gray-100 group-hover:border-indigo-200 transition-all">
+<span class="font-serif text-lg font-bold text-gray-800 leading-snug">Happy birthday, cutie</span>
+</div>
+<p class="mt-1 text-xs font-medium text-gray-600 pl-0.5">Heading</p>
+</div>
+</div>
+</div>
+<!-- Collapsible Inspector Panel for Selected Text (from IMAGE_2) -->
+<div class="pt-3 border-t border-gray-100">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center space-x-2">
+<span class="bg-gray-200 text-gray-800 text-[11px] font-bold px-2 py-0.5 rounded">Edit</span>
+<span class="text-gray-400 hover:text-gray-600 text-[11px] font-medium cursor-pointer">Interactions</span>
+<span class="text-gray-400 hover:text-gray-600 text-[11px] font-medium cursor-pointer">Timeline</span>
+</div>
+<div class="text-[11px] text-gray-400 font-medium">Page &gt; <span class="text-gray-700 font-semibold">Text</span></div>
+</div>
+<!-- Quick Element Action Icons -->
+<div class="flex items-center justify-between py-1 text-gray-500 border-b border-gray-100 pb-3">
+<button class="p-1 hover:text-gray-900" title="Visibility" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+</button>
+<button class="p-1 hover:text-gray-900" title="Lock" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" ry="2" width="18" x="3" y="11"></rect><path d="M7 11V7a5 5 0 0110 0v4"></path></svg>
+</button>
+<button class="p-1 hover:text-gray-900" title="Duplicate" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path></svg>
+</button>
+<button class="p-1 hover:text-gray-900" title="Link/Unlink" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"></path></svg>
+</button>
+<button class="p-1 hover:text-red-500" title="Delete" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+</button>
+</div>
+<!-- Align to Page Controls (as in IMAGE_2) -->
+<div class="pt-3">
+<span class="text-xs font-semibold text-gray-700 block mb-2">Align to page</span>
+<div class="flex items-center justify-between text-gray-500 text-sm">
+<button class="p-1 hover:text-gray-900 hover:bg-gray-100 rounded" title="Align Left" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M4 4v16M8 8h12M8 16h8"></path></svg>
+</button>
+<button class="p-1 hover:text-gray-900 hover:bg-gray-100 rounded" title="Align Center" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M12 4v16M6 8h12M8 16h8"></path></svg>
+</button>
+<button class="p-1 hover:text-gray-900 hover:bg-gray-100 rounded" title="Align Right" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M20 4v16M4 8h12M8 16h8"></path></svg>
+</button>
+<div class="h-4 w-px bg-gray-200"></div>
+<button class="p-1 hover:text-gray-900 hover:bg-gray-100 rounded" title="Align Top" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M4 4h16M8 8v12M16 8v8"></path></svg>
+</button>
+<button class="p-1 hover:text-gray-900 hover:bg-gray-100 rounded" title="Align Middle" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M4 12h16M8 6v12M16 8v8"></path></svg>
+</button>
+<button class="p-1 hover:text-gray-900 hover:bg-gray-100 rounded" title="Align Bottom" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M4 20h16M8 4v12M16 8v8"></path></svg>
+</button>
+<div class="h-4 w-px bg-gray-200"></div>
+<button class="p-1 hover:text-gray-900 hover:bg-gray-100 rounded" title="Distribute Horizontally" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M4 4v16M20 4v16M11 9v6M13 9v6"></path></svg>
+</button>
+<button class="p-1 hover:text-gray-900 hover:bg-gray-100 rounded" title="Distribute Vertically" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M4 4h16M4 20h16M9 11h6M9 13h6"></path></svg>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Floating Studio Dock Toolbar (Matching IMAGE_4 Bottom Bar) -->
+<div class="w-full bg-white/95 backdrop-blur-md border-t border-gray-200/90 py-2.5 px-4 md:px-8 shadow-floating pointer-events-auto flex items-center justify-between">
+<!-- Primary Tool Items -->
+<nav aria-label="Studio Tools" class="flex items-center space-x-4 sm:space-x-8">
+<!-- Add Tool -->
+<button class="flex flex-col items-center group text-gray-700 hover:text-black" type="button">
+<svg class="w-5 h-5 mb-0.5 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" stroke-width="2.3" viewbox="0 0 24 24">
+<path d="M12 4.5v15m7.5-7.5h-15" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="text-[11px] font-semibold">Add</span>
+</button>
+<!-- Layers Tool -->
+<button class="flex flex-col items-center group text-gray-700 hover:text-black" type="button">
+<svg class="w-5 h-5 mb-0.5 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M6.429 9.75L2.25 12l10.5 4.5 10.5-4.5-4.179-2.25m-16.642 4.5L2.25 16.5l10.5 4.5 10.5-4.5-4.179-2.25m-16.642-9L12.75 3l10.5 4.5-10.5 4.5L2.25 7.5z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="text-[11px] font-semibold">Layers</span>
+</button>
+<!-- Style Tool -->
+<button class="flex flex-col items-center group text-gray-700 hover:text-black" type="button">
+<svg class="w-5 h-5 mb-0.5 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m-5.043-.025a15.994 15.994 0 011.622-3.39m3.42 3.42a15.995 15.995 0 004.764-4.648l3.876-5.814a1.151 1.151 0 00-1.597-1.597L14.146 6.32a15.996 15.996 0 00-4.649 4.763m3.42 3.42a6.776 6.776 0 00-3.42-3.42" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="text-[11px] font-semibold">Style</span>
+</button>
+<!-- Flow Map Tool -->
+<button class="flex flex-col items-center group text-gray-700 hover:text-black" type="button">
+<svg class="w-5 h-5 mb-0.5 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M13.5 16.875h3.375m0 0h3.375m-3.375 0V13.5m0 3.375v3.375M6 10.5h2.25a2.25 2.25 0 002.25-2.25V6a2.25 2.25 0 00-2.25-2.25H6A2.25 2.25 0 003.75 6v2.25A2.25 2.25 0 006 10.5zm0 9.75h2.25A2.25 2.25 0 0010.5 18v-2.25a2.25 2.25 0 00-2.25-2.25H6a2.25 2.25 0 00-2.25 2.25V18A2.25 2.25 0 006 20.25z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="text-[11px] font-semibold">Flow map</span>
+</button>
+<!-- Preview Tool -->
+<button class="flex flex-col items-center group text-gray-700 hover:text-black" type="button">
+<svg class="w-5 h-5 mb-0.5 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="text-[11px] font-semibold">Preview</span>
+</button>
+</nav>
+<!-- Primary Action CTA Button -->
+<button class="bg-[#1a7cff] hover:bg-blue-600 active:bg-blue-700 text-white font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-md shadow-blue-500/25 transition-all duration-200 flex items-center space-x-1.5 shrink-0" data-purpose="submit-action-button" type="button">
+<span>Submit for review</span>
+</button>
+</div>
+</footer>
+<!-- END: BottomStudioDrawerAndDock -->
+</body></html>

@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WishCraft Studio - Editor</title>
+<!-- Tailwind CSS v3 -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f7ff',
+              100: '#e0effe',
+              500: '#1a7cff',
+              600: '#0c66e4',
+              700: '#0052cc',
+            },
+            canvasBg: '#f4f5f7',
+            panelBorder: '#e5e7eb',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            serif: ['Georgia', 'Cambria', 'Times New Roman', 'serif'],
+            script: ['"Caveat"', '"Dancing Script"', 'cursive'],
+          }
+        }
+      }
+    }
+  </script>
+<!-- Google Fonts for typography previews -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;family=Playfair+Display:ital,wght@0,600;1,600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style data-purpose="custom-scrollbars">
+    /* Subtle scrollbar for sidebar lists */
+    ::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #e2e8f0;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #cbd5e1;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style data-purpose="canvas-styling">
+    .mobile-phone-canvas {
+      width: 375px;
+      height: 667px;
+      box-shadow: 0 18px 45px -10px rgba(0, 0, 0, 0.08), 0 0 1px 1px rgba(0, 0, 0, 0.05);
+    }
+    .canvas-gradient {
+      background: linear-gradient(180deg, #fcd5be 0%, #fab1bc 48%, #fcd6be 100%);
+    }
+    .custom-selection-border {
+      border: 1.5px solid #818cf8;
+      box-shadow: 0 0 0 1px rgba(129, 140, 248, 0.2);
+    }
+  </style>
+</head>
+<body class="h-full bg-canvasBg font-sans text-slate-800 flex flex-col overflow-hidden select-none antialiased text-xs">
+<!-- BEGIN: TopHeader -->
+<header class="h-12 bg-white border-b border-panelBorder flex items-center justify-between px-3 shrink-0 z-30">
+<!-- Left Section: Document title & status -->
+<div class="flex items-center space-x-2.5">
+<button class="p-1.5 hover:bg-slate-100 rounded text-slate-600 transition" title="Back">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</button>
+<div class="flex items-center text-slate-500 hover:text-slate-800 cursor-pointer">
+<svg class="w-4 h-4 mr-1 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span class="font-semibold text-slate-900 text-sm tracking-tight">qaz</span>
+<span class="text-slate-400 ml-2 font-normal">· Saved</span>
+</div>
+</div>
+<!-- Center Section: Device Viewport Switches & View Modes -->
+<div class="flex items-center space-x-4">
+<!-- Device Switcher Segment -->
+<div class="bg-slate-100 p-0.5 rounded-lg flex items-center border border-slate-200/60 text-slate-600 font-medium">
+<button class="bg-white shadow-sm text-slate-900 px-2.5 py-1 rounded-md flex items-center space-x-1">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M10.5 1.5H8.25A2.25 2.25 0 006 3.75v16.5a2.25 2.25 0 002.25 2.25h7.5A2.25 2.25 0 0018 20.25V3.75a2.25 2.25 0 00-2.25-2.25H13.5m-3 0V3h3V1.5m-3 0h3m-3 18.75h3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span class="text-[11px]">Phone</span>
+</button>
+<button class="px-2.5 py-1 hover:text-slate-900 flex items-center space-x-1">
+<svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M10.5 19.5h3m-6.75 2.25h10.5a2.25 2.25 0 002.25-2.25v-15a2.25 2.25 0 00-2.25-2.25H6.75A2.25 2.25 0 004.5 4.5v15a2.25 2.25 0 002.25 2.25z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span class="text-[11px]">Tablet</span>
+</button>
+<button class="px-2.5 py-1 hover:text-slate-900 flex items-center space-x-1">
+<svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0H3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span class="text-[11px]">Desktop</span>
+</button>
+<button class="px-2.5 py-1 hover:text-slate-900 flex items-center space-x-1">
+<svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span class="text-[11px]">All sizes</span>
+</button>
+</div>
+<!-- Mode Tabs: Screens, Design, Prototype, Flow map -->
+<div class="flex items-center space-x-4 border-l pl-4 border-slate-200">
+<button class="text-slate-500 hover:text-slate-800 font-medium flex items-center space-x-1">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M9 4.5v15m6-15v15m-10.5-15h15a2.25 2.25 0 012.25 2.25v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75A2.25 2.25 0 014.5 4.5z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span>Screens</span>
+</button>
+<button class="text-slate-900 font-semibold relative py-3.5 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-slate-900">
+          Design
+        </button>
+<button class="text-slate-500 hover:text-slate-800 font-medium">Prototype</button>
+<button class="text-slate-500 hover:text-slate-800 font-medium">Flow map</button>
+</div>
+<!-- Quick Canvas Actions -->
+<div class="flex items-center space-x-1 text-slate-400">
+<button class="p-1 hover:text-slate-700 rounded"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M12 4.5v15m7.5-7.5h-15" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+<button class="p-1 hover:text-slate-700 rounded"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M9 15L3 9m0 0l6-6M3 9h12a6 6 0 010 12h-3" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+<button class="p-1 hover:text-slate-700 rounded"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M15 15l6-6m0 0l-6-6m6 6H9a6 6 0 000 12h3" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+<button class="p-1 hover:text-slate-700 rounded"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+</div>
+</div>
+<!-- Right Section: Preview & Publish -->
+<div class="flex items-center space-x-2.5">
+<button class="px-3 py-1.5 rounded-full border border-slate-200 text-slate-700 font-medium hover:bg-slate-50 flex items-center space-x-1.5 transition">
+<svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" stroke-linecap="round" stroke-linejoin="round"></path><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span>Preview</span>
+</button>
+<button class="px-4 py-1.5 rounded-full bg-brand-500 text-white font-medium hover:bg-brand-600 shadow-sm transition">
+        Submit for review
+      </button>
+</div>
+</header>
+<!-- END: TopHeader -->
+<!-- BEGIN: EditorWorkspace -->
+<main class="flex-1 flex overflow-hidden relative">
+<!-- BEGIN: LeftComponentSidebar -->
+<aside class="w-[300px] bg-white border-r border-panelBorder flex flex-col shrink-0 z-20">
+<!-- Tabs (Layers / Add / Assets) -->
+<div class="flex items-center border-b border-panelBorder px-4 pt-2.5">
+<button class="px-3 py-2 text-slate-500 hover:text-slate-800 font-medium">Layers</button>
+<button class="px-3 py-2 font-semibold text-slate-900 border-b-2 border-slate-900">Add</button>
+<button class="px-3 py-2 text-slate-500 hover:text-slate-800 font-medium">Assets</button>
+</div>
+<!-- Pieces / Pages toggle -->
+<div class="px-4 pt-3 pb-2">
+<div class="grid grid-cols-2 bg-slate-100 p-0.5 rounded-lg text-center font-medium">
+<button class="py-1 bg-white text-slate-900 rounded-md shadow-sm">Pieces</button>
+<button class="py-1 text-slate-500 hover:text-slate-900">Pages</button>
+</div>
+</div>
+<!-- Search Box -->
+<div class="px-4 py-2">
+<div class="relative">
+<svg class="w-3.5 h-3.5 absolute left-3 top-2.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<input class="w-full bg-slate-100/80 border-0 rounded-lg pl-8 pr-3 py-1.5 text-xs placeholder:text-slate-400 focus:bg-white focus:ring-1 focus:ring-slate-300" placeholder="Search pieces" type="text"/>
+</div>
+</div>
+<!-- Filter categories horizontal scrollable chips -->
+<div class="px-4 py-1.5 overflow-x-auto no-scrollbar flex items-center space-x-1.5 shrink-0">
+<button class="bg-black text-white px-3 py-1 rounded-full font-medium shrink-0">All</button>
+<button class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1 rounded-full shrink-0">Words</button>
+<button class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1 rounded-full shrink-0">Photos</button>
+<button class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1 rounded-full shrink-0">Layout</button>
+<button class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1 rounded-full shrink-0">Music &amp; media</button>
+<button class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1 rounded-full shrink-0">Cards</button>
+<button class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1 rounded-full shrink-0">Charts &amp; stats</button>
+<button class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1 rounded-full shrink-0">Tap &amp; reveal</button>
+<button class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1 rounded-full shrink-0">Games</button>
+</div>
+<!-- Quick Recent Tag Pill actions -->
+<div class="px-4 py-2 flex items-center space-x-2 text-slate-500 border-b border-panelBorder/60">
+<span class="text-[11px]">Recent</span>
+<button class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-2 py-0.5 rounded text-[10px] font-medium">+ Photo</button>
+<button class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-2 py-0.5 rounded text-[10px] font-medium">+ Big number</button>
+</div>
+<!-- Pieces Grid Area -->
+<div class="flex-1 overflow-y-auto p-4 space-y-4">
+<div>
+<div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">WORDS <span class="font-normal">45</span></div>
+<div class="grid grid-cols-2 gap-3">
+<!-- Card 1: Cutie -->
+<div class="group cursor-pointer">
+<div class="aspect-square bg-slate-50 rounded-xl border border-panelBorder p-3 flex flex-col items-center justify-center hover:border-slate-300 transition relative overflow-hidden">
+<span class="font-script text-3xl text-indigo-500 tracking-wide font-bold drop-shadow-sm select-none">Cutie</span>
+<div class="w-10 h-0.5 bg-indigo-200 rounded-full mt-1"></div>
+</div>
+<div class="mt-1.5">
+<h4 class="font-semibold text-slate-900 text-xs">Name</h4>
+<p class="text-[10px] text-slate-500 leading-tight">Their name, big and pretty.</p>
+</div>
+</div>
+<!-- Card 2: Happy Birthday Heading -->
+<div class="group cursor-pointer">
+<div class="aspect-square bg-slate-50 rounded-xl border border-panelBorder p-3 flex flex-col items-center justify-center hover:border-slate-300 transition text-center">
+<span class="font-serif font-bold text-slate-900 text-xs leading-snug">Happy birthday, cutie</span>
+</div>
+<div class="mt-1.5">
+<h4 class="font-semibold text-slate-900 text-xs">Heading</h4>
+<p class="text-[10px] text-slate-500 leading-tight">A title for this page.</p>
+</div>
+</div>
+<!-- Card 3: Body Text -->
+<div class="group cursor-pointer">
+<div class="aspect-square bg-slate-50 rounded-xl border border-panelBorder p-2.5 flex flex-col items-start justify-center hover:border-slate-300 transition">
+<p class="text-[9px] text-slate-700 leading-tight">Some people make the whole world feel softer. You're one of them.</p>
+</div>
+<div class="mt-1.5">
+<h4 class="font-semibold text-slate-900 text-xs">Text</h4>
+</div>
+</div>
+<!-- Card 4: Letter stationery -->
+<div class="group cursor-pointer">
+<div class="aspect-square bg-slate-50 rounded-xl border border-panelBorder p-2.5 flex flex-col justify-start hover:border-slate-300 transition relative">
+<div class="w-full border-b border-indigo-200 pb-1 mb-1 flex items-center">
+<div class="h-1.5 w-8 bg-indigo-200 rounded"></div>
+</div>
+<div class="space-y-1">
+<div class="h-1 bg-slate-200 rounded w-full"></div>
+<div class="h-1 bg-slate-200 rounded w-4/5"></div>
+<div class="h-1 bg-slate-200 rounded w-full"></div>
+<div class="h-1 bg-slate-200 rounded w-3/4"></div>
+</div>
+</div>
+<div class="mt-1.5">
+<h4 class="font-semibold text-slate-900 text-xs">Letter</h4>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Collapsed Bottom Bar: Timeline -->
+<div class="border-t border-panelBorder px-4 py-2.5 text-slate-500 flex items-center space-x-1.5 cursor-pointer hover:bg-slate-50">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M8.25 4.5l7.5 7.5-7.5 7.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span class="font-medium">Timeline</span>
+</div>
+</aside>
+<!-- END: LeftComponentSidebar -->
+<!-- BEGIN: CanvasCenterStage -->
+<section class="flex-1 bg-[#f3f4f6] relative flex flex-col items-center justify-center p-6 overflow-hidden" data-purpose="canvas-container">
+<!-- Canvas Header Pill -->
+<div class="mb-3 px-3 py-1 bg-slate-200/80 rounded-t-lg text-[11px] font-medium text-slate-600 tracking-wide select-none">
+        Phone <span class="font-normal opacity-70">390</span>
+</div>
+<!-- Interactive Canvas Area -->
+<div class="mobile-phone-canvas canvas-gradient rounded-[28px] relative overflow-hidden flex flex-col justify-between p-6">
+<!-- Editable / Active Selected Text Object on Canvas -->
+<div class="mt-32 relative group" data-purpose="active-element-bounding-box">
+<!-- Bounding box border with handles -->
+<div class="custom-selection-border rounded px-4 py-3 bg-transparent relative cursor-move">
+<p class="text-center font-normal text-slate-800 text-[15px] leading-relaxed select-none">
+              Some people make the whole world feel softer. You're one of them.
+            </p>
+<!-- Corner Resize Handles -->
+<div class="w-2.5 h-2.5 bg-white border-2 border-indigo-500 rounded-full absolute -top-1.5 -left-1.5 shadow-sm"></div>
+<div class="w-2.5 h-2.5 bg-white border-2 border-indigo-500 rounded-full absolute -top-1.5 -right-1.5 shadow-sm"></div>
+<div class="w-2.5 h-2.5 bg-white border-2 border-indigo-500 rounded-full absolute -bottom-1.5 -left-1.5 shadow-sm"></div>
+<div class="w-2.5 h-2.5 bg-white border-2 border-indigo-500 rounded-full absolute -bottom-1.5 -right-1.5 shadow-sm"></div>
+</div>
+<!-- Floating mini context toolbar attached to selection -->
+<div class="absolute -bottom-11 left-2 flex items-center bg-indigo-600 text-white rounded-full px-3 py-1 shadow-md space-x-2.5 text-[11px]">
+<span class="font-medium cursor-pointer">Text</span>
+<span class="text-indigo-300">|</span>
+<button class="hover:text-indigo-200" title="Crop/Format">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M7.5 7.5h-.75A2.25 2.25 0 004.5 9.75v4.5a2.25 2.25 0 002.25 2.25h4.5a2.25 2.25 0 002.25-2.25v-.75m-6-6h9m-9 0V3m9 4.5v9m0 0H21m-4.5 0v3.75" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</button>
+<button class="hover:text-indigo-200" title="Duplicate">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5a3.375 3.375 0 00-3.375-3.375H9.75" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</button>
+<button class="hover:text-red-300" title="Delete">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</button>
+</div>
+</div>
+<!-- Canvas Bottom Floating Elements: Replay Pill -->
+<div class="w-full flex justify-center pb-4">
+<button class="bg-white/70 backdrop-blur-md hover:bg-white/90 text-indigo-600 px-4 py-1.5 rounded-full text-[11px] font-medium shadow-sm border border-white/50 flex items-center space-x-1">
+<span>Replay</span>
+<span>↺</span>
+</button>
+</div>
+</div>
+<!-- Floating Bottom Zoom/Pan Canvas Controller -->
+<div class="absolute bottom-5 flex items-center bg-white shadow-lg border border-slate-200/80 rounded-full p-1 space-x-1">
+<button class="w-7 h-7 flex items-center justify-center rounded-full bg-slate-900 text-white" title="Pointer select">
+<svg class="w-3.5 h-3.5" fill="currentColor" viewbox="0 0 24 24"><path d="M4 0l16 12.279-6.951 1.17 4.325 8.817-3.596 1.734-4.35-8.879-5.428 5.428z"></path></svg>
+</button>
+<button class="w-7 h-7 flex items-center justify-center rounded-full hover:bg-slate-100 text-slate-600" title="Pan hand">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M10.05 4.575a1.575 1.575 0 10-3.15 0v3m3.15-3v-1.5a1.575 1.575 0 013.15 0v1.5m-3.15 0a1.575 1.575 0 013.15 0v3m-3.15-3v-3a1.575 1.575 0 013.15 0v3m-3.15 0h.01M6.9 7.575v4.92c0 2.22 1.34 4.195 3.395 5.01l.465.186c.65.26 1.355.26 2.005 0l.465-.186A5.405 5.405 0 0016.625 12.5v-4.925a1.575 1.575 0 00-3.15 0v3m0 0v-3a1.575 1.575 0 00-3.15 0v3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</button>
+<div class="h-4 w-px bg-slate-200"></div>
+<button class="px-2 py-1 text-slate-700 font-medium hover:bg-slate-100 rounded-full flex items-center space-x-1">
+<span>73%</span>
+<svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M19.5 8.25l-7.5 7.5-7.5-7.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</button>
+</div>
+</section>
+<!-- END: CanvasCenterStage -->
+<!-- BEGIN: RightInspectorSidebar -->
+<aside class="w-[320px] bg-white border-l border-panelBorder flex flex-col shrink-0 overflow-y-auto z-20" data-purpose="properties-panel">
+<!-- Top Inspector Tabs (Edit / Interactions) -->
+<div class="flex items-center border-b border-panelBorder px-5 pt-2.5 shrink-0">
+<button class="px-3 py-2 font-semibold text-slate-900 border-b-2 border-slate-900">Edit</button>
+<button class="px-3 py-2 text-slate-500 hover:text-slate-800 font-medium">Interactions</button>
+</div>
+<div class="p-5 space-y-6">
+<!-- Section: Page Info -->
+<div>
+<h3 class="font-bold text-slate-900 text-sm mb-1">Page</h3>
+<p class="text-slate-500 text-[11px] leading-relaxed">
+            Themes, colours, fonts and music for your whole page. Tap any part of it to style just that part.
+          </p>
+</div>
+<!-- Section: Themes -->
+<div>
+<h4 class="font-semibold text-slate-800 text-xs mb-2.5">Themes</h4>
+<div class="flex flex-wrap gap-2">
+<!-- Lavender & peach (Selected) -->
+<button class="flex items-center space-x-2 px-3 py-1.5 rounded-full border border-blue-500 bg-blue-50/20 text-slate-800 font-medium text-[11px] ring-1 ring-blue-500">
+<span class="flex -space-x-1">
+<span class="w-3 h-3 rounded-full bg-[#E8D5F5] border border-white"></span>
+<span class="w-3 h-3 rounded-full bg-[#FCD5BE] border border-white"></span>
+</span>
+<span>Lavender &amp; peach</span>
+</button>
+<!-- Mint & butter -->
+<button class="flex items-center space-x-2 px-3 py-1.5 rounded-full border border-slate-200 hover:border-slate-300 text-slate-700 text-[11px]">
+<span class="flex -space-x-1">
+<span class="w-3 h-3 rounded-full bg-[#D1F2D9] border border-white"></span>
+<span class="w-3 h-3 rounded-full bg-[#FFF0B3] border border-white"></span>
+</span>
+<span>Mint &amp; butter</span>
+</button>
+<!-- Blush & sky -->
+<button class="flex items-center space-x-2 px-3 py-1.5 rounded-full border border-slate-200 hover:border-slate-300 text-slate-700 text-[11px]">
+<span class="flex -space-x-1">
+<span class="w-3 h-3 rounded-full bg-[#FCE2DB] border border-white"></span>
+<span class="w-3 h-3 rounded-full bg-[#D2ECF9] border border-white"></span>
+</span>
+<span>Blush &amp; sky</span>
+</button>
+<!-- Lilac & sage -->
+<button class="flex items-center space-x-2 px-3 py-1.5 rounded-full border border-slate-200 hover:border-slate-300 text-slate-700 text-[11px]">
+<span class="flex -space-x-1">
+<span class="w-3 h-3 rounded-full bg-[#E2DCF7] border border-white"></span>
+<span class="w-3 h-3 rounded-full bg-[#D7E5D8] border border-white"></span>
+</span>
+<span>Lilac &amp; sage</span>
+</button>
+<!-- Sorbet -->
+<button class="flex items-center space-x-2 px-3 py-1.5 rounded-full border border-slate-200 hover:border-slate-300 text-slate-700 text-[11px]">
+<span class="flex -space-x-1">
+<span class="w-3 h-3 rounded-full bg-[#FFD1DC] border border-white"></span>
+<span class="w-3 h-3 rounded-full bg-[#FFE6A7] border border-white"></span>
+</span>
+<span>Sorbet</span>
+</button>
+<!-- Blush -->
+<button class="flex items-center space-x-2 px-3 py-1.5 rounded-full border border-slate-200 hover:border-slate-300 text-slate-700 text-[11px]">
+<span class="w-3 h-3 rounded-full bg-[#FAB1BC]"></span>
+<span>Blush</span>
+</button>
+<!-- Lavender -->
+<button class="flex items-center space-x-2 px-3 py-1.5 rounded-full border border-slate-200 hover:border-slate-300 text-slate-700 text-[11px]">
+<span class="w-3 h-3 rounded-full bg-[#BDB2FF]"></span>
+<span>Lavender</span>
+</button>
+<!-- Midnight -->
+<button class="flex items-center space-x-2 px-3 py-1.5 rounded-full border border-slate-200 hover:border-slate-300 text-slate-700 text-[11px]">
+<span class="w-3 h-3 rounded-full bg-[#1e1b4b]"></span>
+<span>Midnight</span>
+</button>
+<!-- Sunshine -->
+<button class="flex items-center space-x-2 px-3 py-1.5 rounded-full border border-slate-200 hover:border-slate-300 text-slate-700 text-[11px]">
+<span class="w-3 h-3 rounded-full bg-[#EAB308]"></span>
+<span>Sunshine</span>
+</button>
+<!-- Mint -->
+<button class="flex items-center space-x-2 px-3 py-1.5 rounded-full border border-slate-200 hover:border-slate-300 text-slate-700 text-[11px]">
+<span class="w-3 h-3 rounded-full bg-[#A7F3D0]"></span>
+<span>Mint</span>
+</button>
+<!-- Classic red -->
+<button class="flex items-center space-x-2 px-3 py-1.5 rounded-full border border-slate-200 hover:border-slate-300 text-slate-700 text-[11px]">
+<span class="w-3 h-3 rounded-full bg-[#E11D48]"></span>
+<span>Classic red</span>
+</button>
+</div>
+</div>
+<!-- Section: Music Card -->
+<div class="space-y-3 pt-2">
+<div class="flex items-center space-x-1.5 text-blue-600 font-semibold text-xs">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12 0c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span>Music</span>
+</div>
+<div class="bg-blue-50/50 border border-blue-100 rounded-xl p-3.5 space-y-3">
+<p class="text-slate-600 text-[11px] leading-relaxed">
+              Add your song. It plays after your visitor's first tap, never before, and they can pause it any time.
+            </p>
+<button class="w-full py-2 bg-brand-500 hover:bg-brand-600 text-white rounded-lg font-medium flex items-center justify-center space-x-1.5 text-xs shadow-sm transition">
+<span>♬</span>
+<span>Add a song</span>
+</button>
+</div>
+<!-- Sound Effects selector -->
+<div class="flex items-center justify-between text-xs pt-1">
+<span class="text-slate-600">Effects</span>
+<div class="relative">
+<select class="text-xs bg-slate-50 border border-slate-200 rounded-lg py-1.5 pl-3 pr-8 text-slate-800 font-medium focus:ring-1 focus:ring-blue-500 cursor-pointer">
+<option>Soft chimes</option>
+<option>Gentle breeze</option>
+<option>No sound effect</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Section: Colors -->
+<div class="pt-2 border-t border-panelBorder space-y-3">
+<h4 class="font-semibold text-slate-800 text-xs">Colors</h4>
+<div class="flex items-center justify-between">
+<span class="text-slate-600 text-xs">Page</span>
+<div class="flex items-center space-x-2">
+<div class="w-6 h-6 rounded-md border border-slate-300 shadow-inner bg-[#FBF9FF]"></div>
+<input class="w-20 uppercase font-mono text-[11px] text-slate-700 bg-slate-50 border border-slate-200 rounded px-2 py-1 text-center font-medium focus:ring-1 focus:ring-blue-500" type="text" value="FBF9FF"/>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- END: RightInspectorSidebar -->
+</main>
+<!-- END: EditorWorkspace -->
+<!-- BEGIN: InteractiveScripts -->
+<script data-purpose="ui-interactions">
+    // Lightweight interactivity for switching active pills
+    document.querySelectorAll('[data-purpose="properties-panel"] button').forEach(btn => {
+      btn.addEventListener('click', function() {
+        if(this.closest('.flex-wrap')) {
+          this.closest('.flex-wrap').querySelectorAll('button').forEach(b => {
+            b.classList.remove('border-blue-500', 'bg-blue-50/20', 'ring-1', 'ring-blue-500', 'font-medium');
+            b.classList.add('border-slate-200');
+          });
+          this.classList.remove('border-slate-200');
+          this.classList.add('border-blue-500', 'bg-blue-50/20', 'ring-1', 'ring-blue-500', 'font-medium');
+        }
+      });
+    });
+  </script>
+<!-- END: InteractiveScripts -->
+</body></html>

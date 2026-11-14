@@ -146,7 +146,7 @@ export const EarningsScreen: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsWithdrawModalOpen(true)}
-                className="w-full relative group overflow-hidden rounded-full py-3.5 px-6 font-semibold text-white bg-gradient-to-r from-primary to-secondary shadow-[0_8px_24px_rgba(26,124,255,0.4)] hover:shadow-[0_12px_28px_rgba(26,124,255,0.5)] active:scale-[0.98] transition-all flex items-center justify-center gap-2 text-xs md:text-sm tracking-wide"
+                className="w-full relative group overflow-hidden rounded-full py-3.5 px-6 font-semibold text-white bg-gradient-to-r from-[#7C5CFF] via-[#8B6BFF] to-[#FF8FB8] shadow-[0_8px_24px_rgba(124,92,255,0.4)] hover:shadow-[0_12px_28px_rgba(124,92,255,0.55)] active:scale-[0.98] transition-all flex items-center justify-center gap-2 text-xs md:text-sm tracking-wide"
               >
                 <span className="material-symbols-outlined text-[18px]">account_balance_wallet</span>
                 <span>Withdraw to Bank</span>
@@ -176,53 +176,57 @@ export const EarningsScreen: React.FC = () => {
         </div>
 
         {/* Performance Bar Chart Card (Right 7-col on desktop) */}
-        <div className="lg:col-span-7 rounded-[24px] bg-surface-container-lowest p-6 shadow-sm border border-outline-variant/30 flex flex-col justify-between space-y-4">
+        <div className="lg:col-span-7 rounded-[24px] bg-white dark:bg-[#10101A] p-6 shadow-sm border border-black/[0.08] dark:border-white/10 flex flex-col justify-between space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex flex-col">
-              <span className="text-base font-semibold text-on-surface">Revenue volume</span>
-              <span className="text-xs text-on-surface-variant">+28.4% vs last cycle</span>
+              <span className="text-base font-bold text-zinc-900 dark:text-white">Revenue volume</span>
+              <span className="text-xs text-emerald-600 font-semibold">+28.4% vs last cycle</span>
             </div>
 
             {/* Timeframe Toggle matching Stitch */}
-            <div className="flex items-center p-1 rounded-full bg-surface-container-low border border-outline-variant/20">
+            <div className="flex items-center p-1 rounded-full bg-zinc-100 dark:bg-zinc-800 border border-black/5 dark:border-white/10">
               <button
                 type="button"
                 onClick={() => setActivePeriod('7d')}
-                className={`px-3 py-1 rounded-full text-xs transition-colors ${activePeriod === '7d' ? 'bg-on-surface text-surface shadow-sm font-semibold' : 'text-on-surface-variant hover:text-on-surface'}`}
+                className={`px-3 py-1 rounded-full text-xs transition-colors ${activePeriod === '7d' ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white shadow-sm font-bold' : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-white'}`}
               >
                 7D
               </button>
               <button
                 type="button"
                 onClick={() => setActivePeriod('30d')}
-                className={`px-3 py-1 rounded-full text-xs transition-colors ${activePeriod === '30d' ? 'bg-on-surface text-surface shadow-sm font-semibold' : 'text-on-surface-variant hover:text-on-surface'}`}
+                className={`px-3 py-1 rounded-full text-xs transition-colors ${activePeriod === '30d' ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white shadow-sm font-bold' : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-white'}`}
               >
                 30D
               </button>
               <button
                 type="button"
                 onClick={() => setActivePeriod('90d')}
-                className={`px-3 py-1 rounded-full text-xs transition-colors ${activePeriod === '90d' ? 'bg-on-surface text-surface shadow-sm font-semibold' : 'text-on-surface-variant hover:text-on-surface'}`}
+                className={`px-3 py-1 rounded-full text-xs transition-colors ${activePeriod === '90d' ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white shadow-sm font-bold' : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-white'}`}
               >
                 90D
               </button>
             </div>
           </div>
 
-          {/* Dynamic Interactive Bars */}
+          {/* Dynamic Interactive Bars with High-Contrast Colors */}
           <div className="pt-2">
             <div className="h-44 w-full flex items-end justify-between gap-3 px-2">
               {chartBars.map((bar, idx) => (
                 <div key={idx} className="flex-1 flex flex-col items-center gap-2 h-full justify-end group cursor-pointer relative">
                   {/* Tooltip on Hover */}
-                  <span className="absolute -top-7 px-2 py-0.5 rounded bg-on-surface text-surface text-[10px] font-mono opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap shadow-sm">
+                  <span className="absolute -top-7 px-2 py-0.5 rounded-full bg-zinc-900 text-white text-[10px] font-mono opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap shadow-md z-20">
                     {bar.value}
                   </span>
                   <div
-                    className="w-full bg-surface-container-high dark:bg-surface-container rounded-full transition-all group-hover:bg-primary"
+                    className={`w-full rounded-full transition-all duration-300 ${
+                      idx === chartBars.length - 1
+                        ? 'bg-gradient-to-t from-[#7C5CFF] to-[#FF8FB8] shadow-[0_0_14px_rgba(124,92,255,0.35)]'
+                        : 'bg-gradient-to-t from-[#E5E0FA] to-[#D5CBF7] dark:from-[#251D42] dark:to-[#382D60] group-hover:from-[#7C5CFF] group-hover:to-[#FF8FB8] group-hover:shadow-[0_0_12px_rgba(124,92,255,0.3)]'
+                    }`}
                     style={{ height: bar.height }}
                   />
-                  <span className="text-[11px] text-on-surface-variant/70 font-medium">
+                  <span className="text-[11px] text-zinc-600 dark:text-zinc-400 font-semibold">
                     {bar.label}
                   </span>
                 </div>

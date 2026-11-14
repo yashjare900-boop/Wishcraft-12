@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Inter:wght@400;500;600&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Inter:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      "colors": {
+        "on-error": "#ffffff",
+        "secondary-fixed": "#e6deff",
+        "tertiary-fixed": "#ffd9e3",
+        "outline": "#727786",
+        "inverse-on-surface": "#f1effa",
+        "surface-bright": "#fbf8ff",
+        "secondary": "#5e39e0",
+        "on-background": "#1a1b22",
+        "on-secondary-fixed-variant": "#4816cb",
+        "surface-container": "#eeedf7",
+        "primary-container": "#0070ed",
+        "on-surface": "#1a1b22",
+        "error-container": "#ffdad6",
+        "inverse-surface": "#2f3038",
+        "surface": "#fbf8ff",
+        "on-tertiary-fixed": "#3e001f",
+        "on-secondary": "#ffffff",
+        "on-primary-fixed": "#001a42",
+        "on-primary": "#ffffff",
+        "surface-container-lowest": "#ffffff",
+        "surface-container-low": "#f4f2fd",
+        "on-surface-variant": "#414754",
+        "on-tertiary-container": "#fffbff",
+        "tertiary": "#983b61",
+        "on-tertiary": "#ffffff",
+        "tertiary-fixed-dim": "#ffb0ca",
+        "inverse-primary": "#adc6ff",
+        "primary": "#0058be",
+        "error": "#ba1a1a",
+        "on-primary-container": "#fefcff",
+        "surface-dim": "#dad9e3",
+        "surface-container-high": "#e9e7f2",
+        "background": "#fbf8ff",
+        "on-secondary-fixed": "#1c0062",
+        "on-secondary-container": "#fffbff",
+        "tertiary-container": "#b6537a",
+        "primary-fixed": "#d8e2ff",
+        "on-error-container": "#93000a",
+        "surface-variant": "#e3e1ec",
+        "surface-container-highest": "#e3e1ec",
+        "on-primary-fixed-variant": "#004495",
+        "surface-tint": "#005ac2",
+        "primary-fixed-dim": "#adc6ff",
+        "on-tertiary-fixed-variant": "#7d264c",
+        "secondary-fixed-dim": "#cabeff",
+        "outline-variant": "#c1c6d7",
+        "secondary-container": "#7757fa"
+      },
+      "borderRadius": {
+        "DEFAULT": "0.25rem",
+        "lg": "0.5rem",
+        "xl": "0.75rem",
+        "full": "9999px"
+      },
+      "spacing": {
+        "space-lg": "1.5rem",
+        "space-xs": "0.25rem",
+        "margin": "2rem",
+        "gutter-sm": "1rem",
+        "margin-lg": "4rem",
+        "margin-sm": "1rem",
+        "space-md": "1rem",
+        "gutter": "1.5rem",
+        "space-xl": "2.5rem",
+        "space-sm": "0.5rem",
+        "gutter-lg": "2rem"
+      },
+      "fontFamily": {
+        "label-uppercase": ["Geist"],
+        "headline-lg": ["Geist"],
+        "display-numeral-mobile": ["Geist"],
+        "label-sm": ["Inter"],
+        "body-sm": ["Inter"],
+        "body-lg": ["Inter"],
+        "headline-sm": ["Geist"],
+        "display-numeral": ["Geist"],
+        "label-md": ["Inter"],
+        "display-hero": ["Geist"],
+        "body-md": ["Inter"],
+        "headline-md": ["Geist"],
+        "headline-lg-mobile": ["Geist"],
+        "display-hero-mobile": ["Geist"]
+      },
+      "fontSize": {
+        "label-uppercase": ["11px", {"lineHeight": "16px", "letterSpacing": "0.12em", "fontWeight": "600"}],
+        "headline-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.025em", "fontWeight": "600"}],
+        "display-numeral-mobile": ["36px", {"lineHeight": "40px", "letterSpacing": "-0.03em", "fontWeight": "500"}],
+        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0em", "fontWeight": "500"}],
+        "body-sm": ["13px", {"lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400"}],
+        "body-lg": ["18px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+        "headline-sm": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "500"}],
+        "display-numeral": ["52px", {"lineHeight": "56px", "letterSpacing": "-0.04em", "fontWeight": "500"}],
+        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "-0.005em", "fontWeight": "500"}],
+        "display-hero": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.035em", "fontWeight": "600"}],
+        "body-md": ["15px", {"lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "400"}],
+        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "500"}],
+        "headline-lg-mobile": ["28px", {"lineHeight": "34px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+        "display-hero-mobile": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.03em", "fontWeight": "600"}]
+      }
+    }
+  }
+}</script></head><body class="bg-surface text-on-surface font-body-md"><aside class="fixed left-0 top-0 h-full w-[72px] bg-surface/80 backdrop-blur-xl z-50 flex flex-col items-center justify-between py-space-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col items-center gap-space-lg w-full"><a class="w-11 h-11 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-[0_4px_16px_rgba(0,88,190,0.25)] transition-transform hover:scale-105" data-path="home" href="#"><span class="material-symbols-outlined text-[24px]">auto_awesome</span></a><nav class="flex flex-col items-center gap-space-sm w-full px-space-xs" data-active-classes="bg-primary-container text-on-primary-container shadow-[0_0_16px_rgba(0,112,237,0.35)]"><a class="w-11 h-11 rounded-xl flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-200" data-path="home" href="#" title="Home"><span class="material-symbols-outlined text-[22px]">home</span></a><a class="w-11 h-11 rounded-xl flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-200" data-path="designs" href="#" title="Designs"><span class="material-symbols-outlined text-[22px]">palette</span></a><a aria-current="page" class="w-11 h-11 rounded-xl flex items-center justify-center transition-all duration-200 bg-primary-container text-on-primary-container shadow-[0_0_16px_rgba(0,112,237,0.35)]" data-path="earnings" href="#" title="Earnings"><span class="material-symbols-outlined text-[22px]">payments</span></a></nav></div><div class="flex flex-col items-center gap-space-md"><a class="w-10 h-10 rounded-xl flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="settings" href="#" title="Settings"><span class="material-symbols-outlined text-[20px]">tune</span></a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></aside><div class="pl-[72px]"><header class="fixed top-0 left-[72px] right-0 h-16 bg-surface/80 backdrop-blur-xl z-40 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 w-full max-w-[1120px] mx-auto px-margin flex items-center justify-between gap-space-md"><div class="flex items-center flex-1 max-w-md"><div class="relative w-full"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span><input class="w-full h-10 pl-9 pr-4 rounded-xl bg-surface-container-low font-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest transition-all" placeholder="Search templates, assets, or canvases..." type="text"/></div></div><div class="flex items-center gap-space-md"><button class="h-10 px-space-md rounded-full bg-gradient-to-r from-secondary-container via-primary-container to-tertiary-container text-on-primary font-label-md text-label-md flex items-center gap-space-xs shadow-[0_4px_16px_rgba(119,87,250,0.28)] hover:shadow-[0_6px_20px_rgba(119,87,250,0.38)] transition-all hover:scale-[1.02] active:scale-[0.98]"><span class="material-symbols-outlined text-[18px]">add</span><span>New design</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface min-h-screen"><div class="w-full max-w-[1120px] mx-auto px-margin py-space-xl"><div class="flex flex-col w-full">
+<!-- Editorial Header Row -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-xl">
+<div>
+<div class="flex items-center gap-space-sm mb-space-xs">
+<span class="font-label-uppercase text-label-uppercase text-on-surface-variant tracking-wider">FINANCIAL LEDGER</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-label-uppercase text-label-uppercase text-outline">Q2 FY2025</span>
+</div>
+<div class="flex items-baseline gap-space-md flex-wrap">
+<h1 class="font-display-hero text-display-hero text-on-surface tracking-tight">Earnings</h1>
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-fixed/50 text-on-secondary-fixed-variant font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+<span>Tier-1 Partner</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-sm self-start md:self-end">
+<span class="font-body-sm text-body-sm text-outline">Auto-payout scheduled for</span>
+<span class="px-2.5 py-1 rounded-lg bg-surface-container-high font-label-md text-label-md text-on-surface">May 01, 2025</span>
+</div>
+</div>
+<!-- Side-by-Side Command Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+<!-- Left: Obsidian Hero Card (Col 6) -->
+<div class="lg:col-span-6 relative overflow-hidden rounded-[24px] bg-[#0B0B12] text-on-primary p-space-xl shadow-2xl flex flex-col justify-between group">
+<!-- Ambient Radial Sheen -->
+<div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-gradient-to-br from-secondary/30 via-primary/20 to-transparent blur-3xl pointer-events-none"></div>
+<div class="absolute -bottom-20 -left-20 w-64 h-64 rounded-full bg-tertiary/15 blur-2xl pointer-events-none"></div>
+<!-- Top Segment -->
+<div class="relative z-10 flex items-center justify-between">
+<span class="font-label-uppercase text-label-uppercase tracking-widest text-[#8E8EA0]">AVAILABLE TO WITHDRAW</span>
+<div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/5 backdrop-blur-md text-[#A6A6BD] font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px] text-[#7C5CFF]">verified</span>
+<span>Verified Instant</span>
+</div>
+</div>
+<!-- Main Balance Display -->
+<div class="relative z-10 my-8">
+<div class="flex items-baseline tracking-tight">
+<span class="font-display-numeral text-display-numeral bg-gradient-to-r from-white via-[#ADC6FF] to-[#CABEFF] bg-clip-text text-transparent select-all">
+            ₹84,250<span class="opacity-70 text-headline-lg font-headline-lg">.00</span>
+</span>
+</div>
+<p class="font-body-sm text-body-sm text-[#7D7F95] mt-1.5 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-[#34D399]">arrow_upward</span>
+<span class="text-white/90 font-medium">+18.4%</span> volume from prior 30-day cycle
+        </p>
+</div>
+<!-- Action Button -->
+<div class="relative z-10 mb-8">
+<button class="w-full h-12 rounded-full bg-gradient-to-r from-secondary via-primary-container to-secondary-container text-on-primary font-label-md text-label-md flex items-center justify-center gap-space-xs shadow-[0_8px_24px_rgba(94,57,224,0.35)] hover:shadow-[0_12px_28px_rgba(94,57,224,0.45)] hover:scale-[1.01] active:scale-[0.99] transition-all duration-200">
+<span>Withdraw to Bank</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+<!-- Stat Ribbon Footnote -->
+<div class="relative z-10 pt-5 mt-auto flex items-center justify-between bg-white/[0.03] -mx-space-xl -mb-space-xl px-space-xl py-4 backdrop-blur-sm">
+<div class="flex flex-col">
+<span class="font-label-uppercase text-label-uppercase text-[#717388]">PENDING CLEARANCE</span>
+<span class="font-headline-sm text-headline-sm text-white/90 mt-0.5">₹6,400<span class="text-body-sm text-[#717388]">.00</span></span>
+</div>
+<div class="w-px h-8 bg-white/10"></div>
+<div class="flex flex-col items-end">
+<span class="font-label-uppercase text-label-uppercase text-[#717388]">LIFETIME GROSS</span>
+<span class="font-headline-sm text-headline-sm text-white/90 mt-0.5">₹3,12,800<span class="text-body-sm text-[#717388]">.00</span></span>
+</div>
+</div>
+</div>
+<!-- Right: White Revenue Volume Chart Card (Col 6) -->
+<div class="lg:col-span-6 rounded-[24px] bg-surface-container-lowest p-space-xl shadow-[0_4px_24px_-4px_rgba(26,27,34,0.04)] flex flex-col justify-between">
+<!-- Card Controls -->
+<div class="flex items-center justify-between mb-6">
+<div>
+<span class="font-label-uppercase text-label-uppercase text-outline tracking-wider">ANALYTICS</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Revenue Velocity</h2>
+</div>
+<!-- Segmented Toggle -->
+<div class="flex items-center p-1 rounded-full bg-surface-container-low" id="timeframe-toggle">
+<button class="px-3 py-1 rounded-full font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-all" data-period="7D">7D</button>
+<button class="px-3.5 py-1 rounded-full font-label-sm text-label-sm bg-surface-container-lowest text-primary shadow-sm font-semibold transition-all" data-period="30D">30D</button>
+<button class="px-3 py-1 rounded-full font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-all" data-period="90D">90D</button>
+</div>
+</div>
+<!-- Chart Display Area with Peak Callout -->
+<div class="relative w-full h-[220px] flex items-end justify-between gap-2.5 pt-10 pb-2 px-2">
+<!-- Peak Volume Callout Overlay -->
+<div class="absolute top-2 left-[58%] -translate-x-1/2 flex flex-col items-center pointer-events-none z-20">
+<span class="px-2.5 py-1 rounded-full bg-[#0B0B12] text-white font-label-uppercase text-label-uppercase shadow-lg flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+            ₹18.2k
+          </span>
+<div class="w-1.5 h-1.5 bg-[#0B0B12] rotate-45 -mt-1"></div>
+</div>
+<!-- Sleek Rounded Vertical Bars -->
+<!-- Bar 1 -->
+<div class="flex-1 flex flex-col items-center gap-2 group h-full justify-end cursor-pointer">
+<div class="w-full max-w-[28px] bg-surface-container-high rounded-full group-hover:bg-primary-fixed-dim transition-all duration-300" style="height: 38%;"></div>
+<span class="font-label-uppercase text-[10px] text-outline group-hover:text-on-surface transition-colors">W1</span>
+</div>
+<!-- Bar 2 -->
+<div class="flex-1 flex flex-col items-center gap-2 group h-full justify-end cursor-pointer">
+<div class="w-full max-w-[28px] bg-surface-container-high rounded-full group-hover:bg-primary-fixed-dim transition-all duration-300" style="height: 52%;"></div>
+<span class="font-label-uppercase text-[10px] text-outline group-hover:text-on-surface transition-colors">W2</span>
+</div>
+<!-- Bar 3 -->
+<div class="flex-1 flex flex-col items-center gap-2 group h-full justify-end cursor-pointer">
+<div class="w-full max-w-[28px] bg-surface-container-high rounded-full group-hover:bg-primary-fixed-dim transition-all duration-300" style="height: 44%;"></div>
+<span class="font-label-uppercase text-[10px] text-outline group-hover:text-on-surface transition-colors">W3</span>
+</div>
+<!-- Bar 4 (Peak) -->
+<div class="flex-1 flex flex-col items-center gap-2 group h-full justify-end cursor-pointer">
+<div class="w-full max-w-[28px] bg-gradient-to-t from-primary to-secondary-container rounded-full shadow-[0_4px_16px_rgba(119,87,250,0.35)] group-hover:brightness-110 transition-all duration-300" style="height: 88%;"></div>
+<span class="font-label-uppercase text-[10px] text-primary font-bold">W4</span>
+</div>
+<!-- Bar 5 -->
+<div class="flex-1 flex flex-col items-center gap-2 group h-full justify-end cursor-pointer">
+<div class="w-full max-w-[28px] bg-surface-container-high rounded-full group-hover:bg-primary-fixed-dim transition-all duration-300" style="height: 64%;"></div>
+<span class="font-label-uppercase text-[10px] text-outline group-hover:text-on-surface transition-colors">W5</span>
+</div>
+<!-- Bar 6 -->
+<div class="flex-1 flex flex-col items-center gap-2 group h-full justify-end cursor-pointer">
+<div class="w-full max-w-[28px] bg-surface-container-high rounded-full group-hover:bg-primary-fixed-dim transition-all duration-300" style="height: 72%;"></div>
+<span class="font-label-uppercase text-[10px] text-outline group-hover:text-on-surface transition-colors">W6</span>
+</div>
+<!-- Bar 7 -->
+<div class="flex-1 flex flex-col items-center gap-2 group h-full justify-end cursor-pointer">
+<div class="w-full max-w-[28px] bg-surface-container-high rounded-full group-hover:bg-primary-fixed-dim transition-all duration-300" style="height: 58%;"></div>
+<span class="font-label-uppercase text-[10px] text-outline group-hover:text-on-surface transition-colors">W7</span>
+</div>
+</div>
+<!-- Footer Micro Metas -->
+<div class="flex items-center justify-between pt-4 mt-2">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Top category: <span class="font-medium text-on-surface">Luxury Editorial UI</span></span>
+</div>
+<div class="flex items-center gap-1 text-primary hover:text-primary-container font-label-md text-label-md cursor-pointer transition-colors">
+<span>Export report</span>
+<span class="material-symbols-outlined text-[16px]">download</span>
+</div>
+</div>
+</div>
+</div>
+<!-- 48px Spacer -->
+<div class="h-12 w-full"></div>
+<!-- Bottom: Recent Sales Minimalist List -->
+<div class="w-full flex flex-col">
+<!-- Section Title & Meta -->
+<div class="flex items-baseline justify-between mb-space-md">
+<div class="flex items-baseline gap-space-sm">
+<h2 class="font-headline-md text-headline-md text-on-surface tracking-tight">Recent sales</h2>
+<span class="font-label-uppercase text-label-uppercase text-outline">5 SETTLED TRANSACTIONS</span>
+</div>
+<a class="font-label-md text-label-md text-primary hover:text-primary-container flex items-center gap-1 transition-colors" href="#">
+<span>View all activity</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+</div>
+<!-- Rows Container -->
+<div class="flex flex-col rounded-[24px] bg-surface-container-lowest p-space-sm shadow-[0_2px_16px_rgba(26,27,34,0.03)]">
+<!-- Row 1 -->
+<div class="group flex items-center justify-between p-space-md rounded-2xl hover:bg-surface-container-low transition-colors duration-150">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-12 h-12 rounded-xl overflow-hidden flex-shrink-0 bg-surface-container relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="High-contrast minimalist typography design showcase with modern serif accents, cosmic violet shadows, and obsidian glass styling on a pure white studio backdrop" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBP6OncGMuPbG8C8VI4t4AIHjrKbYkYMN-T52cbYXCpTBx9IYt3TlEX0xyTXtGSsNt3-82RwKZ0nbrCELPycfmQk7ke2epAs80rgFLe0gEA1ne7laLOe8S_5wmh3CjyL-ptGnY0_7f3slmcbc03owD64vft4XbZJ4pSBmLqfO18tt4U6cp7fPBFI4lftbzgCwjkQXsFPAjPu5k7W5iAWNspy6ciOXzj130P1qVcEg"/>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-[16px] leading-tight text-on-surface truncate group-hover:text-primary transition-colors">Aether Brand Identity System</span>
+<span class="font-body-sm text-body-sm text-outline truncate mt-0.5">Commercial License • Figma & SVG Kit</span>
+</div>
+</div>
+<div class="flex items-center gap-space-lg flex-shrink-0">
+<span class="font-body-sm text-body-sm text-outline hidden sm:inline">12 minutes ago</span>
+<div class="px-3 py-1.5 rounded-full bg-primary-fixed/40 text-primary font-headline-sm text-[15px] font-semibold flex items-center gap-0.5">
+<span>+₹1,499</span>
+</div>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="group flex items-center justify-between p-space-md rounded-2xl hover:bg-surface-container-low transition-colors duration-150">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-12 h-12 rounded-xl overflow-hidden flex-shrink-0 bg-surface-container relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Clean 3D frosted glass spheres floating in ethereal space with subtle pink and indigo refractions, studio lighting luxury editorial look" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVhyPxPCD5hGLMaS8Yb_q6mYp0IfKD2cdmP2IB5bQ0lApcIiCck5KEn6lPgpj4E2Lct-_yPw27ywB99UNkaqm_kwPOPUzO67_LrETCiULPL0ALDUxB9z6Mk--tq1RBDbmwT63NtSqlwU3q0ISdqqa5yZls3kVvrNBLa9Feo97BfirWyj17UXGyV9YWclbcphxOGhc_tj8XfN_pn28MeHsLOew2TsCCMWgCdHZIZg"/>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-[16px] leading-tight text-on-surface truncate group-hover:text-primary transition-colors">Prism 3D Render Toolkit Vol. 2</span>
+<span class="font-body-sm text-body-sm text-outline truncate mt-0.5">Extended Multi-Seat • Cinema4D + OBJ</span>
+</div>
+</div>
+<div class="flex items-center gap-space-lg flex-shrink-0">
+<span class="font-body-sm text-body-sm text-outline hidden sm:inline">2 hours ago</span>
+<div class="px-3 py-1.5 rounded-full bg-primary-fixed/40 text-primary font-headline-sm text-[15px] font-semibold flex items-center gap-0.5">
+<span>+₹4,200</span>
+</div>
+</div>
+</div>
+<!-- Row 3 -->
+<div class="group flex items-center justify-between p-space-md rounded-2xl hover:bg-surface-container-low transition-colors duration-150">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-12 h-12 rounded-xl overflow-hidden flex-shrink-0 bg-surface-container relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Swiss brutalist poster artwork with bold black geometric grids, electric blue accents, and precise architectural lines on an ivory background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMo0RoQYmSnzmHQMHMksIoMQl13bSmc5V5XVRJs__Zx_Hw1K72FTNWD0TUxEttAh2gi7sb1KM4TnzXEh5mMqNxDtMCcLx-cEmcAxlBqGM6IipJeWLhCvR8Nf3pDBbNx6QZVjh8SMlPgtH0Ur-WeIochDpM9A2Rgg95Tth5W7BA-fjci9jlEKxz0dqtX4gNgYxMk5YC0Kwc-C-IoX-XznCS1UL-ptQzJrwHCgau6w"/>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-[16px] leading-tight text-on-surface truncate group-hover:text-primary transition-colors">Monolith Editorial Magazine Template</span>
+<span class="font-body-sm text-body-sm text-outline truncate mt-0.5">Standard Edition • InDesign & PDF</span>
+</div>
+</div>
+<div class="flex items-center gap-space-lg flex-shrink-0">
+<span class="font-body-sm text-body-sm text-outline hidden sm:inline">6 hours ago</span>
+<div class="px-3 py-1.5 rounded-full bg-primary-fixed/40 text-primary font-headline-sm text-[15px] font-semibold flex items-center gap-0.5">
+<span>+₹950</span>
+</div>
+</div>
+</div>
+<!-- Row 4 -->
+<div class="group flex items-center justify-between p-space-md rounded-2xl hover:bg-surface-container-low transition-colors duration-150">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-12 h-12 rounded-xl overflow-hidden flex-shrink-0 bg-surface-container relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Chic dark mode mobile user interface wireframe with glowing neon gradients, crisp micro-badges, and sleek card layouts" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAm5rE9Dd6LYNj-O-_Rf0VIEOXNawIAnjEaH9DqTyqzOuPOzlKSiP7bVuThATxOORqkke1UxMKrmSSOfB3boQ9d0mha9ha5JFSi8G0FLIbV1HK7VC8-7lHGzhUVyKRKuF0pwhEV0OqShnFN3eep4oy0O9U0wlNfEzv3Pv3M6N8DGpBpWPfPXyrbD7hbtw0TrdvcDLrCIV8Mw1yigMXdIxAtm9Xve0bKbtbhYNyEg"/>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-[16px] leading-tight text-on-surface truncate group-hover:text-primary transition-colors">Obsidian Mobile UI Design Vault</span>
+<span class="font-body-sm text-body-sm text-outline truncate mt-0.5">Creator Bundle • 140+ Component Modules</span>
+</div>
+</div>
+<div class="flex items-center gap-space-lg flex-shrink-0">
+<span class="font-body-sm text-body-sm text-outline hidden sm:inline">Yesterday, 9:40 PM</span>
+<div class="px-3 py-1.5 rounded-full bg-primary-fixed/40 text-primary font-headline-sm text-[15px] font-semibold flex items-center gap-0.5">
+<span>+₹2,850</span>
+</div>
+</div>
+</div>
+<!-- Row 5 -->
+<div class="group flex items-center justify-between p-space-md rounded-2xl hover:bg-surface-container-low transition-colors duration-150">
+<div class="flex items-center gap-space-md min-w-0">
+<div class="w-12 h-12 rounded-xl overflow-hidden flex-shrink-0 bg-surface-container relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Macro photo of vibrant iridescent chrome texture reflecting deep indigo and violet lights, luxurious abstract finish for digital packaging" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-9SlqflK12zCIZGuHWmVw0aSr8oVqYuQrmIt5yUU9GYSp9zZosqRvZJySXJKD6_WefRaT5bWjmp9f_wRnstC82sHIWEV4cSkXYCMYTgP4A3SY2yrVXRe0aAI32MqPQlUVwLVT-RBlaTdI3IgSKUZfBXVQeNAkQJlj7b1BMsbV5Md7DUw4exL0EX18Nw21zvrCbs-Eb8nzNtcwVgiaCDrp4RMqszvTpGH1VIJZfQ"/>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-[16px] leading-tight text-on-surface truncate group-hover:text-primary transition-colors">Chroma Kinetic Gradient Shaders</span>
+<span class="font-body-sm text-body-sm text-outline truncate mt-0.5">Standard Pass • GLSL & React Three Fiber</span>
+</div>
+</div>
+<div class="flex items-center gap-space-lg flex-shrink-0">
+<span class="font-body-sm text-body-sm text-outline hidden sm:inline">Yesterday, 4:15 PM</span>
+<div class="px-3 py-1.5 rounded-full bg-primary-fixed/40 text-primary font-headline-sm text-[15px] font-semibold flex items-center gap-0.5">
+<span>+₹1,200</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // Micro-interaction for timeframe toggle
+  document.querySelectorAll('#timeframe-toggle button').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      document.querySelectorAll('#timeframe-toggle button').forEach(b => {
+        b.className = 'px-3 py-1 rounded-full font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-all';
+      });
+      e.currentTarget.className = 'px-3.5 py-1 rounded-full font-label-sm text-label-sm bg-surface-container-lowest text-primary shadow-sm font-semibold transition-all';
+    });
+  });
+</script></div></main></div></body></html>

@@ -36,10 +36,10 @@ export const MobileTopBar: React.FC<MobileTopBarProps> = ({
   }, [isMenuOpen]);
 
   return (
-    <header className="fixed top-0 inset-x-0 h-16 z-50 bg-surface/80 backdrop-blur-xl border-b border-black/5 dark:border-white/5 flex items-center justify-between px-4 select-none md:hidden">
+    <header className="fixed top-0 inset-x-0 h-16 z-50 bg-white/95 dark:bg-[#0B0B12]/95 backdrop-blur-2xl border-b border-black/[0.08] dark:border-white/10 flex items-center justify-between px-4 select-none md:hidden shadow-[0_2px_12px_rgba(0,0,0,0.06)]">
       {/* Brand Mark */}
       <div className="flex items-center gap-2.5">
-        <div className="w-8 h-8 rounded-xl bg-gradient-to-r from-secondary to-primary flex items-center justify-center text-white shadow-md shadow-primary/20">
+        <div className="w-8 h-8 rounded-xl bg-gradient-to-r from-[#7C5CFF] to-[#FF8FB8] flex items-center justify-center text-white shadow-md shadow-primary/20">
           <span className="material-symbols-outlined text-[18px]">auto_awesome</span>
         </div>
         <div>
@@ -71,7 +71,7 @@ export const MobileTopBar: React.FC<MobileTopBarProps> = ({
 
         {/* Animated Popover Menu */}
         {isMenuOpen && (
-          <div className="absolute right-0 top-12 w-64 rounded-2xl bg-surface-container-lowest border border-outline-variant/30 shadow-2xl p-3 z-50 animate-in fade-in zoom-in-95 duration-150">
+          <div className="absolute right-0 top-12 w-64 rounded-2xl bg-white dark:bg-[#12121E] border border-black/10 dark:border-white/15 shadow-2xl p-3 z-50 backdrop-blur-2xl animate-in fade-in zoom-in-95 duration-150">
             {/* User Profile Card */}
             <div className="p-3 rounded-xl bg-surface-container-low border border-outline-variant/20 mb-2">
               <div className="flex items-center gap-2.5">

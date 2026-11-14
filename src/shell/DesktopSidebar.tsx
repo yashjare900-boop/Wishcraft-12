@@ -20,12 +20,12 @@ export const DesktopSidebar: React.FC<DesktopSidebarProps> = ({
   const userAvatar = user?.user_metadata?.avatar_url || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80';
 
   return (
-    <aside className="fixed left-0 top-0 h-full w-[72px] bg-surface/80 backdrop-blur-xl z-50 hidden md:flex flex-col items-center justify-between py-6 border-r border-black/5 dark:border-white/5 shadow-[0_1px_8px_rgba(0,0,0,0.04)] select-none">
+    <aside className="fixed left-0 top-0 h-full w-[72px] bg-white/95 dark:bg-[#0B0B12]/95 backdrop-blur-2xl z-50 hidden md:flex flex-col items-center justify-between py-6 border-r border-black/[0.08] dark:border-white/10 shadow-[2px_0_12px_rgba(0,0,0,0.04)] select-none">
       {/* Top: Brand Logo Mark */}
       <div className="flex flex-col items-center gap-6 w-full">
         <button
           onClick={() => onRouteChange('overview')}
-          className="w-11 h-11 rounded-xl bg-primary flex items-center justify-center text-white shadow-[0_4px_16px_rgba(0,88,190,0.25)] transition-transform hover:scale-105"
+          className="w-11 h-11 rounded-xl bg-gradient-to-r from-[#7C5CFF] to-[#FF8FB8] flex items-center justify-center text-white shadow-[0_4px_16px_rgba(124,92,255,0.35)] transition-transform hover:scale-105"
           title="WishCraft Studio"
         >
           <span className="material-symbols-outlined text-[24px]">auto_awesome</span>
@@ -41,8 +41,8 @@ export const DesktopSidebar: React.FC<DesktopSidebarProps> = ({
                 onClick={() => onRouteChange(tab.id)}
                 className={`w-11 h-11 rounded-xl flex items-center justify-center transition-all duration-200 relative group ${
                   isActive
-                    ? 'bg-primary-container text-on-primary-container shadow-[0_0_16px_rgba(0,112,237,0.35)] font-semibold'
-                    : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface'
+                    ? 'bg-gradient-to-r from-[#7C5CFF] to-[#FF8FB8] text-white shadow-[0_4px_16px_rgba(124,92,255,0.4)] font-semibold scale-105'
+                    : 'text-on-surface-variant hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-on-surface'
                 }`}
                 title={tab.label}
               >

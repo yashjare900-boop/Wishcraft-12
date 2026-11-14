@@ -32,7 +32,7 @@ export const OverviewScreen: React.FC<OverviewScreenProps> = ({
 
         <button
           onClick={onNewDesign}
-          className="h-10 px-5 rounded-full bg-gradient-to-r from-primary to-secondary text-white font-medium text-xs flex items-center gap-1.5 shadow-[0_4px_16px_rgba(0,88,190,0.3)] hover:scale-[1.02] active:scale-[0.98] transition-all"
+          className="h-10 px-5 rounded-full bg-gradient-to-r from-[#7C5CFF] via-[#8B6BFF] to-[#FF8FB8] text-white font-semibold text-xs flex items-center gap-1.5 shadow-[0_4px_18px_rgba(124,92,255,0.35)] hover:shadow-[0_6px_22px_rgba(124,92,255,0.5)] hover:scale-[1.03] active:scale-[0.98] transition-all"
         >
           <span className="material-symbols-outlined text-[18px]">add</span>
           <span>New Wish</span>
@@ -109,7 +109,7 @@ export const OverviewScreen: React.FC<OverviewScreenProps> = ({
             </button>
           </div>
 
-          <div className="rounded-[24px] bg-surface-container-lowest p-5 md:p-6 shadow-[0_4px_24px_-4px_rgba(13,14,21,0.06)] border border-outline-variant/30 flex flex-col space-y-4">
+          <div className="rounded-[24px] bg-white dark:bg-[#10101A] p-5 md:p-6 shadow-[0_4px_24px_-4px_rgba(13,14,21,0.06)] border border-black/[0.08] dark:border-white/10 flex flex-col space-y-4">
             {/* Title & Live Status */}
             <div className="flex items-start justify-between">
               <div>
@@ -189,7 +189,7 @@ export const OverviewScreen: React.FC<OverviewScreenProps> = ({
           {projects.slice(1, 5).map((project) => (
             <div
               key={project.id}
-              className="p-3.5 rounded-2xl bg-surface-container-lowest border border-outline-variant/30 hover:border-outline-variant/60 transition-all flex items-center justify-between group shadow-sm hover:shadow-md"
+              className="p-3.5 rounded-2xl bg-white dark:bg-[#10101A] border border-black/[0.08] dark:border-white/10 hover:border-black/20 dark:hover:border-white/20 transition-all flex items-center justify-between group shadow-sm hover:shadow-md cursor-pointer"
             >
               <div className="flex items-center gap-3 min-w-0">
                 <div className="w-12 h-12 rounded-xl bg-surface-container overflow-hidden shrink-0">
