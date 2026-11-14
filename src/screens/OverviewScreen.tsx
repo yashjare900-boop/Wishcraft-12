@@ -32,18 +32,18 @@ export const OverviewScreen: React.FC<OverviewScreenProps> = ({
 
         <button
           onClick={onNewDesign}
-          className="h-10 px-5 rounded-full bg-gradient-to-r from-[#7C5CFF] via-[#8B6BFF] to-[#FF8FB8] text-white font-bold text-xs flex items-center gap-1.5 shadow-[0_4px_18px_rgba(124,92,255,0.35)] hover:shadow-[0_6px_22px_rgba(124,92,255,0.5)] hover:scale-[1.03] active:scale-[0.98] transition-all shrink-0"
+          className="h-10 px-5 rounded-full liquid-btn-primary text-white font-bold text-xs flex items-center gap-1.5 shrink-0"
         >
           <span className="material-symbols-outlined text-[18px]">add</span>
           <span>New Wish</span>
         </button>
       </section>
 
-      {/* ================= OBSIDIAN HERO METRIC CARD (STITCH EXACT) ================= */}
-      <section className="relative overflow-hidden rounded-[24px] bg-[#0B0B12] text-white p-6 md:p-8 shadow-xl shadow-secondary/5 border border-white/10">
+      {/* ================= OBSIDIAN HERO METRIC CARD (LIQUID GLASS) ================= */}
+      <section className="relative overflow-hidden rounded-[28px] liquid-glass-obsidian text-white p-6 md:p-8 shadow-2xl">
         {/* Prismatic Ambient Glow */}
-        <div className="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-gradient-to-br from-[#7C5CFF]/30 via-primary/20 to-transparent blur-3xl pointer-events-none"></div>
-        <div className="absolute -bottom-20 -left-12 w-44 h-44 rounded-full bg-gradient-to-tr from-[#FF8FB8]/20 via-secondary/10 to-transparent blur-2xl pointer-events-none"></div>
+        <div className="absolute -top-16 -right-16 w-56 h-56 rounded-full bg-gradient-to-br from-[#7C5CFF]/35 via-primary/20 to-transparent blur-3xl pointer-events-none"></div>
+        <div className="absolute -bottom-20 -left-12 w-48 h-48 rounded-full bg-gradient-to-tr from-[#FF8FB8]/25 via-secondary/15 to-transparent blur-2xl pointer-events-none"></div>
 
         <div className="relative z-10 flex flex-col space-y-5">
           {/* Metric Micro Label */}
@@ -51,7 +51,7 @@ export const OverviewScreen: React.FC<OverviewScreenProps> = ({
             <span className="text-[11px] font-bold tracking-wider text-zinc-300 uppercase">
               NET STUDIO REVENUE
             </span>
-            <div className="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-semibold text-xs">
+            <div className="flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-semibold text-xs shadow-sm shadow-emerald-500/20">
               <span className="material-symbols-outlined text-[14px]">trending_up</span>
               <span>+24.8%</span>
             </div>
@@ -69,15 +69,15 @@ export const OverviewScreen: React.FC<OverviewScreenProps> = ({
 
           {/* Secondary Data Split */}
           <div className="grid grid-cols-2 md:grid-cols-3 gap-3 pt-1">
-            <div className="flex flex-col p-3 rounded-xl bg-white/[0.06] border border-white/10">
+            <div className="flex flex-col p-3 rounded-2xl bg-white/[0.06] border border-white/10 backdrop-blur-md">
               <span className="text-[10px] font-semibold text-zinc-300 uppercase tracking-wider">Active Pages</span>
               <span className="text-xl font-bold text-white mt-0.5">{counts.live + counts.review}</span>
             </div>
-            <div className="flex flex-col p-3 rounded-xl bg-white/[0.06] border border-white/10">
+            <div className="flex flex-col p-3 rounded-2xl bg-white/[0.06] border border-white/10 backdrop-blur-md">
               <span className="text-[10px] font-semibold text-zinc-300 uppercase tracking-wider">Avg. Conversion</span>
               <span className="text-xl font-bold text-white mt-0.5">8.4%</span>
             </div>
-            <div className="col-span-2 md:col-span-1 flex flex-col p-3 rounded-xl bg-white/[0.06] border border-white/10">
+            <div className="col-span-2 md:col-span-1 flex flex-col p-3 rounded-2xl bg-white/[0.06] border border-white/10 backdrop-blur-md">
               <span className="text-[10px] font-semibold text-zinc-300 uppercase tracking-wider">Drafts in Progress</span>
               <span className="text-xl font-bold text-white mt-0.5">{counts.drafts}</span>
             </div>
@@ -86,7 +86,7 @@ export const OverviewScreen: React.FC<OverviewScreenProps> = ({
           {/* Subtle Obsidian Action Pill */}
           <button
             onClick={() => onNavigateTab('earnings')}
-            className="w-full flex items-center justify-between px-4 py-3 rounded-full bg-white/[0.10] hover:bg-white/[0.16] transition-colors text-white mt-1 text-xs md:text-sm font-semibold border border-white/10"
+            className="w-full flex items-center justify-between px-5 py-3 rounded-full bg-white/[0.10] hover:bg-white/[0.18] transition-all text-white mt-1 text-xs md:text-sm font-semibold border border-white/15 active:scale-[0.99] backdrop-blur-md"
           >
             <span>View Payout Insights & Bank Ledger</span>
             <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
@@ -94,7 +94,7 @@ export const OverviewScreen: React.FC<OverviewScreenProps> = ({
         </div>
       </section>
 
-      {/* ================= FLAGSHIP CRAFT SHOWCASE (STITCH EXACT) ================= */}
+      {/* ================= FLAGSHIP CRAFT SHOWCASE (LIQUID GLASS) ================= */}
       {flagship && (
         <section className="flex flex-col space-y-3">
           <div className="flex items-center justify-between px-1">
@@ -109,7 +109,7 @@ export const OverviewScreen: React.FC<OverviewScreenProps> = ({
             </button>
           </div>
 
-          <div className="rounded-[24px] bg-white dark:bg-[#10101A] p-5 md:p-6 shadow-sm border border-black/[0.08] dark:border-white/10 flex flex-col space-y-4">
+          <div className="rounded-[28px] liquid-glass p-5 md:p-6 flex flex-col space-y-4">
             {/* Title & Live Status */}
             <div className="flex items-start justify-between">
               <div>
@@ -129,7 +129,7 @@ export const OverviewScreen: React.FC<OverviewScreenProps> = ({
 
               <button
                 onClick={() => onOpenStudio?.(flagship)}
-                className="px-4 py-1.5 rounded-full bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors text-xs font-bold text-zinc-900 dark:text-white flex items-center gap-1.5 border border-black/5 dark:border-white/10"
+                className="px-4 py-1.5 rounded-full bg-white/80 dark:bg-zinc-800/80 hover:bg-white dark:hover:bg-zinc-700 transition-all text-xs font-bold text-zinc-900 dark:text-white flex items-center gap-1.5 border border-black/5 dark:border-white/10 shadow-sm active:scale-95"
               >
                 <span className="material-symbols-outlined text-[16px] text-[#7C5CFF]">edit</span>
                 <span>Open Studio</span>
@@ -146,7 +146,7 @@ export const OverviewScreen: React.FC<OverviewScreenProps> = ({
                 alt={flagship.title}
                 className="absolute inset-0 w-full h-full object-cover opacity-65 mix-blend-overlay group-hover:scale-105 transition-transform duration-500"
               />
-              <div className="relative z-10 text-center space-y-2 bg-black/60 backdrop-blur-md p-4 rounded-2xl border border-white/20 text-white shadow-xl">
+              <div className="relative z-10 text-center space-y-2 bg-black/60 backdrop-blur-md p-4 rounded-2xl border border-white/20 text-white shadow-xl group-hover:scale-105 transition-transform">
                 <span className="material-symbols-outlined text-3xl">brush</span>
                 <p className="text-xs font-bold uppercase tracking-wider">Click to Edit in 3-Column Studio</p>
               </div>
@@ -190,7 +190,7 @@ export const OverviewScreen: React.FC<OverviewScreenProps> = ({
             <div
               key={project.id}
               onClick={() => onOpenStudio?.(project)}
-              className="p-3.5 rounded-2xl bg-white dark:bg-[#10101A] border border-black/[0.08] dark:border-white/10 hover:border-black/20 dark:hover:border-white/20 transition-all flex items-center justify-between group shadow-sm hover:shadow-md cursor-pointer"
+              className="p-3.5 rounded-2xl liquid-glass flex items-center justify-between group cursor-pointer active:scale-[0.99]"
             >
               <div className="flex items-center gap-3 min-w-0">
                 <div className="w-12 h-12 rounded-xl bg-zinc-100 dark:bg-zinc-800 overflow-hidden shrink-0 border border-black/5 dark:border-white/10">

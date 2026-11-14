@@ -20,7 +20,7 @@ export const DesktopSidebar: React.FC<DesktopSidebarProps> = ({
   const userAvatar = user?.user_metadata?.avatar_url || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80';
 
   return (
-    <aside className="fixed left-0 top-0 h-full w-[72px] bg-white/95 dark:bg-[#0B0B12]/95 backdrop-blur-2xl z-50 hidden md:flex flex-col items-center justify-between py-6 border-r border-black/[0.08] dark:border-white/10 shadow-[2px_0_12px_rgba(0,0,0,0.04)] select-none">
+    <aside className="fixed left-0 top-0 h-full w-[72px] bg-white/80 dark:bg-[#0B0B12]/80 backdrop-blur-2xl z-50 hidden md:flex flex-col items-center justify-between py-6 border-r border-black/[0.08] dark:border-white/10 shadow-[4px_0_24px_rgba(0,0,0,0.04)] select-none">
       {/* Top: Brand Logo Mark */}
       <div className="flex flex-col items-center gap-6 w-full">
         <button

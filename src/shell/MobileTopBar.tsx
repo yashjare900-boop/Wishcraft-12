@@ -36,10 +36,10 @@ export const MobileTopBar: React.FC<MobileTopBarProps> = ({
   }, [isMenuOpen]);
 
   return (
-    <header className="fixed top-0 inset-x-0 h-16 z-50 bg-white/95 dark:bg-[#0B0B12]/95 backdrop-blur-2xl border-b border-black/[0.08] dark:border-white/10 flex items-center justify-between px-4 select-none md:hidden shadow-[0_2px_12px_rgba(0,0,0,0.06)]">
+    <header className="fixed top-0 inset-x-0 h-16 z-50 bg-white/80 dark:bg-[#0B0B12]/80 backdrop-blur-2xl border-b border-black/[0.08] dark:border-white/10 flex items-center justify-between px-4 select-none md:hidden shadow-[0_4px_24px_rgba(0,0,0,0.06)]">
       {/* Brand Mark */}
       <div className="flex items-center gap-2.5">
-        <div className="w-8 h-8 rounded-xl bg-gradient-to-r from-[#7C5CFF] to-[#FF8FB8] flex items-center justify-center text-white shadow-md shadow-primary/20">
+        <div className="w-8 h-8 rounded-xl bg-gradient-to-r from-[#7C5CFF] to-[#FF8FB8] flex items-center justify-center text-white shadow-md shadow-[#7C5CFF]/30 border border-white/30">
           <span className="material-symbols-outlined text-[18px]">auto_awesome</span>
         </div>
         <div>
@@ -47,7 +47,7 @@ export const MobileTopBar: React.FC<MobileTopBarProps> = ({
             <span className="text-base font-bold text-zinc-900 dark:text-white tracking-tight">WishCraft</span>
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
           </div>
-          <p className="text-[10px] text-zinc-500 dark:text-zinc-400 uppercase tracking-wider font-semibold">Creator Studio</p>
+          <p className="text-[10px] text-zinc-500 dark:text-zinc-400 uppercase tracking-wider font-bold">Creator Studio</p>
         </div>
       </div>
 
@@ -55,7 +55,7 @@ export const MobileTopBar: React.FC<MobileTopBarProps> = ({
       <div className="relative shrink-0" ref={menuRef}>
         <button
           onClick={() => setIsMenuOpen(!isMenuOpen)}
-          className="flex items-center gap-1.5 p-1 pr-2.5 rounded-full bg-zinc-100 dark:bg-zinc-800/90 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all border border-black/10 dark:border-white/10 active:scale-95 shrink-0"
+          className="flex items-center gap-1.5 p-1 pr-2.5 rounded-full bg-white/70 dark:bg-zinc-800/80 hover:bg-white dark:hover:bg-zinc-700 transition-all border border-black/10 dark:border-white/15 active:scale-95 shrink-0 shadow-sm backdrop-blur-md"
           aria-expanded={isMenuOpen}
         >
           <div className="w-7 h-7 rounded-full overflow-hidden bg-primary ring-1 ring-[#7C5CFF]/40 shrink-0">

@@ -118,11 +118,18 @@ export const DesignSystemPreview: React.FC = () => {
   };
 
   return (
-    <div className={`min-h-screen bg-surface text-on-surface font-inter transition-colors duration-200 ${theme === 'dark' ? 'dark' : ''}`}>
+    <div className={`min-h-screen relative bg-surface text-on-surface font-inter transition-colors duration-200 overflow-x-hidden ${theme === 'dark' ? 'dark' : ''}`}>
+      {/* Ambient background fluid orbs for refraction */}
+      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div className="liquid-orb-violet -top-20 -left-20" />
+        <div className="liquid-orb-pink top-1/3 -right-32" />
+        <div className="liquid-orb-cyan -bottom-20 left-1/4" />
+      </div>
+
       {/* Design System Header */}
-      <header className="sticky top-0 z-40 bg-surface-container-lowest/80 backdrop-blur-xl border-b border-black/[0.06] dark:border-white/10 dark:bg-surface-container-low/80 px-6 py-3.5 flex items-center justify-between">
+      <header className="sticky top-0 z-40 bg-white/70 dark:bg-[#0B0B12]/80 backdrop-blur-2xl border-b border-black/[0.06] dark:border-white/10 px-6 py-3.5 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-secondary to-tertiary flex items-center justify-center text-white font-bold text-base shadow-sm">
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#7C5CFF] to-[#FF8FB8] flex items-center justify-center text-white font-bold text-base shadow-sm shadow-[#7C5CFF]/30">
             ✦
           </div>
           <div>
@@ -137,18 +144,18 @@ export const DesignSystemPreview: React.FC = () => {
 
         <div className="flex items-center gap-3">
           {/* Viewport Simulation Mode */}
-          <div className="hidden sm:inline-flex p-1 rounded-full bg-surface-container border border-black/5 dark:border-white/5 gap-1">
+          <div className="hidden sm:inline-flex p-1 rounded-full liquid-glass border border-white/50 dark:border-white/10 gap-1 shadow-sm">
             <button
               type="button"
               onClick={() => setViewportMode('desktop')}
-              className={`px-3 py-1 rounded-full text-xs font-medium transition-colors ${viewportMode === 'desktop' ? 'bg-surface-container-lowest text-on-surface shadow-sm font-semibold' : 'text-on-surface-variant'}`}
+              className={`px-3 py-1 rounded-full text-xs font-semibold transition-all active:scale-95 ${viewportMode === 'desktop' ? 'bg-gradient-to-r from-[#7C5CFF] to-[#FF8FB8] text-white shadow-md shadow-[#7C5CFF]/30' : 'text-on-surface-variant hover:text-on-surface'}`}
             >
               🖥️ Full Desktop
             </button>
             <button
               type="button"
               onClick={() => setViewportMode('mobile')}
-              className={`px-3 py-1 rounded-full text-xs font-medium transition-colors ${viewportMode === 'mobile' ? 'bg-surface-container-lowest text-on-surface shadow-sm font-semibold' : 'text-on-surface-variant'}`}
+              className={`px-3 py-1 rounded-full text-xs font-semibold transition-all active:scale-95 ${viewportMode === 'mobile' ? 'bg-gradient-to-r from-[#7C5CFF] to-[#FF8FB8] text-white shadow-md shadow-[#7C5CFF]/30' : 'text-on-surface-variant hover:text-on-surface'}`}
             >
               📱 Mobile (390px)
             </button>
@@ -158,23 +165,23 @@ export const DesignSystemPreview: React.FC = () => {
           <button
             type="button"
             onClick={toggleTheme}
-            className="h-9 px-3.5 rounded-full bg-surface-container hover:bg-surface-container-high border border-black/5 dark:border-white/10 text-xs font-medium text-on-surface flex items-center gap-1.5 transition-colors"
+            className="h-9 px-3.5 rounded-full liquid-glass border border-white/50 dark:border-white/10 text-xs font-semibold text-on-surface flex items-center gap-1.5 transition-all hover:scale-105 active:scale-95 shadow-sm"
           >
             <span>{theme === 'light' ? '🌙' : '☀️'}</span>
             <span>{theme === 'light' ? 'Obsidian Tier' : 'Light Canvas'}</span>
           </button>
 
           <a
-            href="/"
-            className="h-9 px-3.5 rounded-full bg-primary/10 text-primary hover:bg-primary/15 text-xs font-semibold flex items-center gap-1 transition-colors"
+            href="/studio"
+            className="h-9 px-4 rounded-full liquid-btn-primary text-xs font-semibold flex items-center gap-1 transition-all hover:scale-105 active:scale-95 text-white"
           >
-            ← Back to App
+            Studio App →
           </a>
         </div>
       </header>
 
       {/* Main Container */}
-      <div className={`mx-auto p-6 md:p-10 transition-all duration-300 ${viewportMode === 'mobile' ? 'max-w-[420px] bg-black/5 dark:bg-white/5 my-6 rounded-[40px] shadow-2xl p-4' : 'max-w-7xl'}`}>
+      <div className={`relative z-10 mx-auto p-6 md:p-10 transition-all duration-300 ${viewportMode === 'mobile' ? 'max-w-[420px] bg-black/5 dark:bg-white/5 my-6 rounded-[40px] shadow-2xl p-4' : 'max-w-7xl'}`}>
         
         {/* Navigation Tabs */}
         <div className="mb-10">

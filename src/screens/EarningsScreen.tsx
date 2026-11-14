@@ -118,7 +118,7 @@ export const EarningsScreen: React.FC = () => {
       {/* ================= COMMAND GRID: HERO CARD & METRICS ================= */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* Obsidian Hero Available to Withdraw Card (Left 5-col on desktop) */}
-        <div className="lg:col-span-5 relative overflow-hidden rounded-[24px] bg-[#0B0B12] text-white p-6 shadow-xl border border-white/10 flex flex-col justify-between">
+        <div className="lg:col-span-5 relative overflow-hidden rounded-[24px] liquid-glass-obsidian text-white p-6 shadow-2xl flex flex-col justify-between">
           {/* Ambient Glows */}
           <div className="absolute -top-12 -right-12 w-40 h-40 rounded-full bg-gradient-to-br from-secondary/30 to-primary/20 blur-3xl pointer-events-none"></div>
 
@@ -146,7 +146,7 @@ export const EarningsScreen: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsWithdrawModalOpen(true)}
-                className="w-full relative group overflow-hidden rounded-full py-3.5 px-6 font-semibold text-white bg-gradient-to-r from-[#7C5CFF] via-[#8B6BFF] to-[#FF8FB8] shadow-[0_8px_24px_rgba(124,92,255,0.4)] hover:shadow-[0_12px_28px_rgba(124,92,255,0.55)] active:scale-[0.98] transition-all flex items-center justify-center gap-2 text-xs md:text-sm tracking-wide"
+                className="w-full relative group overflow-hidden rounded-full py-3.5 px-6 font-bold text-white bg-gradient-to-r from-[#7C5CFF] via-[#8B6BFF] to-[#FF8FB8] shadow-[0_8px_24px_rgba(124,92,255,0.4)] hover:shadow-[0_12px_28px_rgba(124,92,255,0.55)] active:scale-[0.98] transition-all flex items-center justify-center gap-2 text-xs md:text-sm tracking-wide"
               >
                 <span className="material-symbols-outlined text-[18px]">account_balance_wallet</span>
                 <span>Withdraw to Bank</span>
@@ -176,7 +176,7 @@ export const EarningsScreen: React.FC = () => {
         </div>
 
         {/* Performance Bar Chart Card (Right 7-col on desktop) */}
-        <div className="lg:col-span-7 rounded-[24px] bg-white dark:bg-[#10101A] p-6 shadow-sm border border-black/[0.08] dark:border-white/10 flex flex-col justify-between space-y-4">
+        <div className="lg:col-span-7 rounded-[24px] liquid-glass p-6 shadow-lg flex flex-col justify-between space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex flex-col">
               <span className="text-base font-bold text-zinc-900 dark:text-white">Revenue volume</span>
@@ -247,22 +247,22 @@ export const EarningsScreen: React.FC = () => {
           </div>
 
           {/* Filter Pills */}
-          <div className="flex items-center gap-1 bg-zinc-100 dark:bg-zinc-800 p-1 rounded-xl border border-black/5 dark:border-white/10 text-xs">
+          <div className="flex items-center gap-1 bg-black/5 dark:bg-white/10 p-1 rounded-xl border border-black/5 dark:border-white/10 text-xs">
             <button
               onClick={() => setActiveFilter('all')}
-              className={`px-3 py-1 rounded-lg transition-colors font-semibold ${activeFilter === 'all' ? 'bg-white dark:bg-zinc-900 font-bold text-zinc-900 dark:text-white shadow-sm' : 'text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white'}`}
+              className={`px-3 py-1 rounded-lg transition-colors font-semibold active:scale-95 ${activeFilter === 'all' ? 'bg-gradient-to-r from-[#7C5CFF] to-[#FF8FB8] font-bold text-white shadow-md shadow-[#7C5CFF]/25' : 'text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white'}`}
             >
               All
             </button>
             <button
               onClick={() => setActiveFilter('completed')}
-              className={`px-3 py-1 rounded-lg transition-colors font-semibold ${activeFilter === 'completed' ? 'bg-white dark:bg-zinc-900 font-bold text-emerald-600 dark:text-emerald-400 shadow-sm' : 'text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white'}`}
+              className={`px-3 py-1 rounded-lg transition-colors font-semibold active:scale-95 ${activeFilter === 'completed' ? 'bg-gradient-to-r from-[#7C5CFF] to-[#FF8FB8] font-bold text-white shadow-md shadow-[#7C5CFF]/25' : 'text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white'}`}
             >
               Completed
             </button>
             <button
               onClick={() => setActiveFilter('pending')}
-              className={`px-3 py-1 rounded-lg transition-colors font-semibold ${activeFilter === 'pending' ? 'bg-white dark:bg-zinc-900 font-bold text-amber-600 dark:text-amber-400 shadow-sm' : 'text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white'}`}
+              className={`px-3 py-1 rounded-lg transition-colors font-semibold active:scale-95 ${activeFilter === 'pending' ? 'bg-gradient-to-r from-[#7C5CFF] to-[#FF8FB8] font-bold text-white shadow-md shadow-[#7C5CFF]/25' : 'text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white'}`}
             >
               Pending
             </button>
@@ -270,7 +270,7 @@ export const EarningsScreen: React.FC = () => {
         </div>
 
         {/* Transactions List matching Stitch Rows */}
-        <div className="flex flex-col rounded-[24px] bg-white dark:bg-[#10101A] p-2 shadow-sm border border-black/[0.08] dark:border-white/10 divide-y divide-black/5 dark:divide-white/5">
+        <div className="flex flex-col rounded-[24px] liquid-glass p-2 shadow-lg divide-y divide-black/5 dark:divide-white/5">
           {filteredOrders.map((order) => (
             <div
               key={order.id}

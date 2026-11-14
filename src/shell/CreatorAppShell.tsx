@@ -87,7 +87,14 @@ export const CreatorAppShell: React.FC = () => {
 
   return (
     <ProtectedRoute>
-      <div className={`min-h-screen bg-surface text-on-surface font-sans transition-colors duration-200 ${theme === 'dark' ? 'dark' : ''}`}>
+      <div className={`min-h-screen bg-surface text-on-surface font-sans transition-colors duration-200 relative ${theme === 'dark' ? 'dark' : ''}`}>
+        {/* ================= AMBIENT LIQUID GLASS ORBS (REFRACTION ENGINE) ================= */}
+        <div className="fixed inset-0 pointer-events-none overflow-hidden z-0 select-none">
+          <div className="absolute -top-24 -left-20 w-96 h-96 rounded-full liquid-orb-violet blur-3xl opacity-70"></div>
+          <div className="absolute top-1/3 -right-20 w-80 h-80 rounded-full liquid-orb-pink blur-3xl opacity-60"></div>
+          <div className="absolute -bottom-20 left-1/4 w-96 h-96 rounded-full liquid-orb-cyan blur-3xl opacity-45"></div>
+        </div>
+
         {/* ================= MOBILE SHELL NAVIGATION ================= */}
         <MobileTopBar
           onNewDesign={() => setIsNewDesignOpen(true)}

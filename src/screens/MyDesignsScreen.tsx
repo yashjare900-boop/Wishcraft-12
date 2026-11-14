@@ -106,38 +106,38 @@ export const MyDesignsScreen: React.FC<MyDesignsScreenProps> = ({
       </section>
 
       {/* ================= FILTER TABS & SEARCH BAR ================= */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-2 rounded-2xl bg-white dark:bg-[#10101A] border border-black/[0.08] dark:border-white/10 shadow-sm">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-2 rounded-2xl liquid-glass border border-white/50 dark:border-white/10 shadow-sm">
         {/* Segmented Filter Pills matching Stitch export */}
-        <div className="flex items-center gap-1 p-1 bg-zinc-100 dark:bg-zinc-800/80 rounded-xl overflow-x-auto">
+        <div className="flex items-center gap-1 p-1 bg-black/5 dark:bg-white/10 rounded-xl overflow-x-auto">
           <button
             onClick={() => setActiveTab('all')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap active:scale-95 ${
               activeTab === 'all'
-                ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white shadow-sm font-bold'
+                ? 'bg-gradient-to-r from-[#7C5CFF] to-[#FF8FB8] text-white shadow-md shadow-[#7C5CFF]/30 font-bold'
                 : 'text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white'
             }`}
           >
-            All <span className="opacity-75 font-mono ml-0.5">{counts.all}</span>
+            All <span className="opacity-90 font-mono ml-0.5">{counts.all}</span>
           </button>
           <button
             onClick={() => setActiveTab('live')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap active:scale-95 ${
               activeTab === 'live'
-                ? 'bg-white dark:bg-zinc-900 text-emerald-600 dark:text-emerald-400 shadow-sm font-bold'
+                ? 'bg-gradient-to-r from-[#7C5CFF] to-[#FF8FB8] text-white shadow-md shadow-[#7C5CFF]/30 font-bold'
                 : 'text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white'
             }`}
           >
-            Live <span className="opacity-75 font-mono ml-0.5">{counts.live}</span>
+            Live <span className="opacity-90 font-mono ml-0.5">{counts.live}</span>
           </button>
           <button
             onClick={() => setActiveTab('drafts')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap active:scale-95 ${
               activeTab === 'drafts'
-                ? 'bg-white dark:bg-zinc-900 text-amber-600 dark:text-amber-400 shadow-sm font-bold'
+                ? 'bg-gradient-to-r from-[#7C5CFF] to-[#FF8FB8] text-white shadow-md shadow-[#7C5CFF]/30 font-bold'
                 : 'text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white'
             }`}
           >
-            Drafts <span className="opacity-75 font-mono ml-0.5">{counts.drafts}</span>
+            Drafts <span className="opacity-90 font-mono ml-0.5">{counts.drafts}</span>
           </button>
           <button
             onClick={() => setActiveTab('review')}
@@ -213,7 +213,7 @@ export const MyDesignsScreen: React.FC<MyDesignsScreenProps> = ({
           {displayProjects.map((project) => (
             <div
               key={project.id}
-              className="flex flex-col group relative bg-white dark:bg-[#10101A] rounded-3xl p-3 shadow-[0_4px_24px_-4px_rgba(13,14,21,0.06)] hover:shadow-[0_12px_32px_-6px_rgba(13,14,21,0.12)] border border-black/[0.08] dark:border-white/10 transition-all hover:-translate-y-1"
+              className="flex flex-col group relative liquid-glass rounded-3xl p-3 shadow-lg hover:shadow-2xl transition-all hover:-translate-y-1"
             >
               {/* Ethereal Gradient Tile with Realistic Mini Phone */}
               <div 

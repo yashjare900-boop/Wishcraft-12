@@ -31,7 +31,7 @@ export const ReferralsScreen: React.FC = () => {
       </section>
 
       {/* Referral Link Hero Card */}
-      <div className="p-6 md:p-8 rounded-[24px] bg-white dark:bg-[#10101A] border border-black/[0.08] dark:border-white/10 shadow-sm space-y-4">
+      <div className="p-6 md:p-8 rounded-[24px] liquid-glass shadow-lg space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <span className="text-[10px] font-bold tracking-wider text-[#7C5CFF] uppercase">
@@ -49,7 +49,7 @@ export const ReferralsScreen: React.FC = () => {
             type="text"
             readOnly
             value={referralLink}
-            className="flex-1 h-11 px-4 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-xs text-zinc-900 dark:text-white font-mono border border-black/5 dark:border-white/10 outline-none select-all"
+            className="flex-1 h-11 px-4 rounded-xl bg-black/5 dark:bg-white/10 text-xs text-zinc-900 dark:text-white font-mono border border-black/5 dark:border-white/10 outline-none select-all"
           />
           <button
             onClick={handleCopy}
@@ -63,19 +63,19 @@ export const ReferralsScreen: React.FC = () => {
 
       {/* Stats Footprint Row */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="p-5 rounded-2xl bg-white dark:bg-[#10101A] border border-black/[0.08] dark:border-white/10 shadow-sm space-y-1">
+        <div className="p-5 rounded-2xl liquid-glass shadow-md space-y-1">
           <span className="text-[10px] font-bold text-zinc-700 dark:text-zinc-300 uppercase tracking-wider">Referred Creators</span>
           <div className="text-2xl font-bold text-zinc-900 dark:text-white">18</div>
           <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-bold">+3 this month</p>
         </div>
 
-        <div className="p-5 rounded-2xl bg-white dark:bg-[#10101A] border border-black/[0.08] dark:border-white/10 shadow-sm space-y-1">
+        <div className="p-5 rounded-2xl liquid-glass shadow-md space-y-1">
           <span className="text-[10px] font-bold text-zinc-700 dark:text-zinc-300 uppercase tracking-wider">Active Published Keepsakes</span>
           <div className="text-2xl font-bold text-zinc-900 dark:text-white">47</div>
           <p className="text-[11px] text-zinc-500 dark:text-zinc-400 font-medium">Generating recurring commissions</p>
         </div>
 
-        <div className="p-5 rounded-2xl bg-white dark:bg-[#10101A] border border-black/[0.08] dark:border-white/10 shadow-sm space-y-1">
+        <div className="p-5 rounded-2xl liquid-glass shadow-md space-y-1">
           <span className="text-[10px] font-bold text-zinc-700 dark:text-zinc-300 uppercase tracking-wider">Lifetime Referral Royalties</span>
           <div className="text-2xl font-bold text-[#7C5CFF] dark:text-[#A78BFA]">₹14,820</div>
           <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-bold">Settled automatically</p>

@@ -35,12 +35,12 @@ export const DesktopTopBar: React.FC<DesktopTopBarProps> = ({
   }, [isMenuOpen]);
 
   return (
-    <header className="fixed top-0 left-[72px] right-0 h-16 bg-white/95 dark:bg-[#0B0B12]/95 backdrop-blur-2xl z-40 shadow-[0_2px_12px_rgba(0,0,0,0.06)] border-b border-black/[0.08] dark:border-white/10 hidden md:block select-none">
+    <header className="fixed top-0 left-[72px] right-0 h-16 bg-white/80 dark:bg-[#0B0B12]/80 backdrop-blur-2xl z-40 shadow-[0_4px_24px_rgba(0,0,0,0.04)] border-b border-black/[0.08] dark:border-white/10 hidden md:block select-none">
       <div className="h-16 w-full max-w-6xl mx-auto px-6 flex items-center justify-between gap-4">
         {/* Search Field matching Stitch export */}
         <div className="flex items-center flex-1 max-w-md">
           <div className="relative w-full">
-            <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">
+            <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400 text-[18px]">
               search
             </span>
             <input
@@ -48,22 +48,22 @@ export const DesktopTopBar: React.FC<DesktopTopBarProps> = ({
               value={searchQuery}
               onChange={(e) => onSearchChange?.(e.target.value)}
               placeholder="Search templates, assets, or canvases..."
-              className="w-full h-10 pl-9 pr-4 rounded-xl bg-surface-container-low font-body-sm text-xs text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest transition-all border border-transparent focus:border-outline-variant/40"
+              className="w-full h-10 pl-9 pr-4 rounded-xl bg-white/60 dark:bg-zinc-900/60 text-xs text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none focus:bg-white dark:focus:bg-zinc-900 transition-all border border-black/10 dark:border-white/10 focus:border-[#7C5CFF] shadow-inner"
             />
           </div>
         </div>
 
         {/* Right Actions: Auto-synced chip, New Design button, and User Avatar Menu */}
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant text-xs shadow-sm border border-outline-variant/20">
-            <span className="material-symbols-outlined text-[16px] text-primary">cloud_done</span>
-            <span className="font-medium text-[11px]">Auto-synced</span>
+          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/60 dark:bg-white/5 text-zinc-700 dark:text-zinc-300 text-xs shadow-sm border border-black/5 dark:border-white/10">
+            <span className="material-symbols-outlined text-[16px] text-[#7C5CFF]">cloud_done</span>
+            <span className="font-semibold text-[11px]">Auto-synced</span>
           </div>
 
           {onNewDesign && (
             <button
               onClick={onNewDesign}
-              className="h-10 px-5 rounded-full bg-gradient-to-r from-[#7C5CFF] via-[#9B7DFF] to-[#FF8FB8] text-white font-semibold text-xs flex items-center gap-1.5 shadow-[0_4px_16px_rgba(124,92,255,0.35)] hover:shadow-[0_6px_22px_rgba(124,92,255,0.5)] transition-all hover:scale-[1.03] active:scale-[0.98]"
+              className="h-10 px-5 rounded-full liquid-btn-primary text-white font-bold text-xs flex items-center gap-1.5"
             >
               <span className="material-symbols-outlined text-[18px]">add</span>
               <span>New design</span>
@@ -74,15 +74,15 @@ export const DesktopTopBar: React.FC<DesktopTopBarProps> = ({
           <div className="relative" ref={menuRef}>
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="flex items-center gap-2 p-1 pr-2 rounded-full hover:bg-surface-container-high transition-all"
+              className="flex items-center gap-2 p-1 pr-2.5 rounded-full hover:bg-black/5 dark:hover:bg-white/5 transition-all border border-transparent hover:border-black/5 dark:hover:border-white/10"
             >
-              <div className="w-8 h-8 rounded-full overflow-hidden bg-primary ring-2 ring-primary/30 shrink-0">
+              <div className="w-8 h-8 rounded-full overflow-hidden bg-primary ring-2 ring-[#7C5CFF]/30 shrink-0">
                 <img src={userAvatar} alt={userName} className="w-full h-full object-cover" />
               </div>
-              <span className="text-xs font-semibold text-on-surface hidden lg:inline">
+              <span className="text-xs font-bold text-zinc-900 dark:text-white hidden lg:inline">
                 {userName}
               </span>
-              <span className="material-symbols-outlined text-[16px] text-on-surface-variant">
+              <span className="material-symbols-outlined text-[16px] text-zinc-500 dark:text-zinc-400">
                 {isMenuOpen ? 'expand_less' : 'expand_more'}
               </span>
             </button>
