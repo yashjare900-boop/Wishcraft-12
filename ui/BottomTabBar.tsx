@@ -12,13 +12,15 @@ export interface TabBarItem {
 export interface BottomTabBarProps {
   items?: TabBarItem[];
   activeId: string;
-  onChange: (id: string) => void;
+  onChange?: (id: string) => void;
+  onSelect?: (id: string) => void;
+  onCenterAction?: () => void;
   className?: string;
 }
 
 export const defaultBottomNavItems: TabBarItem[] = [
   {
-    id: 'home',
+    id: 'dashboard',
     label: 'Home',
     icon: (
       <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
@@ -46,20 +48,20 @@ export const defaultBottomNavItems: TabBarItem[] = [
     ),
   },
   {
+    id: 'explore',
+    label: 'Explore',
+    icon: (
+      <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+      </svg>
+    ),
+  },
+  {
     id: 'earnings',
     label: 'Earnings',
     icon: (
       <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-      </svg>
-    ),
-  },
-  {
-    id: 'profile',
-    label: 'Profile',
-    icon: (
-      <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
       </svg>
     ),
   },
@@ -69,15 +71,26 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
   items = defaultBottomNavItems,
   activeId,
   onChange,
+  onSelect,
+  onCenterAction,
   className,
 }) => {
+  const handleItemClick = (id: string, isAction?: boolean) => {
+    if (isAction && onCenterAction) {
+      onCenterAction();
+      return;
+    }
+    if (onSelect) onSelect(id);
+    if (onChange) onChange(id);
+  };
+
   return (
     <nav className={cn(
       "fixed bottom-0 inset-x-0 z-40 h-16 bg-surface-container-lowest/90 backdrop-blur-xl border-t border-black/5 dark:border-white/10 flex items-center justify-around px-4 select-none md:hidden",
       className
     )}>
       {items.map((item) => {
-        const isActive = item.id === activeId;
+        const isActive = item.id === activeId || (item.id === 'dashboard' && activeId === 'home');
 
         // Elevated Center Create Button
         if (item.isAction) {
@@ -85,7 +98,7 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
             <button
               key={item.id}
               type="button"
-              onClick={() => onChange(item.id)}
+              onClick={() => handleItemClick(item.id, true)}
               className="-mt-5 w-12 h-12 rounded-full bg-gradient-to-r from-secondary to-tertiary text-white shadow-[0_8px_20px_rgba(94,57,224,0.35)] flex items-center justify-center hover:scale-105 active:scale-95 transition-transform"
               title={item.label}
             >
@@ -98,10 +111,10 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
           <button
             key={item.id}
             type="button"
-            onClick={() => onChange(item.id)}
+            onClick={() => handleItemClick(item.id, false)}
             className={cn(
               "flex flex-col items-center justify-center gap-1 w-12 py-1 transition-colors relative",
-              isActive ? "text-primary" : "text-on-surface-variant hover:text-on-surface"
+              isActive ? "text-primary dark:text-primary-fixed-dim" : "text-on-surface-variant hover:text-on-surface"
             )}
           >
             <div className="relative">
@@ -110,7 +123,10 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
                 <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-tertiary" />
               )}
             </div>
-            <span className="text-[10px] font-medium tracking-tight">
+            <span className={cn(
+              "text-[10px] tracking-tight leading-none",
+              isActive ? "font-semibold" : "font-medium"
+            )}>
               {item.label}
             </span>
             {isActive && (

@@ -20,11 +20,12 @@ import {
   DataTable,
   EmptyState,
 } from '../../ui';
+import { CreatorStudioApp } from '../components/CreatorStudioApp';
 
 export const DesignSystemPreview: React.FC = () => {
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
   const [viewportMode, setViewportMode] = useState<'desktop' | 'mobile'>('desktop');
-  const [activeTab, setActiveTab] = useState('components');
+  const [activeTab, setActiveTab] = useState('studio');
   const [filterActive, setFilterActive] = useState('all');
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -143,6 +144,7 @@ export const DesignSystemPreview: React.FC = () => {
           <Tabs
             variant="segmented"
             tabs={[
+              { id: 'studio', label: '🚀 Creator Studio (Phase 1)', badge: 'Live' },
               { id: 'components', label: 'All UI Components', badge: 14 },
               { id: 'tokens', label: 'Design Tokens & Styles' },
               { id: 'references', label: 'Stitch Visual Compare' },
@@ -151,6 +153,15 @@ export const DesignSystemPreview: React.FC = () => {
             onChange={setActiveTab}
           />
         </div>
+
+        {/* ================= SECTION 0: LIVE CREATOR STUDIO APP (PHASE 1) ================= */}
+        {activeTab === 'studio' && (
+          <div className="space-y-6">
+            <div className="rounded-3xl overflow-hidden border border-outline-variant/30 shadow-2xl bg-surface">
+              <CreatorStudioApp />
+            </div>
+          </div>
+        )}
 
         {/* ================= SECTION 1: ALL UI COMPONENTS ================= */}
         {activeTab === 'components' && (
