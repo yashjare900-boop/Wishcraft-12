@@ -333,7 +333,7 @@ export const WishEditor: React.FC<WishEditorProps> = ({
               if (onSubmitForReview) onSubmitForReview();
               setIsReviewDialogOpen(true);
             }}
-            className="px-3.5 sm:px-4 py-1.5 rounded-full bg-gradient-to-r from-[#7C5CFF] to-[#FF8FB8] hover:opacity-95 text-white font-bold text-xs shadow-md shadow-[#7C5CFF]/30 transition-all tracking-tight flex items-center gap-1.5 active:scale-95 shrink-0"
+            className="hidden sm:flex px-3.5 sm:px-4 py-1.5 rounded-full bg-gradient-to-r from-[#7C5CFF] to-[#FF8FB8] hover:opacity-95 text-white font-bold text-xs shadow-md shadow-[#7C5CFF]/30 transition-all tracking-tight items-center gap-1.5 active:scale-95 shrink-0"
           >
             <span>Submit for review</span>
             {project.status === 'in_review' && <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />}
