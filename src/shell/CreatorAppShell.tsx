@@ -14,12 +14,13 @@ import { NewDesignModal } from '../screens/NewDesignModal';
 import { useProjects } from '../hooks/useProjects';
 import { CreatorProject } from '../types/schema';
 import { WishEditor } from '../editor/WishEditor';
+import { PluginStorePage } from '../screens/PluginStorePage';
 
 export const CreatorAppShell: React.FC = () => {
   // Sync route with URL hash: #/overview, #/designs, etc.
   const getInitialRoute = (): ShellRoute => {
     const hash = window.location.hash.replace('#/', '').toLowerCase();
-    if (['overview', 'designs', 'earnings', 'referrals', 'more'].includes(hash)) {
+    if (['overview', 'designs', 'plugins', 'earnings', 'referrals', 'more'].includes(hash)) {
       return hash as ShellRoute;
     }
     return 'overview';
@@ -103,9 +104,12 @@ export const CreatorAppShell: React.FC = () => {
                 <WishEditor
                   project={activeStudioProject}
                   onBack={() => setActiveStudioProject(null)}
-                  onSubmitForReview={() => {
-                    alert(`Project "${activeStudioProject.title}" submitted for review!`);
+                  onOpenPluginStore={() => {
                     setActiveStudioProject(null);
+                    handleRouteChange('plugins');
+                  }}
+                  onSubmitForReview={() => {
+                    // Let internal SubmitForReviewDialog handle the full workflow
                   }}
                 />
               </div>
@@ -122,6 +126,12 @@ export const CreatorAppShell: React.FC = () => {
                   <MyDesignsScreen
                     onNewDesign={() => setIsNewDesignOpen(true)}
                     onOpenStudio={(project) => setActiveStudioProject(project)}
+                  />
+                )}
+                {activeRoute === 'plugins' && (
+                  <PluginStorePage
+                    onBack={() => handleRouteChange('overview')}
+                    onOpenInStudio={() => handleRouteChange('designs')}
                   />
                 )}
                 {activeRoute === 'earnings' && (

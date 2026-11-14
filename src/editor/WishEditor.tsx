@@ -3,17 +3,21 @@ import { CreatorProject, StoryPiece } from '../types/schema';
 import { useEditorHistory } from './useEditorHistory';
 import { useAutosave } from './useAutosave';
 import { WishCanvas } from './WishCanvas';
+import { SubmitForReviewDialog } from '../components/SubmitForReviewDialog';
+import { PluginsSheet } from './PluginsSheet';
 
 interface WishEditorProps {
   project: CreatorProject;
   onBack: () => void;
   onSubmitForReview?: () => void;
+  onOpenPluginStore?: () => void;
 }
 
 export const WishEditor: React.FC<WishEditorProps> = ({
   project: initialProject,
   onBack,
   onSubmitForReview,
+  onOpenPluginStore,
 }) => {
   const {
     project,
@@ -32,11 +36,13 @@ export const WishEditor: React.FC<WishEditorProps> = ({
     project.designData.pages[0]?.pieces[0]?.id || null
   );
   const [deviceViewport, setDeviceViewport] = useState<'phone' | 'tablet' | 'desktop' | 'all'>('phone');
-  const [leftTab, setLeftTab] = useState<'layers' | 'add' | 'assets'>('add');
+  const [leftTab, setLeftTab] = useState<'layers' | 'add' | 'plugins' | 'assets'>('add');
   const [subTab, setSubTab] = useState<'pieces' | 'pages'>('pieces');
   const [activeCategory, setActiveCategory] = useState('All');
   const [editorMode, setEditorMode] = useState<'screens' | 'design' | 'prototype' | 'flow'>('design');
   const [zoomLevel, setZoomLevel] = useState(100);
+  const [isReviewDialogOpen, setIsReviewDialogOpen] = useState(false);
+  const [isPluginsSheetOpen, setIsPluginsSheetOpen] = useState(false);
 
   const pages = project.designData.pages || [];
   const currentPage = pages[currentPageIndex] || {
@@ -82,6 +88,22 @@ export const WishEditor: React.FC<WishEditorProps> = ({
     if (selectedPieceId === pieceId) {
       setSelectedPieceId(null);
     }
+  };
+
+  const handleAddPieceToPage = (piece: StoryPiece) => {
+    const updatedPages = pages.map((p, idx) => {
+      if (idx !== currentPageIndex) return p;
+      return {
+        ...p,
+        pieces: [...p.pieces, piece],
+      };
+    });
+    updatePages(updatedPages);
+    setSelectedPieceId(piece.id);
+  };
+
+  const handleUpdateProjectStatus = (updatedProject: CreatorProject) => {
+    setProject(updatedProject);
   };
 
   const handleTitleChange = (newTitle: string) => {
@@ -296,10 +318,16 @@ export const WishEditor: React.FC<WishEditorProps> = ({
           </button>
           <button
             type="button"
-            onClick={onSubmitForReview}
-            className="px-3 sm:px-4 py-1.5 rounded-full bg-[#1a7cff] hover:bg-[#0c66e4] text-white font-medium shadow-sm transition tracking-tight"
+            onClick={() => {
+              if (onSubmitForReview) onSubmitForReview();
+              setIsReviewDialogOpen(true);
+            }}
+            className="px-3 sm:px-4 py-1.5 rounded-full bg-[#1a7cff] hover:bg-[#0c66e4] text-white font-medium shadow-sm transition tracking-tight flex items-center gap-1.5"
           >
-            Submit for review
+            <span>Submit for review</span>
+            {project.status === 'in_review' && <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />}
+            {project.status === 'published' && <span className="w-2 h-2 rounded-full bg-emerald-400" />}
+            {project.status === 'needs_changes' && <span className="w-2 h-2 rounded-full bg-rose-400" />}
           </button>
         </div>
       </header>
@@ -333,6 +361,14 @@ export const WishEditor: React.FC<WishEditorProps> = ({
               }`}
             >
               Add
+            </button>
+            <button
+              type="button"
+              onClick={() => setIsPluginsSheetOpen(true)}
+              className="px-3 py-2 font-medium text-purple-700 hover:text-purple-900 flex items-center gap-1 transition"
+            >
+              <span className="material-symbols-outlined text-[15px]">extension</span>
+              <span>Plugins</span>
             </button>
             <button
               type="button"
@@ -568,7 +604,15 @@ export const WishEditor: React.FC<WishEditorProps> = ({
       {/* 3. MOBILE BOTTOM TOOLBAR (Stitch mobile full-screen dock) */}
       {/* ========================================================= */}
       <footer className="md:hidden relative z-40 bg-white border-t border-zinc-200 px-3 py-2 flex items-center justify-between">
-        <div className="flex items-center space-x-4 text-zinc-600">
+        <div className="flex items-center space-x-3 text-zinc-600">
+          <button
+            type="button"
+            onClick={() => setIsPluginsSheetOpen(true)}
+            className="flex flex-col items-center space-y-0.5 active:scale-95 transition text-purple-700"
+          >
+            <span className="material-symbols-outlined text-[18px]">extension</span>
+            <span className="text-[10px] font-semibold leading-none">Plugins</span>
+          </button>
           <button type="button" className="flex flex-col items-center space-y-0.5 active:scale-95 transition">
             <span className="material-symbols-outlined text-[18px]">add</span>
             <span className="text-[10px] font-medium leading-none">Add</span>
@@ -582,22 +626,39 @@ export const WishEditor: React.FC<WishEditorProps> = ({
             <span className="text-[10px] font-medium leading-none">Style</span>
           </button>
           <button type="button" className="flex flex-col items-center space-y-0.5 active:scale-95 transition">
-            <span className="material-symbols-outlined text-[18px]">account_tree</span>
-            <span className="text-[10px] font-medium leading-none">Flow</span>
-          </button>
-          <button type="button" className="flex flex-col items-center space-y-0.5 active:scale-95 transition">
             <span className="material-symbols-outlined text-[18px]">visibility</span>
             <span className="text-[10px] font-medium leading-none">Preview</span>
           </button>
         </div>
         <button
           type="button"
-          onClick={onSubmitForReview}
-          className="bg-[#0b76ff] hover:bg-[#0069e8] text-white text-[12px] font-semibold px-4 py-2 rounded-xl shadow-sm tracking-tight active:scale-95 transition ml-2"
+          onClick={() => setIsReviewDialogOpen(true)}
+          className="bg-[#0b76ff] hover:bg-[#0069e8] text-white text-[12px] font-semibold px-4 py-2 rounded-xl shadow-sm tracking-tight active:scale-95 transition ml-2 flex items-center gap-1"
         >
-          Submit
+          <span>Submit</span>
+          {project.status === 'in_review' && <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />}
+          {project.status === 'published' && <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />}
+          {project.status === 'needs_changes' && <span className="w-1.5 h-1.5 rounded-full bg-rose-400" />}
         </button>
       </footer>
+
+      {/* ========================================================= */}
+      {/* 4. MODALS & SHEETS */}
+      {/* ========================================================= */}
+      <SubmitForReviewDialog
+        isOpen={isReviewDialogOpen}
+        onClose={() => setIsReviewDialogOpen(false)}
+        project={project}
+        onUpdateProjectStatus={handleUpdateProjectStatus}
+      />
+
+      <PluginsSheet
+        isOpen={isPluginsSheetOpen}
+        onClose={() => setIsPluginsSheetOpen(false)}
+        currentPage={currentPage}
+        onAddPieceToPage={handleAddPieceToPage}
+        onOpenStore={onOpenPluginStore}
+      />
     </div>
   );
 };

@@ -25,6 +25,8 @@ import { CreatorAppShell } from '../shell/CreatorAppShell';
 import { WishEditor } from '../editor/WishEditor';
 import { STARTER_TEMPLATES } from '../data/starterTemplates';
 import { CreatorProject } from '../types/schema';
+import { SubmitForReviewDialog } from '../components/SubmitForReviewDialog';
+import { PluginStorePage } from '../screens/PluginStorePage';
 
 export const DesignSystemPreview: React.FC = () => {
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
@@ -40,6 +42,37 @@ export const DesignSystemPreview: React.FC = () => {
   const [activeSidebarNav, setActiveSidebarNav] = useState('dashboard');
   const [activeDeviceToggle, setActiveDeviceToggle] = useState<'phone' | 'tablet' | 'desktop'>('phone');
   const [selectedScreenshot, setSelectedScreenshot] = useState('earnings_desktop');
+  const [isDemoReviewOpen, setIsDemoReviewOpen] = useState(false);
+  const [demoReviewProject, setDemoReviewProject] = useState<CreatorProject>({
+    id: 'demo_review_project',
+    creatorUid: 'current_creator',
+    creatorEmail: 'elena.vance@wishcraft.app',
+    title: 'Peach Blossom Whispers',
+    occasion: 'anniversary',
+    status: 'needs_changes',
+    priceInINR: 199,
+    totalSales: 12,
+    totalRevenue: 2388,
+    creatorEarnings: 1910,
+    viewsCount: 420,
+    thumbnailUrl: 'https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=600&q=80',
+    designData: {
+      format: 'interactive_story',
+      theme: 'royal-velvet',
+      pages: [
+        {
+          id: 'p1',
+          title: 'Cover Page',
+          pieces: [
+            { id: 'b1', type: 'heading', content: { text: 'To My One & Only' } },
+            { id: 'b2', type: 'letter', content: { body: 'Here is our little secret story...' } }
+          ]
+        }
+      ]
+    },
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+  });
 
   const toggleTheme = () => {
     const next = theme === 'light' ? 'dark' : 'light';
@@ -148,7 +181,9 @@ export const DesignSystemPreview: React.FC = () => {
           <Tabs
             variant="segmented"
             tabs={[
-              { id: 'editor', label: '🎨 Wish Editor (Stage 1)', badge: 'Stage 1' },
+              { id: 'editor', label: '🎨 Wish Editor & Plugins', badge: 'Editor' },
+              { id: 'plugins', label: '🛍️ Plugin Store', badge: 'Store' },
+              { id: 'review', label: '📋 Review Dialog (Statuses)', badge: 'Review' },
               { id: 'shell', label: '📱 Creator App Shell', badge: 'Shell' },
               { id: 'studio', label: '🚀 Creator Studio (Phase 1)', badge: 'Live' },
               { id: 'components', label: 'All UI Components', badge: 14 },
@@ -160,18 +195,24 @@ export const DesignSystemPreview: React.FC = () => {
           />
         </div>
 
-        {/* ================= SECTION 0: WISH EDITOR CANVAS (STAGE 1 STITCH SPEC) ================= */}
+        {/* ================= SECTION 0: WISH EDITOR CANVAS & PLUGINS SHEET ================= */}
         {activeTab === 'editor' && (
           <div className="space-y-6">
             <div className="rounded-3xl overflow-hidden border border-outline-variant/30 shadow-2xl bg-surface h-[880px]">
               <WishEditor
                 project={{
                   id: 'demo_anniversary_project',
-                  creatorId: 'mock_creator_1',
+                  creatorUid: 'mock_creator_1',
+                  creatorEmail: 'creator@wishcraft.app',
                   title: 'qaz - Anniversary Keepsake',
                   occasion: 'anniversary',
                   status: 'draft',
-                  priceINR: 199,
+                  priceInINR: 199,
+                  totalSales: 42,
+                  totalRevenue: 8358,
+                  creatorEarnings: 6686,
+                  viewsCount: 780,
+                  thumbnailUrl: 'https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=600&q=80',
                   designData: {
                     format: 'interactive_story',
                     theme: 'lavender-peach',
@@ -180,22 +221,18 @@ export const DesignSystemPreview: React.FC = () => {
                       {
                         id: 'page_1',
                         title: 'Page 1',
-                        order: 0,
-                        background: 'linear-gradient(180deg, #fcd5be 0%, #fab1bc 48%, #fcd6be 100%)',
                         pieces: [
                           {
                             id: 'piece_text_1',
                             type: 'letter',
-                            order: 0,
-                            props: {
+                            content: {
                               body: 'Some people make the whole world feel softer. You’re one of them.'
                             }
                           },
                           {
                             id: 'piece_music_1',
                             type: 'music_player',
-                            order: 1,
-                            props: {
+                            content: {
                               track: 'Acoustic Sunset'
                             }
                           }
@@ -207,9 +244,118 @@ export const DesignSystemPreview: React.FC = () => {
                   updatedAt: new Date().toISOString(),
                 }}
                 onBack={() => setActiveTab('shell')}
-                onSubmitForReview={() => alert('Wish submitted for review successfully!')}
+                onOpenPluginStore={() => setActiveTab('plugins')}
               />
             </div>
+          </div>
+        )}
+
+        {/* ================= SECTION 0B: PLUGIN STORE PAGE ================= */}
+        {activeTab === 'plugins' && (
+          <div className="space-y-6">
+            <div className="rounded-3xl overflow-hidden border border-outline-variant/30 shadow-2xl bg-surface">
+              <PluginStorePage
+                onBack={() => setActiveTab('editor')}
+                onOpenInStudio={() => setActiveTab('editor')}
+              />
+            </div>
+          </div>
+        )}
+
+        {/* ================= SECTION 0C: SUBMIT FOR REVIEW DIALOG & STATUSES ================= */}
+        {activeTab === 'review' && (
+          <div className="space-y-6">
+            <div className="p-6 rounded-3xl bg-surface border border-outline-variant/30 shadow-sm space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-outline-variant/20 pb-4">
+                <div>
+                  <h3 className="text-lg font-bold text-on-surface">Submit for Review & Feedback Flow</h3>
+                  <p className="text-xs text-on-surface-variant">
+                    Test the complete editorial lifecycle: Pre-submission Checklist, In Review queue, Approved/Live in store, and Reviewer Feedback with Needs Changes.
+                  </p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Button variant="primary" size="sm" onClick={() => setIsDemoReviewOpen(true)}>
+                    Launch Review Dialog
+                  </Button>
+                </div>
+              </div>
+
+              {/* Status Showcase Cards */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {/* 1. In Review */}
+                <Card variant="outlined" padding="md" className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold text-zinc-900">1. In Review State</span>
+                    <StatusChip status="in_review" size="sm" />
+                  </div>
+                  <p className="text-xs text-zinc-500 leading-relaxed">
+                    Submitted by creator with target pricing. Shows queue position (#3) and expected turnaround (~2-4h).
+                  </p>
+                  <Button
+                    variant="outline"
+                    size="xs"
+                    onClick={() => {
+                      setDemoReviewProject((p) => ({ ...p, status: 'in_review' }));
+                      setIsDemoReviewOpen(true);
+                    }}
+                  >
+                    Preview "In Review" View
+                  </Button>
+                </Card>
+
+                {/* 2. Needs Changes */}
+                <Card variant="outlined" padding="md" className="space-y-3 border-rose-300 bg-rose-50/20">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold text-zinc-900">2. Needs Changes State</span>
+                    <StatusChip status="rejected" label="Needs Changes" size="sm" />
+                  </div>
+                  <p className="text-xs text-zinc-500 leading-relaxed">
+                    Reviewer feedback box with specific notes, checklist criteria audit, and "Resubmit for Review" workflow.
+                  </p>
+                  <Button
+                    variant="outline"
+                    size="xs"
+                    className="border-rose-400 text-rose-700"
+                    onClick={() => {
+                      setDemoReviewProject((p) => ({ ...p, status: 'needs_changes' }));
+                      setIsDemoReviewOpen(true);
+                    }}
+                  >
+                    Preview "Needs Changes" View
+                  </Button>
+                </Card>
+
+                {/* 3. Approved / Live */}
+                <Card variant="outlined" padding="md" className="space-y-3 border-emerald-300 bg-emerald-50/20">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold text-zinc-900">3. Approved & Live State</span>
+                    <StatusChip status="live" size="sm" />
+                  </div>
+                  <p className="text-xs text-zinc-500 leading-relaxed">
+                    Live marketplace URL, 80% creator revenue calculation, sales tracker, and direct store link.
+                  </p>
+                  <Button
+                    variant="outline"
+                    size="xs"
+                    className="border-emerald-400 text-emerald-700"
+                    onClick={() => {
+                      setDemoReviewProject((p) => ({ ...p, status: 'published' }));
+                      setIsDemoReviewOpen(true);
+                    }}
+                  >
+                    Preview "Approved" View
+                  </Button>
+                </Card>
+              </div>
+            </div>
+
+            {/* Live Dialog Demo */}
+            <SubmitForReviewDialog
+              isOpen={isDemoReviewOpen}
+              onClose={() => setIsDemoReviewOpen(false)}
+              project={demoReviewProject}
+              onUpdateProjectStatus={(updated) => setDemoReviewProject(updated)}
+            />
           </div>
         )}
 

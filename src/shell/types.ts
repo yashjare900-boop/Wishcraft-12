@@ -1,4 +1,4 @@
-export type ShellRoute = 'overview' | 'designs' | 'earnings' | 'referrals' | 'more';
+export type ShellRoute = 'overview' | 'designs' | 'plugins' | 'earnings' | 'referrals' | 'more';
 
 export interface ShellTabItem {
   id: ShellRoute;
@@ -20,6 +20,13 @@ export const SHELL_TABS: ShellTabItem[] = [
     label: 'My designs',
     icon: 'auto_awesome',
     path: '/designs'
+  },
+  {
+    id: 'plugins',
+    label: 'Plugin Store',
+    icon: 'extension',
+    path: '/plugins',
+    badge: 'Store'
   },
   {
     id: 'earnings',

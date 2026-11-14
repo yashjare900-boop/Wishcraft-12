@@ -1,6 +1,29 @@
 // Typed database schemas for WishCraft Creator Studio (from /docs/wishcraft-studio-spec.md)
 
-export type ProjectStatus = 'draft' | 'under_review' | 'published' | 'rejected';
+export type ProjectStatus =
+  | 'draft'
+  | 'under_review'
+  | 'in_review'
+  | 'published'
+  | 'approved'
+  | 'needs_changes'
+  | 'rejected';
+
+export interface ReviewChecklistItem {
+  id: string;
+  label: string;
+  passed: boolean;
+  notes?: string;
+}
+
+export interface ReviewFeedback {
+  reviewerName: string;
+  reviewerAvatar?: string;
+  reviewedAt: string;
+  status: 'approved' | 'needs_changes' | 'rejected';
+  notes: string;
+  checklistResults: ReviewChecklistItem[];
+}
 
 export type OccasionType =
   | 'birthday'
@@ -50,6 +73,7 @@ export interface CreatorProject {
     musicTrack?: string;
     pages: StoryPage[];
   };
+  reviewFeedback?: ReviewFeedback;
 }
 
 export interface TemplateListing {
