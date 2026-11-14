@@ -110,7 +110,7 @@ export const WishCanvas: React.FC<WishCanvasProps> = ({
       className={`relative select-none overflow-hidden transition-all duration-300 flex flex-col shrink-0 ${
         isMobileFullscreen
           ? 'w-full h-full max-w-full rounded-none'
-          : 'w-[330px] sm:w-[350px] md:w-[370px] h-[min(660px,calc(100vh-145px))] rounded-[36px] sm:rounded-[48px] shadow-[0_24px_50px_-12px_rgba(0,0,0,0.6)] border-[8px] border-[#181920]'
+          : 'w-[300px] sm:w-[320px] md:w-[335px] h-[min(580px,calc(100vh-220px))] rounded-[36px] sm:rounded-[44px] shadow-[0_24px_50px_-12px_rgba(0,0,0,0.6)] border-[8px] border-[#181920]'
       }`}
       style={{
         background: currentTheme.canvasBg,
