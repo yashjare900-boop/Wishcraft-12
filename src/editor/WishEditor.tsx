@@ -43,6 +43,17 @@ export const WishEditor: React.FC<WishEditorProps> = ({
   const [zoomLevel, setZoomLevel] = useState(100);
   const [isReviewDialogOpen, setIsReviewDialogOpen] = useState(false);
   const [isPluginsSheetOpen, setIsPluginsSheetOpen] = useState(false);
+  const [isMobileScreen, setIsMobileScreen] = useState(
+    typeof window !== 'undefined' ? window.innerWidth < 768 : false
+  );
+
+  React.useEffect(() => {
+    const handleResize = () => {
+      setIsMobileScreen(window.innerWidth < 768);
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   const pages = project.designData.pages || [];
   const currentPage = pages[currentPageIndex] || {
@@ -119,42 +130,42 @@ export const WishEditor: React.FC<WishEditorProps> = ({
       {/* ========================================================= */}
       {/* 1. TOP HEADER (Stitch desktop & mobile responsive header) */}
       {/* ========================================================= */}
-      <header className="h-12 bg-white border-b border-[#e5e7eb] flex items-center justify-between px-3 shrink-0 z-30">
+      <header className="h-12 bg-white/80 dark:bg-[#0B0B12]/80 backdrop-blur-2xl border-b border-black/[0.08] dark:border-white/10 flex items-center justify-between px-3 shrink-0 z-30 transition-colors">
         {/* Left: Back & Document Title & Autosave status */}
         <div className="flex items-center space-x-2.5">
           <button
             onClick={onBack}
-            className="p-1.5 hover:bg-slate-100 rounded text-slate-600 transition flex items-center"
+            className="p-1.5 hover:bg-black/5 dark:hover:bg-white/10 rounded-lg text-slate-700 dark:text-slate-200 transition flex items-center active:scale-90"
             title="Back to Dashboard"
             type="button"
           >
             <span className="material-symbols-outlined text-[18px]">arrow_back</span>
           </button>
-          <div className="flex items-center text-slate-500 hover:text-slate-800 cursor-pointer">
-            <span className="material-symbols-outlined text-[16px] mr-1 text-slate-400">description</span>
+          <div className="flex items-center text-slate-500 hover:text-slate-800 dark:hover:text-white cursor-pointer">
+            <span className="material-symbols-outlined text-[16px] mr-1 text-[#7C5CFF]">description</span>
             <input
               type="text"
               value={project.title}
               onChange={(e) => handleTitleChange(e.target.value)}
-              className="font-semibold text-slate-900 text-sm tracking-tight bg-transparent border-0 focus:ring-1 focus:ring-blue-500 rounded px-1 max-w-[160px] sm:max-w-[240px]"
+              className="font-bold text-slate-900 dark:text-white text-xs sm:text-sm tracking-tight bg-transparent border-0 focus:ring-1 focus:ring-[#7C5CFF] rounded px-1 max-w-[130px] sm:max-w-[240px] truncate"
             />
-            <span className="text-slate-400 ml-2 font-normal flex items-center gap-1">
+            <span className="text-slate-400 dark:text-slate-500 ml-1.5 font-normal flex items-center gap-1">
               {saveStatus === 'saved' && (
                 <>
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                  <span className="text-[11px]">Saved</span>
+                  <span className="text-[11px] font-medium hidden sm:inline">Saved</span>
                 </>
               )}
               {saveStatus === 'saving' && (
                 <>
                   <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
-                  <span className="text-[11px]">Saving...</span>
+                  <span className="text-[11px] font-medium hidden sm:inline">Saving...</span>
                 </>
               )}
               {saveStatus === 'unsaved' && (
                 <>
                   <span className="w-1.5 h-1.5 rounded-full bg-zinc-400" />
-                  <span className="text-[11px]">Unsaved</span>
+                  <span className="text-[11px] font-medium hidden sm:inline">Unsaved</span>
                 </>
               )}
             </span>
@@ -164,14 +175,14 @@ export const WishEditor: React.FC<WishEditorProps> = ({
         {/* Center: Device Viewport Switches & Modes (Desktop view) */}
         <div className="hidden md:flex items-center space-x-4">
           {/* Device Switcher Segment */}
-          <div className="bg-slate-100 p-0.5 rounded-lg flex items-center border border-slate-200/60 text-slate-600 font-medium">
+          <div className="bg-black/5 dark:bg-white/10 p-0.5 rounded-lg flex items-center border border-black/5 dark:border-white/10 text-slate-600 dark:text-slate-300 font-medium">
             <button
               type="button"
               onClick={() => setDeviceViewport('phone')}
-              className={`px-2.5 py-1 rounded-md flex items-center space-x-1 transition ${
+              className={`px-2.5 py-1 rounded-md flex items-center space-x-1 transition active:scale-95 ${
                 deviceViewport === 'phone'
-                  ? 'bg-white shadow-sm text-slate-900 font-semibold'
-                  : 'hover:text-slate-900'
+                  ? 'bg-white dark:bg-zinc-800 shadow-sm text-slate-900 dark:text-white font-semibold'
+                  : 'hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               <span className="material-symbols-outlined text-[14px]">smartphone</span>
@@ -180,10 +191,10 @@ export const WishEditor: React.FC<WishEditorProps> = ({
             <button
               type="button"
               onClick={() => setDeviceViewport('tablet')}
-              className={`px-2.5 py-1 rounded-md flex items-center space-x-1 transition ${
+              className={`px-2.5 py-1 rounded-md flex items-center space-x-1 transition active:scale-95 ${
                 deviceViewport === 'tablet'
-                  ? 'bg-white shadow-sm text-slate-900 font-semibold'
-                  : 'hover:text-slate-900'
+                  ? 'bg-white dark:bg-zinc-800 shadow-sm text-slate-900 dark:text-white font-semibold'
+                  : 'hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               <span className="material-symbols-outlined text-[14px]">tablet</span>
@@ -192,10 +203,10 @@ export const WishEditor: React.FC<WishEditorProps> = ({
             <button
               type="button"
               onClick={() => setDeviceViewport('desktop')}
-              className={`px-2.5 py-1 rounded-md flex items-center space-x-1 transition ${
+              className={`px-2.5 py-1 rounded-md flex items-center space-x-1 transition active:scale-95 ${
                 deviceViewport === 'desktop'
-                  ? 'bg-white shadow-sm text-slate-900 font-semibold'
-                  : 'hover:text-slate-900'
+                  ? 'bg-white dark:bg-zinc-800 shadow-sm text-slate-900 dark:text-white font-semibold'
+                  : 'hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               <span className="material-symbols-outlined text-[14px]">laptop</span>
@@ -204,10 +215,10 @@ export const WishEditor: React.FC<WishEditorProps> = ({
             <button
               type="button"
               onClick={() => setDeviceViewport('all')}
-              className={`px-2.5 py-1 rounded-md flex items-center space-x-1 transition ${
+              className={`px-2.5 py-1 rounded-md flex items-center space-x-1 transition active:scale-95 ${
                 deviceViewport === 'all'
-                  ? 'bg-white shadow-sm text-slate-900 font-semibold'
-                  : 'hover:text-slate-900'
+                  ? 'bg-white dark:bg-zinc-800 shadow-sm text-slate-900 dark:text-white font-semibold'
+                  : 'hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               <span className="material-symbols-outlined text-[14px]">grid_view</span>
@@ -216,12 +227,12 @@ export const WishEditor: React.FC<WishEditorProps> = ({
           </div>
 
           {/* Mode Tabs */}
-          <div className="flex items-center space-x-3 border-l pl-4 border-slate-200">
+          <div className="flex items-center space-x-3 border-l pl-4 border-slate-200 dark:border-white/10">
             <button
               type="button"
               onClick={() => setEditorMode('screens')}
-              className={`font-medium flex items-center space-x-1 ${
-                editorMode === 'screens' ? 'text-slate-900 font-semibold' : 'text-slate-500 hover:text-slate-800'
+              className={`font-medium flex items-center space-x-1 transition ${
+                editorMode === 'screens' ? 'text-[#7C5CFF] font-bold' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white'
               }`}
             >
               <span className="material-symbols-outlined text-[14px]">auto_stories</span>
@@ -230,10 +241,10 @@ export const WishEditor: React.FC<WishEditorProps> = ({
             <button
               type="button"
               onClick={() => setEditorMode('design')}
-              className={`font-medium relative py-3.5 ${
+              className={`font-medium relative py-3.5 transition ${
                 editorMode === 'design'
-                  ? 'text-slate-900 font-semibold after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-slate-900'
-                  : 'text-slate-500 hover:text-slate-800'
+                  ? 'text-[#7C5CFF] font-bold after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-[#7C5CFF]'
+                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white'
               }`}
             >
               Design
@@ -241,8 +252,8 @@ export const WishEditor: React.FC<WishEditorProps> = ({
             <button
               type="button"
               onClick={() => setEditorMode('prototype')}
-              className={`font-medium ${
-                editorMode === 'prototype' ? 'text-slate-900 font-semibold' : 'text-slate-500 hover:text-slate-800'
+              className={`font-medium transition ${
+                editorMode === 'prototype' ? 'text-[#7C5CFF] font-bold' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white'
               }`}
             >
               Prototype
@@ -250,8 +261,8 @@ export const WishEditor: React.FC<WishEditorProps> = ({
             <button
               type="button"
               onClick={() => setEditorMode('flow')}
-              className={`font-medium ${
-                editorMode === 'flow' ? 'text-slate-900 font-semibold' : 'text-slate-500 hover:text-slate-800'
+              className={`font-medium transition ${
+                editorMode === 'flow' ? 'text-[#7C5CFF] font-bold' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white'
               }`}
             >
               Flow map
@@ -259,13 +270,13 @@ export const WishEditor: React.FC<WishEditorProps> = ({
           </div>
 
           {/* Undo / Redo Toolbar */}
-          <div className="flex items-center space-x-1 text-slate-500 border-l pl-3 border-slate-200">
+          <div className="flex items-center space-x-1 text-slate-500 dark:text-slate-400 border-l pl-3 border-slate-200 dark:border-white/10">
             <button
               type="button"
               onClick={undo}
               disabled={!canUndo}
-              className={`p-1.5 rounded transition ${
-                canUndo ? 'hover:text-slate-900 hover:bg-slate-100' : 'text-slate-300 cursor-not-allowed'
+              className={`p-1.5 rounded transition active:scale-90 ${
+                canUndo ? 'hover:text-slate-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10' : 'text-slate-300 dark:text-slate-700 cursor-not-allowed'
               }`}
               title="Undo (Ctrl+Z)"
             >
@@ -275,8 +286,8 @@ export const WishEditor: React.FC<WishEditorProps> = ({
               type="button"
               onClick={redo}
               disabled={!canRedo}
-              className={`p-1.5 rounded transition ${
-                canRedo ? 'hover:text-slate-900 hover:bg-slate-100' : 'text-slate-300 cursor-not-allowed'
+              className={`p-1.5 rounded transition active:scale-90 ${
+                canRedo ? 'hover:text-slate-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10' : 'text-slate-300 dark:text-slate-700 cursor-not-allowed'
               }`}
               title="Redo (Ctrl+Y)"
             >
@@ -288,12 +299,12 @@ export const WishEditor: React.FC<WishEditorProps> = ({
         {/* Right Section: Preview & Submit */}
         <div className="flex items-center space-x-2">
           {/* Mobile Undo/Redo */}
-          <div className="flex md:hidden items-center space-x-1 mr-2 text-slate-700">
+          <div className="flex md:hidden items-center space-x-1 mr-1 text-slate-700 dark:text-slate-300">
             <button
               type="button"
               onClick={undo}
               disabled={!canUndo}
-              className={`p-1 transition ${canUndo ? 'hover:text-black' : 'text-slate-300'}`}
+              className={`p-1 transition active:scale-90 ${canUndo ? 'hover:text-black dark:hover:text-white' : 'text-slate-300 dark:text-slate-700'}`}
               title="Undo"
             >
               <span className="material-symbols-outlined text-[18px]">undo</span>
@@ -302,7 +313,7 @@ export const WishEditor: React.FC<WishEditorProps> = ({
               type="button"
               onClick={redo}
               disabled={!canRedo}
-              className={`p-1 transition ${canRedo ? 'hover:text-black' : 'text-slate-300'}`}
+              className={`p-1 transition active:scale-90 ${canRedo ? 'hover:text-black dark:hover:text-white' : 'text-slate-300 dark:text-slate-700'}`}
               title="Redo"
             >
               <span className="material-symbols-outlined text-[18px]">redo</span>
@@ -311,7 +322,7 @@ export const WishEditor: React.FC<WishEditorProps> = ({
 
           <button
             type="button"
-            className="hidden sm:flex px-3 py-1.5 rounded-full border border-slate-200 text-slate-700 font-medium hover:bg-slate-50 items-center space-x-1.5 transition"
+            className="hidden sm:flex px-3 py-1.5 rounded-full border border-black/10 dark:border-white/10 text-slate-700 dark:text-slate-200 font-medium hover:bg-black/5 dark:hover:bg-white/10 items-center space-x-1.5 transition active:scale-95"
           >
             <span className="material-symbols-outlined text-[16px] text-slate-500">visibility</span>
             <span>Preview</span>
@@ -322,7 +333,7 @@ export const WishEditor: React.FC<WishEditorProps> = ({
               if (onSubmitForReview) onSubmitForReview();
               setIsReviewDialogOpen(true);
             }}
-            className="px-3 sm:px-4 py-1.5 rounded-full bg-[#1a7cff] hover:bg-[#0c66e4] text-white font-medium shadow-sm transition tracking-tight flex items-center gap-1.5"
+            className="px-3.5 sm:px-4 py-1.5 rounded-full bg-gradient-to-r from-[#7C5CFF] to-[#FF8FB8] hover:opacity-95 text-white font-bold text-xs shadow-md shadow-[#7C5CFF]/30 transition-all tracking-tight flex items-center gap-1.5 active:scale-95 shrink-0"
           >
             <span>Submit for review</span>
             {project.status === 'in_review' && <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />}
@@ -337,7 +348,7 @@ export const WishEditor: React.FC<WishEditorProps> = ({
       {/* ========================================================= */}
       <main className="flex-1 flex overflow-hidden relative">
         {/* DESKTOP LEFT SIDEBAR (300px) */}
-        <aside className="hidden lg:flex w-[300px] bg-white border-r border-[#e5e7eb] flex-col shrink-0 z-20">
+        <aside className="hidden lg:flex w-[300px] bg-white/80 dark:bg-[#10101A]/80 backdrop-blur-xl border-r border-black/[0.08] dark:border-white/10 flex-col shrink-0 z-20 transition-colors">
           {/* Tabs: Layers / Add / Assets */}
           <div className="flex items-center border-b border-[#e5e7eb] px-4 pt-2.5">
             <button
@@ -476,7 +487,7 @@ export const WishEditor: React.FC<WishEditorProps> = ({
         </aside>
 
         {/* CENTER STAGE: Phone Frame Canvas */}
-        <section className="flex-1 flex flex-col items-center justify-center relative overflow-auto p-4 sm:p-8 bg-[#f4f5f7]">
+        <section className={`flex-1 flex flex-col items-center justify-center relative overflow-hidden bg-[#f4f5f7] dark:bg-[#090b14] transition-colors ${isMobileScreen ? 'p-0 w-full h-full' : 'p-4 sm:p-8'}`}>
           {/* Wish Canvas Component */}
           <WishCanvas
             page={currentPage}
@@ -484,30 +495,30 @@ export const WishEditor: React.FC<WishEditorProps> = ({
             onSelectPiece={setSelectedPieceId}
             onDuplicatePiece={handleDuplicatePiece}
             onDeletePiece={handleDeletePiece}
-            isMobileFullscreen={false}
+            isMobileFullscreen={isMobileScreen}
           />
 
           {/* Floating Zoom / Pan Canvas Controller */}
-          <div className="hidden sm:flex absolute bottom-5 items-center bg-white shadow-lg border border-slate-200/80 rounded-full p-1 space-x-1 z-20">
+          <div className="hidden sm:flex absolute bottom-5 items-center liquid-glass shadow-xl border border-white/50 dark:border-white/10 rounded-full p-1 space-x-1 z-30">
             <button
               type="button"
-              className="w-7 h-7 flex items-center justify-center rounded-full bg-slate-900 text-white"
+              className="w-7 h-7 flex items-center justify-center rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-sm active:scale-95 transition"
               title="Pointer select"
             >
               <span className="material-symbols-outlined text-[14px]">near_me</span>
             </button>
             <button
               type="button"
-              className="w-7 h-7 flex items-center justify-center rounded-full hover:bg-slate-100 text-slate-600"
+              className="w-7 h-7 flex items-center justify-center rounded-full hover:bg-black/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 active:scale-95 transition"
               title="Pan hand"
             >
               <span className="material-symbols-outlined text-[14px]">pan_tool</span>
             </button>
-            <div className="h-4 w-px bg-slate-200" />
+            <div className="h-4 w-px bg-slate-200 dark:bg-white/10" />
             <button
               type="button"
               onClick={() => setZoomLevel((z) => (z >= 120 ? 80 : z + 10))}
-              className="px-2.5 py-1 text-slate-700 font-medium hover:bg-slate-100 rounded-full flex items-center space-x-1"
+              className="px-2.5 py-1 text-slate-700 dark:text-slate-200 font-semibold hover:bg-black/5 dark:hover:bg-white/10 rounded-full flex items-center space-x-1 active:scale-95 transition"
             >
               <span>{zoomLevel}%</span>
               <span className="material-symbols-outlined text-[12px]">expand_more</span>
@@ -516,7 +527,7 @@ export const WishEditor: React.FC<WishEditorProps> = ({
         </section>
 
         {/* DESKTOP RIGHT INSPECTOR PANEL (320px) */}
-        <aside className="hidden xl:flex w-[320px] bg-white border-l border-[#e5e7eb] flex-col shrink-0 overflow-y-auto z-20">
+        <aside className="hidden xl:flex w-[320px] bg-white/80 dark:bg-[#10101A]/80 backdrop-blur-xl border-l border-black/[0.08] dark:border-white/10 flex-col shrink-0 overflow-y-auto no-scrollbar z-20 transition-colors">
           <div className="flex items-center border-b border-[#e5e7eb] px-5 pt-2.5 shrink-0">
             <button
               type="button"
@@ -603,37 +614,51 @@ export const WishEditor: React.FC<WishEditorProps> = ({
       {/* ========================================================= */}
       {/* 3. MOBILE BOTTOM TOOLBAR (Stitch mobile full-screen dock) */}
       {/* ========================================================= */}
-      <footer className="md:hidden relative z-40 bg-white border-t border-zinc-200 px-3 py-2 flex items-center justify-between">
-        <div className="flex items-center space-x-3 text-zinc-600">
+      <footer className="md:hidden relative z-40 liquid-glass-nav border-t border-black/[0.08] dark:border-white/10 px-3 py-2 flex items-center justify-between shrink-0 backdrop-blur-2xl">
+        <div className="flex items-center space-x-2.5 sm:space-x-4 text-zinc-700 dark:text-zinc-200">
           <button
             type="button"
             onClick={() => setIsPluginsSheetOpen(true)}
-            className="flex flex-col items-center space-y-0.5 active:scale-95 transition text-purple-700"
+            className="flex flex-col items-center justify-center space-y-0.5 active:scale-90 transition-transform text-[#7C5CFF] dark:text-[#A78BFA] min-w-[36px]"
           >
-            <span className="material-symbols-outlined text-[18px]">extension</span>
-            <span className="text-[10px] font-semibold leading-none">Plugins</span>
+            <span className="material-symbols-outlined text-[19px]">extension</span>
+            <span className="text-[10px] font-bold leading-none">Plugins</span>
           </button>
-          <button type="button" className="flex flex-col items-center space-y-0.5 active:scale-95 transition">
-            <span className="material-symbols-outlined text-[18px]">add</span>
-            <span className="text-[10px] font-medium leading-none">Add</span>
+          <button 
+            type="button" 
+            onClick={() => setLeftTab('add')}
+            className="flex flex-col items-center justify-center space-y-0.5 active:scale-90 transition-transform hover:text-[#7C5CFF] min-w-[34px]"
+          >
+            <span className="material-symbols-outlined text-[19px]">add</span>
+            <span className="text-[10px] font-semibold leading-none">Add</span>
           </button>
-          <button type="button" className="flex flex-col items-center space-y-0.5 active:scale-95 transition">
-            <span className="material-symbols-outlined text-[18px]">layers</span>
-            <span className="text-[10px] font-medium leading-none">Layers</span>
+          <button 
+            type="button" 
+            onClick={() => setLeftTab('layers')}
+            className="flex flex-col items-center justify-center space-y-0.5 active:scale-90 transition-transform hover:text-[#7C5CFF] min-w-[34px]"
+          >
+            <span className="material-symbols-outlined text-[19px]">layers</span>
+            <span className="text-[10px] font-semibold leading-none">Layers</span>
           </button>
-          <button type="button" className="flex flex-col items-center space-y-0.5 active:scale-95 transition">
-            <span className="material-symbols-outlined text-[18px]">palette</span>
-            <span className="text-[10px] font-medium leading-none">Style</span>
+          <button 
+            type="button" 
+            className="flex flex-col items-center justify-center space-y-0.5 active:scale-90 transition-transform hover:text-[#7C5CFF] min-w-[34px]"
+          >
+            <span className="material-symbols-outlined text-[19px]">palette</span>
+            <span className="text-[10px] font-semibold leading-none">Style</span>
           </button>
-          <button type="button" className="flex flex-col items-center space-y-0.5 active:scale-95 transition">
-            <span className="material-symbols-outlined text-[18px]">visibility</span>
-            <span className="text-[10px] font-medium leading-none">Preview</span>
+          <button 
+            type="button" 
+            className="flex flex-col items-center justify-center space-y-0.5 active:scale-90 transition-transform hover:text-[#7C5CFF] min-w-[34px]"
+          >
+            <span className="material-symbols-outlined text-[19px]">visibility</span>
+            <span className="text-[10px] font-semibold leading-none">Preview</span>
           </button>
         </div>
         <button
           type="button"
           onClick={() => setIsReviewDialogOpen(true)}
-          className="bg-[#0b76ff] hover:bg-[#0069e8] text-white text-[12px] font-semibold px-4 py-2 rounded-xl shadow-sm tracking-tight active:scale-95 transition ml-2 flex items-center gap-1"
+          className="bg-gradient-to-r from-[#7C5CFF] to-[#FF8FB8] hover:opacity-95 text-white text-[12px] font-bold px-4 py-2.5 rounded-full shadow-md shadow-[#7C5CFF]/30 tracking-tight active:scale-95 transition-all ml-2 flex items-center gap-1.5 shrink-0"
         >
           <span>Submit</span>
           {project.status === 'in_review' && <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />}

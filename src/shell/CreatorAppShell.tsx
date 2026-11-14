@@ -96,31 +96,37 @@ export const CreatorAppShell: React.FC = () => {
         </div>
 
         {/* ================= MOBILE SHELL NAVIGATION ================= */}
-        <MobileTopBar
-          onNewDesign={() => setIsNewDesignOpen(true)}
-          onThemeToggle={toggleTheme}
-          theme={theme}
-        />
+        {!activeStudioProject && (
+          <MobileTopBar
+            onNewDesign={() => setIsNewDesignOpen(true)}
+            onThemeToggle={toggleTheme}
+            theme={theme}
+          />
+        )}
 
         {/* ================= DESKTOP SHELL NAVIGATION ================= */}
-        <DesktopSidebar
-          activeRoute={activeRoute}
-          onRouteChange={handleRouteChange}
-          onThemeToggle={toggleTheme}
-          theme={theme}
-        />
+        {!activeStudioProject && (
+          <>
+            <DesktopSidebar
+              activeRoute={activeRoute}
+              onRouteChange={handleRouteChange}
+              onThemeToggle={toggleTheme}
+              theme={theme}
+            />
 
-        <DesktopTopBar
-          onNewDesign={() => setIsNewDesignOpen(true)}
-          searchQuery={searchQuery}
-          onSearchChange={setSearchQuery}
-        />
+            <DesktopTopBar
+              onNewDesign={() => setIsNewDesignOpen(true)}
+              searchQuery={searchQuery}
+              onSearchChange={setSearchQuery}
+            />
+          </>
+        )}
 
         {/* ================= MAIN CONTENT VIEWPORT ================= */}
-        <div className="md:pl-[72px]">
-          <main className="w-full pt-20 md:pt-24 pb-36 md:pb-12 px-4 md:px-10 min-h-screen">
+        <div className={activeStudioProject ? "" : "md:pl-[72px]"}>
+          <main className={activeStudioProject ? "w-full h-screen overflow-hidden p-0" : "w-full pt-20 md:pt-24 pb-36 md:pb-12 px-4 md:px-10 min-h-screen"}>
             {activeStudioProject ? (
-              <div className="fixed inset-0 z-50 bg-[#f4f5f7]">
+              <div className="fixed inset-0 z-50 bg-[#f4f5f7] dark:bg-[#090b14]">
                 <WishEditor
                   project={activeStudioProject}
                   onBack={() => setActiveStudioProject(null)}
@@ -168,11 +174,13 @@ export const CreatorAppShell: React.FC = () => {
           </main>
         </div>
 
-        {/* Mobile Bottom Tab Bar (5 tabs shown in design) */}
-        <MobileBottomTabBar
-          activeRoute={activeRoute}
-          onRouteChange={handleRouteChange}
-        />
+        {/* Mobile Bottom Tab Bar (5 tabs shown in design - ONLY visible in Shell, NEVER inside canvas) */}
+        {!activeStudioProject && (
+          <MobileBottomTabBar
+            activeRoute={activeRoute}
+            onRouteChange={handleRouteChange}
+          />
+        )}
 
         {/* New Wish Design Modal (Exact Stitch Design) */}
         <NewDesignModal
