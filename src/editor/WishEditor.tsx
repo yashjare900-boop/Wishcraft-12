@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { CreatorProject, StoryPiece } from '../types/schema';
 import { useEditorHistory } from './useEditorHistory';
 import { useAutosave } from './useAutosave';
-import { WishCanvas } from './WishCanvas';
+import { WishCanvas, THEME_STYLES } from './WishCanvas';
 import { SubmitForReviewDialog } from '../components/SubmitForReviewDialog';
 import { PluginsSheet } from './PluginsSheet';
 
@@ -54,6 +54,18 @@ export const WishEditor: React.FC<WishEditorProps> = ({
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
+
+  const activeThemeKey = project.designData?.theme || 'sapphire-vault';
+  const handleSelectTheme = (themeKey: string) => {
+    setProject((prev) => ({
+      ...prev,
+      designData: {
+        ...prev.designData,
+        theme: themeKey,
+      },
+      updatedAt: new Date().toISOString(),
+    }));
+  };
 
   const pages = project.designData.pages || [];
   const currentPage = pages[currentPageIndex] || {
@@ -348,16 +360,16 @@ export const WishEditor: React.FC<WishEditorProps> = ({
       {/* ========================================================= */}
       <main className="flex-1 flex overflow-hidden relative">
         {/* DESKTOP LEFT SIDEBAR (300px) */}
-        <aside className="hidden lg:flex w-[300px] bg-white/80 dark:bg-[#10101A]/80 backdrop-blur-xl border-r border-black/[0.08] dark:border-white/10 flex-col shrink-0 z-20 transition-colors">
+        <aside className="hidden lg:flex w-[300px] bg-white/95 dark:bg-[#10121D]/95 backdrop-blur-2xl border-r border-black/[0.08] dark:border-white/10 flex-col shrink-0 z-20 transition-colors">
           {/* Tabs: Layers / Add / Assets */}
-          <div className="flex items-center border-b border-[#e5e7eb] px-4 pt-2.5">
+          <div className="flex items-center border-b border-black/[0.08] dark:border-white/10 px-4 pt-2.5">
             <button
               type="button"
               onClick={() => setLeftTab('layers')}
-              className={`px-3 py-2 font-medium transition ${
+              className={`px-3 py-2 font-bold text-xs transition-all active:scale-95 ${
                 leftTab === 'layers'
-                  ? 'font-semibold text-slate-900 border-b-2 border-slate-900'
-                  : 'text-slate-500 hover:text-slate-800'
+                  ? 'text-[#7C5CFF] dark:text-[#A78BFA] border-b-2 border-[#7C5CFF]'
+                  : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
               }`}
             >
               Layers
@@ -365,10 +377,10 @@ export const WishEditor: React.FC<WishEditorProps> = ({
             <button
               type="button"
               onClick={() => setLeftTab('add')}
-              className={`px-3 py-2 font-medium transition ${
+              className={`px-3 py-2 font-bold text-xs transition-all active:scale-95 ${
                 leftTab === 'add'
-                  ? 'font-semibold text-slate-900 border-b-2 border-slate-900'
-                  : 'text-slate-500 hover:text-slate-800'
+                  ? 'text-[#7C5CFF] dark:text-[#A78BFA] border-b-2 border-[#7C5CFF]'
+                  : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
               }`}
             >
               Add
@@ -376,7 +388,7 @@ export const WishEditor: React.FC<WishEditorProps> = ({
             <button
               type="button"
               onClick={() => setIsPluginsSheetOpen(true)}
-              className="px-3 py-2 font-medium text-purple-700 hover:text-purple-900 flex items-center gap-1 transition"
+              className="px-3 py-2 font-bold text-xs text-[#7C5CFF] dark:text-[#A78BFA] hover:opacity-80 flex items-center gap-1 transition active:scale-95"
             >
               <span className="material-symbols-outlined text-[15px]">extension</span>
               <span>Plugins</span>
@@ -384,10 +396,10 @@ export const WishEditor: React.FC<WishEditorProps> = ({
             <button
               type="button"
               onClick={() => setLeftTab('assets')}
-              className={`px-3 py-2 font-medium transition ${
+              className={`px-3 py-2 font-bold text-xs transition-all active:scale-95 ${
                 leftTab === 'assets'
-                  ? 'font-semibold text-slate-900 border-b-2 border-slate-900'
-                  : 'text-slate-500 hover:text-slate-800'
+                  ? 'text-[#7C5CFF] dark:text-[#A78BFA] border-b-2 border-[#7C5CFF]'
+                  : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
               }`}
             >
               Assets
@@ -396,14 +408,14 @@ export const WishEditor: React.FC<WishEditorProps> = ({
 
           {/* Pieces / Pages switcher */}
           <div className="px-4 pt-3 pb-2">
-            <div className="grid grid-cols-2 bg-slate-100 p-0.5 rounded-lg text-center font-medium">
+            <div className="grid grid-cols-2 bg-black/5 dark:bg-white/10 p-1 rounded-xl text-center font-medium border border-black/5 dark:border-white/10">
               <button
                 type="button"
                 onClick={() => setSubTab('pieces')}
-                className={`py-1 rounded-md transition ${
+                className={`py-1.5 rounded-lg text-xs transition-all active:scale-95 ${
                   subTab === 'pieces'
-                    ? 'bg-white text-slate-900 shadow-sm font-semibold'
-                    : 'text-slate-500 hover:text-slate-900'
+                    ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-sm font-bold'
+                    : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white font-medium'
                 }`}
               >
                 Pieces
@@ -411,10 +423,10 @@ export const WishEditor: React.FC<WishEditorProps> = ({
               <button
                 type="button"
                 onClick={() => setSubTab('pages')}
-                className={`py-1 rounded-md transition ${
+                className={`py-1.5 rounded-lg text-xs transition-all active:scale-95 ${
                   subTab === 'pages'
-                    ? 'bg-white text-slate-900 shadow-sm font-semibold'
-                    : 'text-slate-500 hover:text-slate-900'
+                    ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white shadow-sm font-bold'
+                    : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white font-medium'
                 }`}
               >
                 Pages ({pages.length})
@@ -425,28 +437,28 @@ export const WishEditor: React.FC<WishEditorProps> = ({
           {/* Search Box */}
           <div className="px-4 py-2">
             <div className="relative">
-              <span className="material-symbols-outlined absolute left-3 top-2.5 text-slate-400 text-[16px]">
+              <span className="material-symbols-outlined absolute left-3 top-2.5 text-zinc-400 text-[16px]">
                 search
               </span>
               <input
                 type="text"
-                placeholder="Search pieces"
-                className="w-full bg-slate-100/80 border-0 rounded-lg pl-9 pr-3 py-1.5 text-xs placeholder:text-slate-400 focus:bg-white focus:ring-1 focus:ring-slate-300"
+                placeholder="Search pieces..."
+                className="w-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-xl pl-9 pr-3 py-2 text-xs text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none focus:ring-1 focus:ring-[#7C5CFF] transition"
               />
             </div>
           </div>
 
           {/* Filter Categories Chips */}
-          <div className="px-4 py-1.5 overflow-x-auto no-scrollbar flex items-center space-x-1.5 shrink-0 border-b border-[#e5e7eb]/60">
+          <div className="px-4 py-2 overflow-x-auto no-scrollbar flex items-center space-x-1.5 shrink-0 border-b border-black/[0.08] dark:border-white/10">
             {['All', 'Words', 'Photos', 'Layout', 'Music', 'Cards', 'Vault', 'Reveal'].map((cat) => (
               <button
                 key={cat}
                 type="button"
                 onClick={() => setActiveCategory(cat)}
-                className={`px-3 py-1 rounded-full font-medium shrink-0 text-[11px] transition ${
+                className={`px-3 py-1 rounded-full font-semibold shrink-0 text-[11px] transition-all active:scale-95 ${
                   activeCategory === cat
-                    ? 'bg-black text-white'
-                    : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                    ? 'bg-gradient-to-r from-[#7C5CFF] to-[#FF8FB8] text-white shadow-sm shadow-[#7C5CFF]/30 font-bold'
+                    : 'bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white border border-black/5 dark:border-white/5'
                 }`}
               >
                 {cat}
@@ -455,51 +467,55 @@ export const WishEditor: React.FC<WishEditorProps> = ({
           </div>
 
           {/* Component Pieces List / Registry */}
-          <div className="flex-1 overflow-y-auto p-4 space-y-2">
-            <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-2">
-              Page Elements
+          <div className="flex-1 overflow-y-auto no-scrollbar p-4 space-y-2.5">
+            <div className="text-[11px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-2">
+              Page Elements ({currentPage.pieces.length})
             </div>
             {currentPage.pieces.map((piece) => (
               <div
                 key={piece.id}
                 onClick={() => setSelectedPieceId(piece.id)}
-                className={`p-2.5 rounded-xl border flex items-center justify-between cursor-pointer transition ${
+                className={`p-3 rounded-2xl border flex items-center justify-between cursor-pointer transition-all duration-150 ${
                   selectedPieceId === piece.id
-                    ? 'border-blue-500 bg-blue-50/30 ring-1 ring-blue-500'
-                    : 'border-slate-200 hover:border-slate-300 bg-white'
+                    ? 'border-[#7C5CFF] bg-[#7C5CFF]/15 text-zinc-900 dark:text-white ring-1 ring-[#7C5CFF]/50 shadow-sm'
+                    : 'border-black/5 dark:border-white/10 hover:border-black/20 dark:hover:border-white/20 bg-black/[0.02] dark:bg-white/[0.03] text-zinc-700 dark:text-zinc-200'
                 }`}
               >
-                <div className="flex items-center gap-2.5">
-                  <span className="material-symbols-outlined text-[18px] text-slate-500">
-                    {piece.type === 'heading' || piece.type === 'letter' ? 'text_fields' : 'extension'}
-                  </span>
-                  <div>
-                    <p className="font-semibold text-slate-900 capitalize text-xs">{piece.type}</p>
-                    <p className="text-[10px] text-slate-400 line-clamp-1">
-                      {piece.props?.title || piece.props?.body || piece.id}
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-xl bg-black/5 dark:bg-white/10 flex items-center justify-center text-[#7C5CFF] dark:text-[#A78BFA] shrink-0">
+                    <span className="material-symbols-outlined text-[18px]">
+                      {piece.type === 'heading' || piece.type === 'letter' ? 'text_fields' : piece.type === 'vault_lock' ? 'lock' : piece.type === 'music_player' ? 'music_note' : 'extension'}
+                    </span>
+                  </div>
+                  <div className="min-w-0">
+                    <p className="font-bold text-xs text-zinc-900 dark:text-white capitalize truncate">{piece.type.replace('_', ' ')}</p>
+                    <p className="text-[11px] text-zinc-500 dark:text-zinc-400 line-clamp-1 truncate">
+                      {piece.props?.title || piece.props?.body || piece.content?.text || piece.content?.body || piece.id}
                     </p>
                   </div>
                 </div>
-                <span className="material-symbols-outlined text-[14px] text-slate-400">drag_handle</span>
+                <span className="material-symbols-outlined text-[16px] text-zinc-400 shrink-0">drag_handle</span>
               </div>
             ))}
           </div>
         </aside>
 
         {/* CENTER STAGE: Phone Frame Canvas */}
-        <section className={`flex-1 flex flex-col items-center justify-center relative overflow-hidden bg-[#f4f5f7] dark:bg-[#090b14] transition-colors ${isMobileScreen ? 'p-0 w-full h-full' : 'p-4 sm:p-8'}`}>
+        <section className={`flex-1 flex flex-col items-center justify-center relative overflow-hidden bg-[#090b14] transition-colors ${isMobileScreen ? 'p-0 w-full h-full' : 'p-4 sm:p-6 pb-20'}`}>
           {/* Wish Canvas Component */}
           <WishCanvas
             page={currentPage}
+            theme={activeThemeKey}
             selectedPieceId={selectedPieceId}
             onSelectPiece={setSelectedPieceId}
             onDuplicatePiece={handleDuplicatePiece}
             onDeletePiece={handleDeletePiece}
+            onAddPiece={handleAddPieceToPage}
             isMobileFullscreen={isMobileScreen}
           />
 
-          {/* Floating Zoom / Pan Canvas Controller */}
-          <div className="hidden sm:flex absolute bottom-5 items-center liquid-glass shadow-xl border border-white/50 dark:border-white/10 rounded-full p-1 space-x-1 z-30">
+          {/* Floating Zoom / Pan Canvas Controller (Safe distance at bottom center) */}
+          <div className="hidden sm:flex absolute bottom-4 items-center liquid-glass shadow-2xl border border-white/20 dark:border-white/10 rounded-full p-1 space-x-1 z-30">
             <button
               type="button"
               className="w-7 h-7 flex items-center justify-center rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-sm active:scale-95 transition"
@@ -527,17 +543,17 @@ export const WishEditor: React.FC<WishEditorProps> = ({
         </section>
 
         {/* DESKTOP RIGHT INSPECTOR PANEL (320px) */}
-        <aside className="hidden xl:flex w-[320px] bg-white/80 dark:bg-[#10101A]/80 backdrop-blur-xl border-l border-black/[0.08] dark:border-white/10 flex-col shrink-0 overflow-y-auto no-scrollbar z-20 transition-colors">
-          <div className="flex items-center border-b border-[#e5e7eb] px-5 pt-2.5 shrink-0">
+        <aside className="hidden xl:flex w-[320px] bg-white/95 dark:bg-[#10121D]/95 backdrop-blur-2xl border-l border-black/[0.08] dark:border-white/10 flex-col shrink-0 overflow-y-auto no-scrollbar z-20 transition-colors">
+          <div className="flex items-center border-b border-black/[0.08] dark:border-white/10 px-5 pt-2.5 shrink-0">
             <button
               type="button"
-              className="px-3 py-2 font-semibold text-slate-900 border-b-2 border-slate-900"
+              className="px-3 py-2 font-bold text-xs text-[#7C5CFF] dark:text-[#A78BFA] border-b-2 border-[#7C5CFF]"
             >
-              Edit
+              Edit & Style
             </button>
             <button
               type="button"
-              className="px-3 py-2 text-slate-500 hover:text-slate-800 font-medium"
+              className="px-3 py-2 text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white font-medium text-xs transition"
             >
               Interactions
             </button>
@@ -545,63 +561,62 @@ export const WishEditor: React.FC<WishEditorProps> = ({
 
           <div className="p-5 space-y-6">
             {/* Page Info */}
-            <div>
-              <h3 className="font-bold text-slate-900 text-sm mb-1">Page</h3>
-              <p className="text-slate-500 text-[11px] leading-relaxed">
-                Themes, colours, fonts and music for your whole page. Tap any part of it to style just that part.
+            <div className="space-y-1">
+              <h3 className="font-bold text-zinc-900 dark:text-white text-sm">Active Keepsake Page</h3>
+              <p className="text-zinc-600 dark:text-zinc-300 text-xs leading-relaxed">
+                Themes, colors, typography, and atmospheric soundscapes for your keepsake.
               </p>
             </div>
 
-            {/* Themes */}
-            <div>
-              <h4 className="font-semibold text-slate-800 text-xs mb-2.5">Themes</h4>
-              <div className="flex flex-wrap gap-2">
-                <button
-                  type="button"
-                  className="flex items-center space-x-2 px-3 py-1.5 rounded-full border border-blue-500 bg-blue-50/20 text-slate-800 font-medium text-[11px] ring-1 ring-blue-500"
-                >
-                  <span className="flex -space-x-1">
-                    <span className="w-3 h-3 rounded-full bg-[#E8D5F5] border border-white" />
-                    <span className="w-3 h-3 rounded-full bg-[#FCD5BE] border border-white" />
-                  </span>
-                  <span>Lavender &amp; peach</span>
-                </button>
-                <button
-                  type="button"
-                  className="flex items-center space-x-2 px-3 py-1.5 rounded-full border border-slate-200 hover:border-slate-300 text-slate-700 text-[11px]"
-                >
-                  <span className="flex -space-x-1">
-                    <span className="w-3 h-3 rounded-full bg-[#D1F2D9] border border-white" />
-                    <span className="w-3 h-3 rounded-full bg-[#FFF0B3] border border-white" />
-                  </span>
-                  <span>Mint &amp; butter</span>
-                </button>
-                <button
-                  type="button"
-                  className="flex items-center space-x-2 px-3 py-1.5 rounded-full border border-slate-200 hover:border-slate-300 text-slate-700 text-[11px]"
-                >
-                  <span className="flex -space-x-1">
-                    <span className="w-3 h-3 rounded-full bg-[#FCE2DB] border border-white" />
-                    <span className="w-3 h-3 rounded-full bg-[#D2ECF9] border border-white" />
-                  </span>
-                  <span>Blush &amp; sky</span>
-                </button>
+            {/* Themes Selection Palette */}
+            <div className="space-y-3">
+              <div className="flex items-center justify-between">
+                <h4 className="font-bold text-zinc-900 dark:text-white text-xs">Curated Atmospheric Themes</h4>
+                <span className="text-[10px] font-bold text-[#7C5CFF] dark:text-[#A78BFA] uppercase tracking-wider">6 Palettes</span>
+              </div>
+              <div className="grid grid-cols-1 gap-2">
+                {Object.entries(THEME_STYLES).map(([key, style]) => {
+                  const isActive = activeThemeKey === key;
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      onClick={() => handleSelectTheme(key)}
+                      className={`flex items-center justify-between p-2.5 rounded-xl border text-xs transition-all active:scale-95 ${
+                        isActive
+                          ? 'border-[#7C5CFF] bg-[#7C5CFF]/15 text-zinc-900 dark:text-white ring-1 ring-[#7C5CFF] font-bold shadow-sm'
+                          : 'border-black/10 dark:border-white/10 bg-black/[0.02] dark:bg-white/[0.03] text-zinc-700 dark:text-zinc-300 hover:bg-black/5 dark:hover:bg-white/10 hover:text-zinc-900 dark:hover:text-white'
+                      }`}
+                    >
+                      <div className="flex items-center space-x-2.5">
+                        <span className="flex -space-x-1 shrink-0">
+                          <span className="w-3.5 h-3.5 rounded-full border border-white shadow-xs" style={{ backgroundColor: style.swatch1 }} />
+                          <span className="w-3.5 h-3.5 rounded-full border border-white shadow-xs" style={{ backgroundColor: style.swatch2 }} />
+                        </span>
+                        <span className="font-semibold">{style.name}</span>
+                      </div>
+                      {isActive && (
+                        <span className="material-symbols-outlined text-[16px] text-[#7C5CFF] dark:text-[#A78BFA]">check_circle</span>
+                      )}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
             {/* Selected Element Properties */}
             {selectedPieceId && (
-              <div className="pt-4 border-t border-slate-200 space-y-4">
-                <h4 className="font-semibold text-slate-800 text-xs">Selected Piece</h4>
-                <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-2">
+              <div className="pt-4 border-t border-black/[0.08] dark:border-white/10 space-y-3">
+                <h4 className="font-bold text-zinc-900 dark:text-white text-xs">Selected Piece Properties</h4>
+                <div className="p-3.5 rounded-2xl bg-black/[0.03] dark:bg-white/[0.05] border border-black/10 dark:border-white/10 text-xs space-y-2">
                   <div className="flex justify-between">
-                    <span className="text-slate-500">ID:</span>
-                    <span className="font-mono text-slate-700">{selectedPieceId}</span>
+                    <span className="text-zinc-500 dark:text-zinc-400 font-medium">Element ID:</span>
+                    <span className="font-mono text-zinc-800 dark:text-zinc-200 font-bold">{selectedPieceId}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-500">Type:</span>
-                    <span className="font-semibold text-slate-800">
-                      {currentPage.pieces.find((p) => p.id === selectedPieceId)?.type}
+                    <span className="text-zinc-500 dark:text-zinc-400 font-medium">Type:</span>
+                    <span className="font-bold text-[#7C5CFF] dark:text-[#A78BFA] capitalize">
+                      {currentPage.pieces.find((p) => p.id === selectedPieceId)?.type.replace('_', ' ')}
                     </span>
                   </div>
                 </div>

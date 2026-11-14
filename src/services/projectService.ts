@@ -46,7 +46,32 @@ const INITIAL_PROJECTS: CreatorProject[] = [
       theme: 'sapphire-vault',
       musicTrack: 'Celestial Strings',
       pages: [
-        { id: 'page_1', title: 'Secret Chamber', pieces: [] },
+        {
+          id: 'page_1',
+          title: 'Secret Chamber',
+          pieces: [
+            {
+              id: 'rev_h1',
+              type: 'heading',
+              props: { title: "Rhea's Starlight Reverie" }
+            },
+            {
+              id: 'rev_let1',
+              type: 'letter',
+              props: { body: "Under a sky of endless stars, every moment with you feels written in the cosmos. Happy 25th birthday, my forever star." }
+            },
+            {
+              id: 'rev_vault1',
+              type: 'vault_lock',
+              props: { code: '1124', hint: 'The day we first met' }
+            },
+            {
+              id: 'rev_music1',
+              type: 'music_player',
+              props: { songTitle: 'Celestial Strings', artist: 'WishCraft Acoustic' }
+            }
+          ]
+        },
         { id: 'page_2', title: 'Our Timeline', pieces: [] }
       ]
     }
@@ -69,7 +94,27 @@ const INITIAL_PROJECTS: CreatorProject[] = [
     designData: {
       theme: 'obsidian-vault',
       pages: [
-        { id: 'page_1', title: 'Unfolding Heart', pieces: [] }
+        {
+          id: 'page_1',
+          title: 'Unfolding Heart',
+          pieces: [
+            {
+              id: 'obs_h1',
+              type: 'heading',
+              props: { title: 'Obsidian Velvet Keepsake' }
+            },
+            {
+              id: 'obs_let1',
+              type: 'letter',
+              props: { body: 'In the quiet spaces between words, love builds its most enduring monuments.' }
+            },
+            {
+              id: 'obs_scratch1',
+              type: 'scratch_card',
+              props: { secretMessage: 'Dinner under the Parisian lights at 8 PM.' }
+            }
+          ]
+        }
       ]
     }
   }
