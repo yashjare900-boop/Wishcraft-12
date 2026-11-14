@@ -21,11 +21,12 @@ import {
   EmptyState,
 } from '../../ui';
 import { CreatorStudioApp } from '../components/CreatorStudioApp';
+import { CreatorAppShell } from '../shell/CreatorAppShell';
 
 export const DesignSystemPreview: React.FC = () => {
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
   const [viewportMode, setViewportMode] = useState<'desktop' | 'mobile'>('desktop');
-  const [activeTab, setActiveTab] = useState('studio');
+  const [activeTab, setActiveTab] = useState('shell');
   const [filterActive, setFilterActive] = useState('all');
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -144,6 +145,7 @@ export const DesignSystemPreview: React.FC = () => {
           <Tabs
             variant="segmented"
             tabs={[
+              { id: 'shell', label: '📱 Creator App Shell', badge: 'Shell' },
               { id: 'studio', label: '🚀 Creator Studio (Phase 1)', badge: 'Live' },
               { id: 'components', label: 'All UI Components', badge: 14 },
               { id: 'tokens', label: 'Design Tokens & Styles' },
@@ -154,7 +156,16 @@ export const DesignSystemPreview: React.FC = () => {
           />
         </div>
 
-        {/* ================= SECTION 0: LIVE CREATOR STUDIO APP (PHASE 1) ================= */}
+        {/* ================= SECTION 0A: CREATOR APP SHELL (STITCH SPEC) ================= */}
+        {activeTab === 'shell' && (
+          <div className="space-y-6">
+            <div className="rounded-3xl overflow-hidden border border-outline-variant/30 shadow-2xl bg-surface">
+              <CreatorAppShell />
+            </div>
+          </div>
+        )}
+
+        {/* ================= SECTION 0B: LIVE CREATOR STUDIO APP (PHASE 1) ================= */}
         {activeTab === 'studio' && (
           <div className="space-y-6">
             <div className="rounded-3xl overflow-hidden border border-outline-variant/30 shadow-2xl bg-surface">
