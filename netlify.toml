@@ -7,6 +7,10 @@
   to = "/.netlify/functions/:splat"
   status = 200
 
+[[redirects]]
+  from = "/design-system"
+  to = "/dist/design-system.html"
+  status = 200
 
 [[redirects]]
   from = "/creator"

@@ -4298,12 +4298,12 @@
         <p>Answer a few quick questions about the recipient, occasion, and tone. The AI writes a full interactive page for you, which you can then refine with chat instructions or download directly.</p>
         <div class="hub-cta" id="hubAiCtaText" style="color: var(--gold-dim); opacity: 0.85;">Under Development — Coming Soon ⏳</div>
       </div>
-      <div class="hub-card manual locked" id="hubManualCard" style="cursor: not-allowed; position: relative;">
-        <div class="lock-badge" style="display:flex; border-color:rgba(212,175,106,0.6); background:rgba(20,16,10,0.9); color:var(--gold);">🚧 Coming Soon</div>
-        <div class="hub-ic-wrap" style="opacity: 0.65;"><div class="hub-ic">🧩</div></div>
-        <h3 style="color: var(--cream-dim);">Start from Scratch</h3>
-        <p>Open the manual builder with drag-and-drop starter blocks, glass panels, and layout canvas. Currently under active development.</p>
-        <div class="hub-cta" style="color: var(--gold-dim); opacity: 0.85;">Under Development — Coming Soon ⏳</div>
+      <div class="hub-card manual" id="hubManualCard" style="cursor: pointer; position: relative;">
+        <div class="lock-badge" id="manualLockBadge" style="display:flex; border-color:rgba(212,175,106,0.6); background:rgba(20,16,10,0.9); color:var(--gold);">👑 Studio Pro</div>
+        <div class="hub-ic-wrap" style="opacity: 1;"><div class="hub-ic">🧩</div></div>
+        <h3 style="color: var(--cream);">Start from Scratch</h3>
+        <p>Open the manual builder with drag-and-drop starter blocks, glass panels, and layout canvas. Craft fully bespoke keepsakes from zero.</p>
+        <div class="hub-cta" id="hubManualCtaText" style="color: var(--gold); font-weight: 600;">Launch Studio Pro →</div>
       </div>
     </div>
   </div>
@@ -6509,16 +6509,43 @@ we are always connected by the heart.">
     document.body.style.overflow = "auto";
   });
 
-  // ---------- AI Kickstart Admin Access Gate ----------
-  window.ADMIN_EMAILS = ["yashjare12@gmail.com", "yashjare081@gmail.com"];
+  // ---------- AI Kickstart & Studio Admin Access Gate ----------
+  window.ADMIN_EMAILS = ["yashjare12@gmail.com", "yashjare081@gmail.com", "yashjare900@gmail.com", "wishcraft12@gmail.com"];
   window.currentUserEmail = null;
+
+  window.isAdminAccount = function() {
+    try {
+      if (typeof localStorage !== 'undefined' && localStorage.getItem('wishcraft_simulate_free') === 'true') {
+        return false;
+      }
+      if (window.simulateFreeTier === true) return false;
+
+      const adminEmails = [
+        "yashjare12@gmail.com",
+        "yashjare081@gmail.com",
+        "yashjare900@gmail.com",
+        "wishcraft12@gmail.com"
+      ];
+
+      const user = (typeof auth !== 'undefined' && auth && auth.currentUser) 
+        || window.currentUser 
+        || (typeof firebase !== 'undefined' && firebase.auth && firebase.auth().currentUser);
+      
+      let email = (user && user.email) ? user.email.toLowerCase().trim() : '';
+      if (!email && window.currentUserEmail) email = String(window.currentUserEmail).toLowerCase().trim();
+      if (!email && typeof localStorage !== 'undefined') {
+        email = (localStorage.getItem('wishcraft_user_email') || '').toLowerCase().trim();
+      }
+
+      return Boolean(email && adminEmails.includes(email));
+    } catch(e) {
+      return false;
+    }
+  };
 
   function isAiDevModeEnabled() {
     // Strictly restricted to verified Admin accounts only
-    if (window.currentUserEmail && window.ADMIN_EMAILS && Array.isArray(window.ADMIN_EMAILS)) {
-      if (window.ADMIN_EMAILS.includes(window.currentUserEmail)) return true;
-    }
-    return false;
+    return (typeof window.isAdminAccount === 'function') ? window.isAdminAccount() : false;
   }
 
   function updateAiDevUIState() {
@@ -6560,6 +6587,29 @@ we are always connected by the heart.">
         aiCta.style.opacity = '0.85';
       }
     }
+
+    // Manual "Start from Scratch" Studio Pro Card
+    const manualCard = document.getElementById('hubManualCard');
+    const manualBadge = document.getElementById('manualLockBadge');
+    const manualCta = document.getElementById('hubManualCtaText');
+    if (manualCard) {
+      manualCard.classList.remove('locked');
+      manualCard.style.cursor = 'pointer';
+      if (manualBadge) {
+        manualBadge.style.display = 'flex';
+        manualBadge.style.borderColor = isDev ? 'rgba(212,175,106,0.6)' : 'rgba(139,108,255,0.6)';
+        manualBadge.style.background = isDev ? 'rgba(20,16,10,0.95)' : 'rgba(20,16,30,0.95)';
+        manualBadge.style.color = isDev ? 'var(--gold)' : '#c084fc';
+        manualBadge.innerHTML = isDev 
+          ? '👑 Studio Pro Unlocked' 
+          : '✦ Studio Pro';
+      }
+      if (manualCta) {
+        manualCta.textContent = 'Launch Studio Pro →';
+        manualCta.style.color = 'var(--gold)';
+        manualCta.style.opacity = '1';
+      }
+    }
   }
 
   // Initial check
@@ -6572,10 +6622,12 @@ we are always connected by the heart.">
   const aiStepIndicator = document.getElementById('aiStepIndicator');
 
   document.getElementById('hubManualCard').addEventListener('click', () => {
-    window.appModal({
-      title: "Under Development",
-      msg: "The Pro Canvas Editor is currently under active development and fine-tuning.\n\nPlease choose 'Using Template' to craft your wishes today!"
-    });
+    // Launch WishCraft Creator Studio Design System (Google Stitch Architecture)
+    if (window.location.protocol === 'file:') {
+      window.location.href = './dist/design-system.html';
+    } else {
+      window.location.href = '/design-system';
+    }
   });
 
   aiCard.addEventListener('click', () => {
@@ -8332,11 +8384,10 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
       if (window.simulateFreeTier === true) return false;
 
       // 1. Admin Check
+      if (typeof window.isAdminAccount === 'function' && window.isAdminAccount()) return true;
       const user = window.currentUser || (typeof firebase !== 'undefined' && firebase.auth && firebase.auth().currentUser);
       const email = (user && user.email) ? user.email.toLowerCase() : (window.currentUserEmail || '').toLowerCase();
-      const adminEmails = (typeof ADMIN_EMAILS !== 'undefined' && Array.isArray(ADMIN_EMAILS))
-        ? ADMIN_EMAILS.map(e => e.toLowerCase())
-        : ['yashjare12@gmail.com', 'yashjare081@gmail.com', 'wishcraft12@gmail.com'];
+      const adminEmails = ['yashjare12@gmail.com', 'yashjare081@gmail.com', 'yashjare900@gmail.com', 'wishcraft12@gmail.com'];
       if (email && adminEmails.includes(email)) return true;
 
       // 2. User Membership Tier Check
@@ -10726,6 +10777,11 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
 
   window.isUserSubscribed = function(tmplId) {
     try {
+      // 0. ADMIN UNCONDITIONAL OVERRIDE: Admins always have 100% unlocked access to Studio!
+      if (typeof window.isAdminAccount === 'function' && window.isAdminAccount()) {
+        return true;
+      }
+
       const targetId = tmplId || window.currentActiveTmplId || 'velvet-glass';
 
       // 0. If actively pending verification, NEVER consider unlocked!
@@ -10785,6 +10841,36 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
       console.warn("Subscription check warning:", e);
     }
     return false;
+  };
+
+  // 👑 Master Admin Studio Unlocker
+  window.unlockStudioForAdmin = function() {
+    try {
+      const allTemplates = ['all_templates', 'studio_all_access', 'royal-velvet', 'obsidian-vault', 'sapphire-vault', 'golden-truce', 'velvet-glass'];
+      localStorage.setItem('wishcraft_unlocked_templates', JSON.stringify(allTemplates));
+      localStorage.setItem('wishcraft_user_tier', 'Studio');
+      localStorage.removeItem('wishcraft_simulate_free');
+      window.simulateFreeTier = false;
+      window.currentUserTier = 'Studio';
+
+      const lockedBanner = document.getElementById('tmplLockedBanner');
+      if (lockedBanner) lockedBanner.style.display = 'none';
+
+      const groups = document.querySelectorAll('#tmplCustomizerView .tmpl-sec-group');
+      groups.forEach(g => g.classList.remove('tmpl-locked-inputs'));
+
+      if (typeof window.refreshTemplateGatingState === 'function') window.refreshTemplateGatingState();
+      if (typeof window.updateGalleryCardBadges === 'function') window.updateGalleryCardBadges();
+      if (typeof window.updateUserPlanAndOwnershipUI === 'function') window.updateUserPlanAndOwnershipUI();
+      if (typeof window.syncWatermarkTogglesToTier === 'function') window.syncWatermarkTogglesToTier();
+      if (typeof window.syncSlugGatingUI === 'function') window.syncSlugGatingUI();
+
+      console.log('👑 WishCraft Studio is 100% UNLOCKED for Admin!');
+      return true;
+    } catch(err) {
+      console.warn('Error in unlockStudioForAdmin:', err);
+      return false;
+    }
   };
 
   // Reset all account passes in localStorage and Firestore for clean testing
@@ -10884,9 +10970,10 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
       localStorage.removeItem('wishcraft_simulate_free');
       window.simulateFreeTier = false;
       const currentEmail = (window.currentUser && window.currentUser.email) ? window.currentUser.email.toLowerCase() : '';
-      const ADMIN_EMAILS = ["yashjare12@gmail.com", "yashjare081@gmail.com", "wishcraft12@gmail.com"];
-      if (currentEmail && ADMIN_EMAILS.includes(currentEmail)) {
+      const ADMIN_EMAILS = ["yashjare12@gmail.com", "yashjare081@gmail.com", "yashjare900@gmail.com", "wishcraft12@gmail.com"];
+      if ((currentEmail && ADMIN_EMAILS.includes(currentEmail)) || (typeof window.isAdminAccount === 'function' && window.isAdminAccount())) {
         window.currentUserTier = 'Studio';
+        if (typeof window.unlockStudioForAdmin === 'function') window.unlockStudioForAdmin();
       }
       if (typeof window.refreshTemplateGatingState === 'function') {
         window.refreshTemplateGatingState();
@@ -12934,7 +13021,7 @@ https://wishcraft-12.netlify.app
     appId: "1:117932063613:web:c2c350effa4dc7ca2eea14"
   };
 
-  const ADMIN_EMAILS = ["yashjare12@gmail.com", "yashjare081@gmail.com", "wishcraft12@gmail.com"]; 
+  const ADMIN_EMAILS = ["yashjare12@gmail.com", "yashjare081@gmail.com", "yashjare900@gmail.com", "wishcraft12@gmail.com"]; 
   let auth, db;
   let currentUserTier = "Hobbyist"; 
 
@@ -12965,6 +13052,16 @@ https://wishcraft-12.netlify.app
       { id: 'golden-truce', name: 'The Golden Truce' },
       { id: 'velvet-glass', name: 'Liquid Velvet Masterpiece' }
     ];
+
+    if (typeof window.isAdminAccount === 'function' && window.isAdminAccount()) {
+      return {
+        owned: allTemplates.map(t => t.id),
+        unlockedCount: allTemplates.length,
+        totalCount: allTemplates.length,
+        allTemplates: allTemplates,
+        isAllUnlocked: true
+      };
+    }
 
     let unlocked = [];
     try {
@@ -13023,7 +13120,7 @@ https://wishcraft-12.netlify.app
       const isSimulated = (typeof localStorage !== 'undefined' && localStorage.getItem('wishcraft_simulate_free') === 'true') || window.simulateFreeTier === true;
 
       const currentEmail = (auth && auth.currentUser && auth.currentUser.email) ? auth.currentUser.email.toLowerCase() : ((window.currentUser && window.currentUser.email) ? window.currentUser.email.toLowerCase() : '');
-      const adminList = ["yashjare12@gmail.com", "yashjare081@gmail.com", "wishcraft12@gmail.com"];
+      const adminList = ["yashjare12@gmail.com", "yashjare081@gmail.com", "yashjare900@gmail.com", "wishcraft12@gmail.com"];
       const isAdmin = !isSimulated && currentEmail && adminList.includes(currentEmail);
 
       const rawTier = (currentUserTier || window.currentUserTier || (typeof localStorage !== 'undefined' ? localStorage.getItem('wishcraft_user_tier') : 'Free') || 'Free');
@@ -13410,8 +13507,13 @@ https://wishcraft-12.netlify.app
         if (document.getElementById('userContactView')) document.getElementById('userContactView').style.display = isAdmin ? 'none' : 'block';
 
         if (isAdmin) {
+            currentUserTier = "Studio";
+            window.currentUserTier = "Studio";
             updateTierUI("Studio");
             loadAdminInbox();
+            if (typeof window.unlockStudioForAdmin === 'function') {
+              window.unlockStudioForAdmin();
+            }
         } else {
             loadUserMessages();
         }
@@ -13421,19 +13523,41 @@ https://wishcraft-12.netlify.app
             // Remove global legacy cache to stop cross-account leak
             localStorage.removeItem('wishcraft_purchase_history');
 
-            const userDoc = await getDoc(doc(db, "users", user.uid));
-            if (userDoc.exists()) {
-              const uData = userDoc.data();
-              if (uData.tier) updateTierUI(uData.tier);
-              else updateTierUI(isAdmin ? "Studio" : "Hobbyist");
+            if (isAdmin) {
+              // ADMIN OVERRIDE: Ensure unlocked_templates is always fully populated
+              const allTemplates = ['all_templates', 'studio_all_access', 'royal-velvet', 'obsidian-vault', 'sapphire-vault', 'golden-truce', 'velvet-glass'];
+              localStorage.setItem('wishcraft_unlocked_templates', JSON.stringify(allTemplates));
+              localStorage.setItem('wishcraft_user_tier', 'Studio');
+              updateTierUI("Studio");
+              if (window.refreshTemplateGatingState) window.refreshTemplateGatingState();
+              if (typeof window.updateUserPlanAndOwnershipUI === 'function') window.updateUserPlanAndOwnershipUI();
 
-              // Sync unlocked templates
-              if (Array.isArray(uData.unlocked_templates)) {
-                localStorage.setItem('wishcraft_unlocked_templates', JSON.stringify(uData.unlocked_templates));
-                if (window.refreshTemplateGatingState) window.refreshTemplateGatingState();
+              // Sync to Firestore user doc as well
+              if (db) {
+                try {
+                  await setDoc(doc(db, "users", user.uid), {
+                    tier: 'Studio',
+                    isAdmin: true,
+                    unlocked_templates: allTemplates,
+                    updatedAt: serverTimestamp()
+                  }, { merge: true });
+                } catch(e){}
               }
             } else {
-              updateTierUI(isAdmin ? "Studio" : "Hobbyist");
+              const userDoc = await getDoc(doc(db, "users", user.uid));
+              if (userDoc.exists()) {
+                const uData = userDoc.data();
+                if (uData.tier) updateTierUI(uData.tier);
+                else updateTierUI("Hobbyist");
+
+                // Sync unlocked templates
+                if (Array.isArray(uData.unlocked_templates)) {
+                  localStorage.setItem('wishcraft_unlocked_templates', JSON.stringify(uData.unlocked_templates));
+                  if (window.refreshTemplateGatingState) window.refreshTemplateGatingState();
+                }
+              } else {
+                updateTierUI("Hobbyist");
+              }
             }
             // REAL-TIME FIRESTORE LISTENER: Instantly unlock template across devices on Netlify!
             try {
@@ -13442,7 +13566,16 @@ https://wishcraft-12.netlify.app
                 onSnapshot(doc(db, "users", user.uid), (uSnap) => {
                   if (uSnap.exists()) {
                     const uData = uSnap.data();
-                    if (Array.isArray(uData.unlocked_templates)) {
+                    if (isAdmin) {
+                      const allTemplates = ['all_templates', 'studio_all_access', 'royal-velvet', 'obsidian-vault', 'sapphire-vault', 'golden-truce', 'velvet-glass'];
+                      localStorage.setItem('wishcraft_unlocked_templates', JSON.stringify(allTemplates));
+                      if (typeof window.refreshTemplateGatingState === 'function') {
+                        window.refreshTemplateGatingState();
+                      }
+                      if (typeof window.updateUserPlanAndOwnershipUI === 'function') {
+                        window.updateUserPlanAndOwnershipUI();
+                      }
+                    } else if (Array.isArray(uData.unlocked_templates)) {
                       localStorage.setItem('wishcraft_unlocked_templates', JSON.stringify(uData.unlocked_templates));
                       uData.unlocked_templates.forEach(tId => {
                         if (typeof window.clearTemplatePendingVerification === 'function') {
@@ -15372,6 +15505,12 @@ Anyone who enters this code in Account > Redeem will permanently unlock this tem
                 <div style="display:flex; gap:8px; flex-wrap:wrap;">
                     <button type="button" class="dash-btn" id="adminDegradeToFreeBtn" style="padding:7px 14px; font-size:11.5px; background:rgba(255,255,255,0.04); border-color:rgba(255,100,100,0.35); color:#ff8888;" onclick="window.resetTestingAccount()">
                       🔒 Degrade to Free / Hobbyist
+                    </button>
+                    <button type="button" class="dash-btn" id="adminUnlockStudioInstantBtn" style="padding:7px 16px; font-size:11.5px; font-weight:700; background:linear-gradient(135deg, rgba(212,175,106,0.25) 0%, rgba(212,175,106,0.08) 100%); border-color:var(--gold); color:var(--gold); box-shadow:0 0 15px rgba(212,175,106,0.2);" onclick="window.unlockStudioForAdmin(); if(window.appModal) window.appModal({title:'👑 Studio Unlocked', msg:'All flagship templates and Studio features have been 100% unlocked for your Admin account!'});">
+                      ✦ Unlock Studio for Admin (100%)
+                    </button>
+                    <button type="button" class="dash-btn" id="adminOpenStudioDirectBtn" style="padding:7px 14px; font-size:11.5px; background:rgba(255,255,255,0.06); border-color:rgba(212,175,106,0.4); color:var(--gold);" onclick="if(window.openTemplateStudio) window.openTemplateStudio('royal-velvet', false);">
+                      ✏️ Open Template Studio
                     </button>
                     <button type="button" class="dash-btn" id="adminRestoreAdminBtn" style="padding:7px 14px; font-size:11.5px; background:rgba(212,175,106,0.1); border-color:var(--gold); color:var(--gold);" onclick="window.restoreAdminAccount()">
                       👑 Restore Admin / Studio Access

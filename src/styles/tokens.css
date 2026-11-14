@@ -1,0 +1,200 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Surface & Neutral Hierarchy (Light Canvas Base) */
+  --surface: #FAFAFB;
+  --surface-dim: #DAD9E3;
+  --surface-bright: #FBF8FF;
+  --surface-container-lowest: #FFFFFF;
+  --surface-container-low: #F4F2FD;
+  --surface-container: #EEEDF7;
+  --surface-container-high: #E9E7F2;
+  --surface-container-highest: #E3E1EC;
+
+  --on-surface: #1A1B22;
+  --on-surface-variant: #414754;
+  --inverse-surface: #2F3038;
+  --inverse-on-surface: #F1EFFA;
+
+  --outline: #727786;
+  --outline-variant: #C1C6D7;
+  --border-hairline: rgba(13, 14, 21, 0.06);
+
+  /* Primary Electric Blue */
+  --primary: #0058BE;
+  --primary-container: #0070ED;
+  --on-primary: #FFFFFF;
+  --primary-fixed: #D8E2FF;
+  --primary-fixed-dim: #ADC6FF;
+
+  /* Secondary Iris Violet */
+  --secondary: #5E39E0;
+  --secondary-container: #7757FA;
+  --on-secondary: #FFFFFF;
+  --secondary-fixed: #E6DEFF;
+  --secondary-fixed-dim: #CABEFF;
+
+  /* Tertiary Rose Pink */
+  --tertiary: #983B61;
+  --tertiary-container: #B6537A;
+  --on-tertiary: #FFFFFF;
+  --tertiary-fixed: #FFD9E3;
+  --tertiary-fixed-dim: #FFB0CA;
+
+  /* Error */
+  --error: #BA1A1A;
+  --error-container: #FFDAD6;
+
+  /* Obsidian Contrast Tier */
+  --obsidian-surface: #0B0B12;
+  --obsidian-border: rgba(255, 255, 255, 0.12);
+  --obsidian-glow: rgba(124, 92, 255, 0.08);
+
+  /* Signature Gradients */
+  --gradient-editorial: linear-gradient(135deg, #7C5CFF 0%, #FF8FB8 100%);
+  --gradient-obsidian-rim: linear-gradient(135deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.02) 100%);
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-default: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Elevation Shadows */
+  --shadow-level-1: 0 4px 20px -2px rgba(13, 14, 21, 0.03);
+  --shadow-level-2: 0 8px 24px -4px rgba(13, 14, 21, 0.04);
+  --shadow-level-3: 0 12px 32px -6px rgba(13, 14, 21, 0.06);
+  --shadow-level-4: 0 24px 48px -12px rgba(13, 14, 21, 0.08), 0 1px 2px rgba(13, 14, 21, 0.04);
+
+  /* Motion Timing */
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Dark Theme / Obsidian Contrast Tier */
+.dark, [data-theme="dark"] {
+  --surface: #0B0B12;
+  --surface-dim: #07070C;
+  --surface-bright: #14141E;
+  --surface-container-lowest: #10101A;
+  --surface-container-low: #151522;
+  --surface-container: #1C1C2C;
+  --surface-container-high: #242436;
+  --surface-container-highest: #2E2E44;
+
+  --on-surface: #F1EFFA;
+  --on-surface-variant: #C1C6D7;
+  --inverse-surface: #FAFAFB;
+  --inverse-on-surface: #1A1B22;
+
+  --outline: #8E92A2;
+  --outline-variant: #414754;
+  --border-hairline: rgba(255, 255, 255, 0.10);
+
+  --primary: #4DA2FF;
+  --primary-container: #0058BE;
+  --on-primary: #002D69;
+
+  --secondary: #9B7DFF;
+  --secondary-container: #5E39E0;
+  --on-secondary: #270089;
+
+  --tertiary: #FF8FB8;
+  --tertiary-container: #983B61;
+  --on-tertiary: #5B002E;
+
+  --shadow-level-1: 0 4px 20px -2px rgba(0, 0, 0, 0.35);
+  --shadow-level-2: 0 8px 24px -4px rgba(0, 0, 0, 0.45);
+  --shadow-level-3: 0 12px 32px -6px rgba(0, 0, 0, 0.55);
+  --shadow-level-4: 0 24px 48px -12px rgba(0, 0, 0, 0.75);
+}
+
+/* Custom Typography Helpers matching Stitch DESIGN.md */
+.font-display-hero {
+  font-family: 'Geist', sans-serif;
+  font-size: 64px;
+  font-weight: 600;
+  line-height: 72px;
+  letter-spacing: -0.035em;
+}
+
+.font-display-numeral {
+  font-family: 'Geist', sans-serif;
+  font-size: 52px;
+  font-weight: 500;
+  line-height: 56px;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.font-headline-lg {
+  font-family: 'Geist', sans-serif;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 44px;
+  letter-spacing: -0.025em;
+}
+
+.font-headline-md {
+  font-family: 'Geist', sans-serif;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 32px;
+  letter-spacing: -0.02em;
+}
+
+.font-headline-sm {
+  font-family: 'Geist', sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 28px;
+  letter-spacing: -0.015em;
+}
+
+.font-label-uppercase {
+  font-family: 'Geist', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.font-label-md {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: -0.005em;
+}
+
+.font-label-sm {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.font-body-lg {
+  font-family: 'Inter', sans-serif;
+  font-size: 18px;
+  line-height: 28px;
+  letter-spacing: -0.01em;
+}
+
+.font-body-md {
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  line-height: 24px;
+  letter-spacing: -0.005em;
+}
+
+.font-body-sm {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  line-height: 20px;
+}
