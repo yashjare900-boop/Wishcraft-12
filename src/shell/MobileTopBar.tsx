@@ -44,27 +44,27 @@ export const MobileTopBar: React.FC<MobileTopBarProps> = ({
         </div>
         <div>
           <div className="flex items-center gap-1.5">
-            <span className="text-sm font-semibold text-on-surface tracking-tight font-display-hero">WishCraft</span>
+            <span className="text-base font-bold text-zinc-900 dark:text-white tracking-tight">WishCraft</span>
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
           </div>
-          <p className="text-[10px] text-on-surface-variant uppercase tracking-wider font-semibold">Creator Studio</p>
+          <p className="text-[10px] text-zinc-500 dark:text-zinc-400 uppercase tracking-wider font-semibold">Creator Studio</p>
         </div>
       </div>
 
       {/* Avatar & Name Menu Trigger */}
-      <div className="relative" ref={menuRef}>
+      <div className="relative shrink-0" ref={menuRef}>
         <button
           onClick={() => setIsMenuOpen(!isMenuOpen)}
-          className="flex items-center gap-2 p-1.5 pr-3 rounded-full bg-surface-container-low hover:bg-surface-container-high transition-all border border-outline-variant/30 active:scale-95"
+          className="flex items-center gap-1.5 p-1 pr-2.5 rounded-full bg-zinc-100 dark:bg-zinc-800/90 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-all border border-black/10 dark:border-white/10 active:scale-95 shrink-0"
           aria-expanded={isMenuOpen}
         >
-          <div className="w-7 h-7 rounded-full overflow-hidden bg-primary ring-1 ring-primary/40 shrink-0">
+          <div className="w-7 h-7 rounded-full overflow-hidden bg-primary ring-1 ring-[#7C5CFF]/40 shrink-0">
             <img src={userAvatar} alt={userName} className="w-full h-full object-cover" />
           </div>
-          <span className="text-xs font-semibold text-on-surface line-clamp-1 max-w-[90px]">
+          <span className="text-xs font-semibold text-zinc-900 dark:text-white line-clamp-1 max-w-[80px]">
             {userName.split(' ')[0]}
           </span>
-          <span className="material-symbols-outlined text-[16px] text-on-surface-variant">
+          <span className="material-symbols-outlined text-[16px] text-zinc-500 dark:text-zinc-400">
             {isMenuOpen ? 'expand_less' : 'expand_more'}
           </span>
         </button>

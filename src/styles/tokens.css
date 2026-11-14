@@ -1,25 +1,27 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
-  --color-primary: #0058BE;
-  --color-primary-container: #0070ED;
-  --color-secondary: #7C5CFF;
-  --color-secondary-container: #5E39E0;
-  --color-tertiary: #FF8FB8;
-  --color-tertiary-container: #983B61;
-  --color-surface: #FAFAFB;
-  --color-surface-dim: #DAD9E3;
-  --color-surface-bright: #FBF8FF;
-  --color-surface-container-lowest: #FFFFFF;
-  --color-surface-container-low: #F4F2FD;
-  --color-surface-container: #EEEDF7;
-  --color-surface-container-high: #E9E7F2;
-  --color-surface-container-highest: #E3E1EC;
-  --color-on-surface: #1A1B22;
-  --color-on-surface-variant: #414754;
-  --color-outline: #727786;
-  --color-outline-variant: #C1C6D7;
-  --color-obsidian-surface: #0B0B12;
+  --color-primary: var(--primary);
+  --color-primary-container: var(--primary-container);
+  --color-secondary: var(--secondary);
+  --color-secondary-container: var(--secondary-container);
+  --color-tertiary: var(--tertiary);
+  --color-tertiary-container: var(--tertiary-container);
+  --color-surface: var(--surface);
+  --color-surface-dim: var(--surface-dim);
+  --color-surface-bright: var(--surface-bright);
+  --color-surface-container-lowest: var(--surface-container-lowest);
+  --color-surface-container-low: var(--surface-container-low);
+  --color-surface-container: var(--surface-container);
+  --color-surface-container-high: var(--surface-container-high);
+  --color-surface-container-highest: var(--surface-container-highest);
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
+  --color-obsidian-surface: var(--obsidian-surface);
 }
 
 @layer base {
@@ -150,10 +152,7 @@
 /* Custom Typography Helpers matching Stitch DESIGN.md */
 .font-display-hero {
   font-family: 'Geist', sans-serif;
-  font-size: 64px;
-  font-weight: 600;
-  line-height: 72px;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.025em;
 }
 
 .font-display-numeral {

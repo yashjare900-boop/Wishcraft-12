@@ -180,7 +180,7 @@ export const EarningsScreen: React.FC = () => {
           <div className="flex items-center justify-between">
             <div className="flex flex-col">
               <span className="text-base font-bold text-zinc-900 dark:text-white">Revenue volume</span>
-              <span className="text-xs text-emerald-600 font-semibold">+28.4% vs last cycle</span>
+              <span className="text-xs text-emerald-600 dark:text-emerald-400 font-bold">+28.4% vs last cycle</span>
             </div>
 
             {/* Timeframe Toggle matching Stitch */}
@@ -188,21 +188,21 @@ export const EarningsScreen: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setActivePeriod('7d')}
-                className={`px-3 py-1 rounded-full text-xs transition-colors ${activePeriod === '7d' ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white shadow-sm font-bold' : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-white'}`}
+                className={`px-3 py-1 rounded-full text-xs transition-colors ${activePeriod === '7d' ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white shadow-sm font-bold' : 'text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white font-semibold'}`}
               >
                 7D
               </button>
               <button
                 type="button"
                 onClick={() => setActivePeriod('30d')}
-                className={`px-3 py-1 rounded-full text-xs transition-colors ${activePeriod === '30d' ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white shadow-sm font-bold' : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-white'}`}
+                className={`px-3 py-1 rounded-full text-xs transition-colors ${activePeriod === '30d' ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white shadow-sm font-bold' : 'text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white font-semibold'}`}
               >
                 30D
               </button>
               <button
                 type="button"
                 onClick={() => setActivePeriod('90d')}
-                className={`px-3 py-1 rounded-full text-xs transition-colors ${activePeriod === '90d' ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white shadow-sm font-bold' : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-white'}`}
+                className={`px-3 py-1 rounded-full text-xs transition-colors ${activePeriod === '90d' ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white shadow-sm font-bold' : 'text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white font-semibold'}`}
               >
                 90D
               </button>
@@ -221,12 +221,12 @@ export const EarningsScreen: React.FC = () => {
                   <div
                     className={`w-full rounded-full transition-all duration-300 ${
                       idx === chartBars.length - 1
-                        ? 'bg-gradient-to-t from-[#7C5CFF] to-[#FF8FB8] shadow-[0_0_14px_rgba(124,92,255,0.35)]'
-                        : 'bg-gradient-to-t from-[#E5E0FA] to-[#D5CBF7] dark:from-[#251D42] dark:to-[#382D60] group-hover:from-[#7C5CFF] group-hover:to-[#FF8FB8] group-hover:shadow-[0_0_12px_rgba(124,92,255,0.3)]'
+                        ? 'bg-gradient-to-t from-[#7C5CFF] to-[#FF8FB8] shadow-[0_0_16px_rgba(124,92,255,0.45)]'
+                        : 'bg-gradient-to-t from-[#C4B7F5] to-[#A593F2] dark:from-[#3B2D6B] dark:to-[#634DB8] group-hover:from-[#7C5CFF] group-hover:to-[#FF8FB8] group-hover:shadow-[0_0_12px_rgba(124,92,255,0.3)]'
                     }`}
                     style={{ height: bar.height }}
                   />
-                  <span className="text-[11px] text-zinc-600 dark:text-zinc-400 font-semibold">
+                  <span className="text-[11px] text-zinc-700 dark:text-zinc-300 font-bold">
                     {bar.label}
                   </span>
                 </div>
@@ -238,31 +238,31 @@ export const EarningsScreen: React.FC = () => {
 
       {/* ================= RECENT SALES / TRANSACTIONS LEDGER ================= */}
       <section className="space-y-4">
-        <div className="flex items-baseline justify-between px-1">
+        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 px-1">
           <div className="flex items-baseline gap-2">
-            <h2 className="text-xl font-semibold text-on-surface tracking-tight">Recent sales</h2>
-            <span className="text-[11px] font-semibold text-outline uppercase tracking-wider">
+            <h2 className="text-xl font-bold text-zinc-900 dark:text-white tracking-tight">Recent sales</h2>
+            <span className="text-[11px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
               {filteredOrders.length} SETTLED TRANSACTIONS
             </span>
           </div>
 
           {/* Filter Pills */}
-          <div className="flex items-center gap-1 bg-surface-container-low p-1 rounded-xl border border-outline-variant/20 text-xs">
+          <div className="flex items-center gap-1 bg-zinc-100 dark:bg-zinc-800 p-1 rounded-xl border border-black/5 dark:border-white/10 text-xs">
             <button
               onClick={() => setActiveFilter('all')}
-              className={`px-2.5 py-0.5 rounded-lg transition-colors ${activeFilter === 'all' ? 'bg-surface-container-lowest font-semibold text-on-surface shadow-sm' : 'text-on-surface-variant'}`}
+              className={`px-3 py-1 rounded-lg transition-colors font-semibold ${activeFilter === 'all' ? 'bg-white dark:bg-zinc-900 font-bold text-zinc-900 dark:text-white shadow-sm' : 'text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white'}`}
             >
               All
             </button>
             <button
               onClick={() => setActiveFilter('completed')}
-              className={`px-2.5 py-0.5 rounded-lg transition-colors ${activeFilter === 'completed' ? 'bg-surface-container-lowest font-semibold text-emerald-600 shadow-sm' : 'text-on-surface-variant'}`}
+              className={`px-3 py-1 rounded-lg transition-colors font-semibold ${activeFilter === 'completed' ? 'bg-white dark:bg-zinc-900 font-bold text-emerald-600 dark:text-emerald-400 shadow-sm' : 'text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white'}`}
             >
               Completed
             </button>
             <button
               onClick={() => setActiveFilter('pending')}
-              className={`px-2.5 py-0.5 rounded-lg transition-colors ${activeFilter === 'pending' ? 'bg-surface-container-lowest font-semibold text-amber-600 shadow-sm' : 'text-on-surface-variant'}`}
+              className={`px-3 py-1 rounded-lg transition-colors font-semibold ${activeFilter === 'pending' ? 'bg-white dark:bg-zinc-900 font-bold text-amber-600 dark:text-amber-400 shadow-sm' : 'text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white'}`}
             >
               Pending
             </button>
@@ -270,36 +270,36 @@ export const EarningsScreen: React.FC = () => {
         </div>
 
         {/* Transactions List matching Stitch Rows */}
-        <div className="flex flex-col rounded-[24px] bg-surface-container-lowest p-2 shadow-sm border border-outline-variant/30 divide-y divide-outline-variant/15">
+        <div className="flex flex-col rounded-[24px] bg-white dark:bg-[#10101A] p-2 shadow-sm border border-black/[0.08] dark:border-white/10 divide-y divide-black/5 dark:divide-white/5">
           {filteredOrders.map((order) => (
             <div
               key={order.id}
-              className="group flex items-center justify-between p-3.5 rounded-2xl hover:bg-surface-container-low transition-colors duration-150"
+              className="group flex items-center justify-between p-3.5 rounded-2xl hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors duration-150"
             >
               <div className="flex items-center gap-3.5 min-w-0">
-                <div className="w-12 h-12 rounded-xl overflow-hidden flex-shrink-0 bg-surface-container relative">
-                  <div className="w-full h-full bg-gradient-to-br from-primary/20 via-secondary/15 to-surface-container flex items-center justify-center text-primary font-bold text-sm">
+                <div className="w-12 h-12 rounded-xl overflow-hidden flex-shrink-0 bg-zinc-100 dark:bg-zinc-800 relative border border-black/5 dark:border-white/10">
+                  <div className="w-full h-full bg-gradient-to-br from-[#7C5CFF]/20 via-[#FF8FB8]/15 to-transparent flex items-center justify-center text-[#7C5CFF] font-bold text-sm">
                     {order.projectTitle.charAt(0)}
                   </div>
                 </div>
                 <div className="flex flex-col min-w-0">
-                  <span className="text-sm font-semibold text-on-surface truncate group-hover:text-primary transition-colors">
+                  <span className="text-sm font-bold text-zinc-900 dark:text-white truncate group-hover:text-[#7C5CFF] transition-colors">
                     {order.projectTitle}
                   </span>
-                  <span className="text-xs text-outline truncate mt-0.5">
+                  <span className="text-xs text-zinc-500 dark:text-zinc-400 truncate mt-0.5 font-medium">
                     Purchased by {order.customerName} • 80% creator net
                   </span>
                 </div>
               </div>
 
               <div className="flex items-center gap-4 flex-shrink-0">
-                <span className="text-xs text-outline hidden sm:inline">
+                <span className="text-xs text-zinc-500 dark:text-zinc-400 hidden sm:inline font-medium">
                   {order.timeAgo}
                 </span>
-                <div className={`px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1 ${
+                <div className={`px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1 ${
                   order.status === 'completed'
-                    ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
-                    : 'bg-amber-500/10 text-amber-600'
+                    ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30'
+                    : 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30'
                 }`}>
                   <span>+₹{order.creatorShareINR.toFixed(2)}</span>
                 </div>

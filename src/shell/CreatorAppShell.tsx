@@ -27,7 +27,19 @@ export const CreatorAppShell: React.FC = () => {
   };
 
   const [activeRoute, setActiveRoute] = useState<ShellRoute>(getInitialRoute);
-  const [theme, setTheme] = useState<'light' | 'dark'>('light');
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('wishcraft-theme');
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+        document.documentElement.setAttribute('data-theme', 'dark');
+        return 'dark';
+      }
+      document.documentElement.classList.remove('dark');
+      document.documentElement.removeAttribute('data-theme');
+    }
+    return 'light';
+  });
   const [searchQuery, setSearchQuery] = useState('');
   const [isNewDesignOpen, setIsNewDesignOpen] = useState(false);
   const [activeStudioProject, setActiveStudioProject] = useState<CreatorProject | null>(null);
@@ -56,6 +68,7 @@ export const CreatorAppShell: React.FC = () => {
   const toggleTheme = () => {
     const next = theme === 'light' ? 'dark' : 'light';
     setTheme(next);
+    localStorage.setItem('wishcraft-theme', next);
     if (next === 'dark') {
       document.documentElement.classList.add('dark');
       document.documentElement.setAttribute('data-theme', 'dark');
@@ -98,7 +111,7 @@ export const CreatorAppShell: React.FC = () => {
 
         {/* ================= MAIN CONTENT VIEWPORT ================= */}
         <div className="md:pl-[72px]">
-          <main className="w-full pt-20 md:pt-24 pb-24 md:pb-12 px-4 md:px-10 min-h-screen">
+          <main className="w-full pt-20 md:pt-24 pb-36 md:pb-12 px-4 md:px-10 min-h-screen">
             {activeStudioProject ? (
               <div className="fixed inset-0 z-50 bg-[#f4f5f7]">
                 <WishEditor

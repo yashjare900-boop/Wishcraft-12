@@ -40,31 +40,31 @@ export const MyDesignsScreen: React.FC<MyDesignsScreenProps> = ({
     switch (status) {
       case 'published':
         return (
-          <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-            <span className="text-[10px] font-semibold uppercase tracking-wider">Live</span>
+          <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 font-bold">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span className="text-[10px] uppercase tracking-wider">Live</span>
           </div>
         );
       case 'under_review':
         return (
-          <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-primary/10 text-primary">
-            <span className="w-1.5 h-1.5 rounded-full bg-primary"></span>
-            <span className="text-[10px] font-semibold uppercase tracking-wider">In review</span>
+          <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-700 dark:text-blue-300 border border-blue-500/30 font-bold">
+            <span className="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
+            <span className="text-[10px] uppercase tracking-wider">In review</span>
           </div>
         );
       case 'rejected':
         return (
-          <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-error-container/40 text-error">
-            <span className="w-1.5 h-1.5 rounded-full bg-error"></span>
-            <span className="text-[10px] font-semibold uppercase tracking-wider">Rejected</span>
+          <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-500/30 font-bold">
+            <span className="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+            <span className="text-[10px] uppercase tracking-wider">Rejected</span>
           </div>
         );
       case 'draft':
       default:
         return (
-          <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400">
+          <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 font-bold">
             <span className="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
-            <span className="text-[10px] font-semibold uppercase tracking-wider">Draft</span>
+            <span className="text-[10px] uppercase tracking-wider">Draft</span>
           </div>
         );
     }
@@ -73,31 +73,31 @@ export const MyDesignsScreen: React.FC<MyDesignsScreenProps> = ({
   return (
     <div className="w-full max-w-6xl mx-auto space-y-6 pb-16">
       {/* ================= EDITORIAL HEADER (DESKTOP & MOBILE) ================= */}
-      <section className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-outline-variant/20">
+      <section className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-black/5 dark:border-white/10">
         <div className="flex flex-col max-w-xl">
           <div className="flex items-center gap-2 mb-1">
-            <span className="inline-block w-1.5 h-1.5 rounded-full bg-secondary"></span>
-            <span className="text-[11px] font-semibold text-on-surface-variant uppercase tracking-widest font-label-uppercase">
+            <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#7C5CFF]"></span>
+            <span className="text-[11px] font-bold text-zinc-700 dark:text-zinc-300 uppercase tracking-widest">
               Creator Studio / Archive
             </span>
           </div>
-          <h1 className="text-2xl md:text-3xl font-light text-on-surface tracking-tight font-headline-lg">
+          <h1 className="text-2xl md:text-3xl font-bold text-zinc-900 dark:text-white tracking-tight">
             My designs
           </h1>
-          <p className="text-xs text-on-surface-variant mt-1 font-body-md">
+          <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-1">
             Bespoke digital experiences & micro-portals crafted for high-touch personal milestones.
           </p>
         </div>
 
         <div className="flex items-center gap-3 shrink-0">
-          <div className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface-variant text-xs shadow-sm border border-outline-variant/20">
-            <span className="material-symbols-outlined text-[16px] text-primary">cloud_done</span>
+          <div className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 text-xs shadow-sm border border-black/5 dark:border-white/10 font-semibold">
+            <span className="material-symbols-outlined text-[16px] text-[#7C5CFF]">cloud_done</span>
             <span>Auto-synced</span>
           </div>
 
           <button
             onClick={onNewDesign}
-            className="h-10 px-5 rounded-full bg-gradient-to-r from-[#7C5CFF] via-[#8B6BFF] to-[#FF8FB8] text-white font-semibold text-xs flex items-center gap-2 shadow-[0_4px_18px_rgba(124,92,255,0.35)] hover:shadow-[0_6px_22px_rgba(124,92,255,0.5)] hover:scale-[1.03] active:scale-[0.98] transition-all"
+            className="h-10 px-5 rounded-full bg-gradient-to-r from-[#7C5CFF] via-[#8B6BFF] to-[#FF8FB8] text-white font-bold text-xs flex items-center gap-2 shadow-[0_4px_18px_rgba(124,92,255,0.35)] hover:shadow-[0_6px_22px_rgba(124,92,255,0.5)] hover:scale-[1.03] active:scale-[0.98] transition-all"
           >
             <span className="material-symbols-outlined text-[18px]">add</span>
             <span>New design</span>
@@ -106,54 +106,54 @@ export const MyDesignsScreen: React.FC<MyDesignsScreenProps> = ({
       </section>
 
       {/* ================= FILTER TABS & SEARCH BAR ================= */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-2 rounded-2xl bg-surface-container-lowest border border-outline-variant/30 shadow-sm">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-2 rounded-2xl bg-white dark:bg-[#10101A] border border-black/[0.08] dark:border-white/10 shadow-sm">
         {/* Segmented Filter Pills matching Stitch export */}
-        <div className="flex items-center gap-1 p-1 bg-surface-container-low rounded-xl">
+        <div className="flex items-center gap-1 p-1 bg-zinc-100 dark:bg-zinc-800/80 rounded-xl overflow-x-auto">
           <button
             onClick={() => setActiveTab('all')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap ${
               activeTab === 'all'
-                ? 'bg-surface-container-lowest text-on-surface shadow-sm font-semibold'
-                : 'text-on-surface-variant hover:text-on-surface'
+                ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white shadow-sm font-bold'
+                : 'text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white'
             }`}
           >
-            All <span className="opacity-70 font-mono ml-0.5">{counts.all}</span>
+            All <span className="opacity-75 font-mono ml-0.5">{counts.all}</span>
           </button>
           <button
             onClick={() => setActiveTab('live')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap ${
               activeTab === 'live'
-                ? 'bg-surface-container-lowest text-emerald-600 shadow-sm font-semibold'
-                : 'text-on-surface-variant hover:text-on-surface'
+                ? 'bg-white dark:bg-zinc-900 text-emerald-600 dark:text-emerald-400 shadow-sm font-bold'
+                : 'text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white'
             }`}
           >
-            Live <span className="opacity-70 font-mono ml-0.5">{counts.live}</span>
+            Live <span className="opacity-75 font-mono ml-0.5">{counts.live}</span>
           </button>
           <button
             onClick={() => setActiveTab('drafts')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap ${
               activeTab === 'drafts'
-                ? 'bg-surface-container-lowest text-amber-600 shadow-sm font-semibold'
-                : 'text-on-surface-variant hover:text-on-surface'
+                ? 'bg-white dark:bg-zinc-900 text-amber-600 dark:text-amber-400 shadow-sm font-bold'
+                : 'text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white'
             }`}
           >
-            Drafts <span className="opacity-70 font-mono ml-0.5">{counts.drafts}</span>
+            Drafts <span className="opacity-75 font-mono ml-0.5">{counts.drafts}</span>
           </button>
           <button
             onClick={() => setActiveTab('review')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap ${
               activeTab === 'review'
-                ? 'bg-surface-container-lowest text-primary shadow-sm font-semibold'
-                : 'text-on-surface-variant hover:text-on-surface'
+                ? 'bg-white dark:bg-zinc-900 text-[#7C5CFF] dark:text-[#A78BFA] shadow-sm font-bold'
+                : 'text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white'
             }`}
           >
-            In review <span className="opacity-70 font-mono ml-0.5">{counts.review}</span>
+            In review <span className="opacity-75 font-mono ml-0.5">{counts.review}</span>
           </button>
         </div>
 
         {/* Search input */}
         <div className="relative flex-1 sm:max-w-xs">
-          <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[16px]">
+          <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400 text-[16px]">
             search
           </span>
           <input
@@ -161,7 +161,7 @@ export const MyDesignsScreen: React.FC<MyDesignsScreenProps> = ({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search designs or occasions..."
-            className="w-full h-9 pl-9 pr-3 rounded-xl bg-surface-container-low text-xs text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest transition-all border border-transparent focus:border-outline-variant/40"
+            className="w-full h-9 pl-9 pr-3 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-xs text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none focus:bg-white dark:focus:bg-zinc-900 transition-all border border-black/5 dark:border-white/10 focus:border-[#7C5CFF]"
           />
         </div>
       </div>
@@ -252,7 +252,7 @@ export const MyDesignsScreen: React.FC<MyDesignsScreenProps> = ({
                     e.stopPropagation();
                     setActiveMenuId(activeMenuId === project.id ? null : project.id);
                   }}
-                  className="absolute top-2 right-2 w-7 h-7 rounded-full bg-surface-container-lowest/90 dark:bg-black/80 backdrop-blur-md flex items-center justify-center text-on-surface shadow-sm active:scale-90 transition-transform z-30"
+                  className="absolute top-2 right-2 w-7 h-7 rounded-full bg-black/60 dark:bg-black/80 hover:bg-black/80 backdrop-blur-md flex items-center justify-center text-white shadow-sm active:scale-90 transition-transform z-30"
                   aria-label="Options"
                 >
                   <span className="material-symbols-outlined text-[16px]">more_horiz</span>
@@ -261,7 +261,7 @@ export const MyDesignsScreen: React.FC<MyDesignsScreenProps> = ({
                 {/* Dropdown Menu */}
                 {activeMenuId === project.id && (
                   <div
-                    className="absolute right-2 top-10 w-48 rounded-2xl bg-surface-container-lowest border border-outline-variant/30 shadow-2xl py-1.5 z-40 text-xs font-medium"
+                    className="absolute right-2 top-10 w-48 rounded-2xl bg-white dark:bg-[#12121E] border border-black/10 dark:border-white/15 shadow-2xl py-1.5 z-40 text-xs font-semibold"
                     onClick={(e) => e.stopPropagation()}
                   >
                     <button
@@ -269,9 +269,9 @@ export const MyDesignsScreen: React.FC<MyDesignsScreenProps> = ({
                         setActiveMenuId(null);
                         onOpenStudio?.(project);
                       }}
-                      className="w-full px-3 py-2 text-left hover:bg-surface-container flex items-center gap-2 text-on-surface"
+                      className="w-full px-3 py-2 text-left hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center gap-2 text-zinc-900 dark:text-white"
                     >
-                      <span className="material-symbols-outlined text-[16px] text-primary">edit</span>
+                      <span className="material-symbols-outlined text-[16px] text-[#7C5CFF]">edit</span>
                       <span>Edit in Studio</span>
                     </button>
 
@@ -280,7 +280,7 @@ export const MyDesignsScreen: React.FC<MyDesignsScreenProps> = ({
                         setActiveMenuId(null);
                         alert(`Opening live preview for "${project.title}"`);
                       }}
-                      className="w-full px-3 py-2 text-left hover:bg-surface-container flex items-center gap-2 text-on-surface"
+                      className="w-full px-3 py-2 text-left hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center gap-2 text-zinc-900 dark:text-white"
                     >
                       <span className="material-symbols-outlined text-[16px] text-secondary">visibility</span>
                       <span>Live Preview</span>
@@ -291,7 +291,7 @@ export const MyDesignsScreen: React.FC<MyDesignsScreenProps> = ({
                         setActiveMenuId(null);
                         duplicateProject(project.id);
                       }}
-                      className="w-full px-3 py-2 text-left hover:bg-surface-container flex items-center gap-2 text-on-surface"
+                      className="w-full px-3 py-2 text-left hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center gap-2 text-zinc-900 dark:text-white"
                     >
                       <span className="material-symbols-outlined text-[16px]">content_copy</span>
                       <span>Duplicate</span>
@@ -303,7 +303,7 @@ export const MyDesignsScreen: React.FC<MyDesignsScreenProps> = ({
                           setActiveMenuId(null);
                           updateStatus(project.id, 'under_review');
                         }}
-                        className="w-full px-3 py-2 text-left hover:bg-surface-container flex items-center gap-2 text-primary"
+                        className="w-full px-3 py-2 text-left hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center gap-2 text-[#7C5CFF]"
                       >
                         <span className="material-symbols-outlined text-[16px]">publish</span>
                         <span>Submit for Review</span>
@@ -314,21 +314,21 @@ export const MyDesignsScreen: React.FC<MyDesignsScreenProps> = ({
                           setActiveMenuId(null);
                           updateStatus(project.id, 'draft');
                         }}
-                        className="w-full px-3 py-2 text-left hover:bg-surface-container flex items-center gap-2 text-on-surface-variant"
+                        className="w-full px-3 py-2 text-left hover:bg-zinc-100 dark:hover:bg-zinc-800 flex items-center gap-2 text-zinc-600 dark:text-zinc-400"
                       >
                         <span className="material-symbols-outlined text-[16px]">lock_reset</span>
                         <span>Move to Draft</span>
                       </button>
                     )}
 
-                    <div className="h-px bg-outline-variant/20 my-1"></div>
+                    <div className="h-px bg-black/10 dark:bg-white/10 my-1"></div>
 
                     <button
                       onClick={() => {
                         setActiveMenuId(null);
                         setProjectToDelete(project);
                       }}
-                      className="w-full px-3 py-2 text-left hover:bg-error-container/20 flex items-center gap-2 text-error"
+                      className="w-full px-3 py-2 text-left hover:bg-rose-500/10 flex items-center gap-2 text-rose-600 dark:text-rose-400"
                     >
                       <span className="material-symbols-outlined text-[16px]">delete</span>
                       <span>Delete</span>
@@ -340,13 +340,13 @@ export const MyDesignsScreen: React.FC<MyDesignsScreenProps> = ({
               {/* Card Metadata */}
               <div className="pt-2.5 pb-1 px-1 flex flex-col space-y-1">
                 <div className="flex items-center justify-between">
-                  <span className="text-[13px] md:text-[14px] leading-tight text-on-surface font-semibold truncate">
+                  <span className="text-[13px] md:text-[14px] leading-tight text-zinc-900 dark:text-white font-bold truncate">
                     {project.title}
                   </span>
                 </div>
                 <div className="flex items-center justify-between pt-0.5">
                   {renderStatusChip(project.status)}
-                  <span className="text-[10px] text-on-surface-variant truncate">
+                  <span className="text-[10px] text-zinc-500 dark:text-zinc-400 font-semibold truncate">
                     {new Date(project.updatedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}
                   </span>
                 </div>
