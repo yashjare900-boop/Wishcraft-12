@@ -56,8 +56,15 @@
       letter4: "To someone truly exceptional—may your radiance continue to illuminate every path you walk.",
       closingNote: "CRAFTED WITH IMMENSE LOVE // TO AN UNSTOPPABLE SOUL",
       photos: [],
+      songUrl: "khat.mp3",
       showWatermark: true
     }, custom || {});
+
+    const rawSongVal = (c.songUrl !== undefined && c.songUrl !== null && String(c.songUrl).trim() !== '')
+      ? String(c.songUrl).trim()
+      : (c.musicUrl !== undefined && c.musicUrl !== null && String(c.musicUrl).trim() !== '' ? String(c.musicUrl).trim() : 'khat.mp3');
+    const hasBgMusic = rawSongVal.toLowerCase() !== 'none' && rawSongVal.toLowerCase() !== 'off';
+    const resolvedSongUrl = hasBgMusic ? rawSongVal : '';
 
     // Adapt fields from generic WishCraft inputs if provided
     if (custom) {
@@ -734,7 +741,17 @@
       transition: opacity 1s ease;
       flex-direction: column;
       align-items: center;
+      max-height: 76dvh;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      padding: 4px 6px 18px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--gold-primary) rgba(255,255,255,0.06);
     }
+    .finale-box::-webkit-scrollbar { width: 4px; }
+    .finale-box::-webkit-scrollbar-track { background: rgba(255,255,255,0.04); border-radius: 10px; }
+    .finale-box::-webkit-scrollbar-thumb { background: var(--gold-primary); border-radius: 10px; }
     .finale-box.active {
       display: flex;
       opacity: 1;
@@ -742,60 +759,98 @@
 
     .finale-pre {
       font-family: 'Montserrat', sans-serif;
-      font-weight: 300;
-      font-size: 0.85rem;
+      font-weight: 400;
+      font-size: 0.78rem;
       letter-spacing: 4px;
       text-transform: uppercase;
       color: rgba(255,255,255,0.7);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
+      text-align: center;
     }
 
     .finale-sub {
       font-family: 'Cinzel', serif;
       font-style: italic;
-      font-size: 1.3rem;
+      font-size: 1.15rem;
       color: var(--gold-light);
-      margin-bottom: 18px;
+      margin-bottom: 10px;
+      text-align: center;
     }
 
     .finale-main {
       font-family: 'Cinzel', serif;
       font-weight: 800;
-      font-size: clamp(2.2rem, 9vw, 3.4rem);
+      font-size: clamp(2rem, 8vw, 3rem);
       line-height: 1.15;
       background: linear-gradient(to bottom, #FFFFFF 20%, var(--gold-light) 50%, var(--gold-dark) 100%);
       background-clip: text;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       filter: drop-shadow(0 10px 15px rgba(0,0,0,0.5));
-      margin-bottom: 24px;
-    }
-
-    .finale-emojis {
-      font-size: 2.8rem;
-      margin-bottom: 24px;
-      animation: float 4s infinite ease-in-out;
-      display: flex;
-      justify-content: center;
-      gap: 16px;
-      filter: drop-shadow(0 5px 10px rgba(0,0,0,0.4));
+      margin-bottom: 16px;
+      text-align: center;
     }
 
     .gold-divider {
-      width: 60%;
+      width: 58%;
       height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(229,193,88,0.5), transparent);
-      margin: 0 auto 20px;
+      flex-shrink: 0;
+      background: linear-gradient(90deg, transparent, rgba(229,193,88,0.55), transparent);
+      margin: 0 auto 18px;
     }
 
     .closing-text {
       font-family: 'Space Mono', monospace;
-      font-size: 0.72rem;
-      color: rgba(255,255,255,0.6);
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.62);
       text-transform: uppercase;
       letter-spacing: 1.5px;
       line-height: 1.6;
-      margin-bottom: 24px;
+      max-width: 360px;
+      margin: 0 auto 10px;
+      text-align: center;
+    }
+
+    .finale-sender {
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem;
+      color: var(--gold-primary);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .replay-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      max-width: 240px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(229,193,88,0.16), rgba(169,135,44,0.08));
+      border: 1px solid rgba(229,193,88,0.55);
+      color: var(--gold-light);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 0.76rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.12);
+      transition: all 0.25s ease;
+      margin: 2px auto 4px;
+    }
+    .replay-btn:hover {
+      background: linear-gradient(135deg, rgba(229,193,88,0.28), rgba(169,135,44,0.18));
+      border-color: var(--gold-light);
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(229,193,88,0.22), inset 0 1px 0 rgba(255,255,255,0.2);
+    }
+    .replay-btn:active {
+      transform: translateY(0);
     }
 
     .sound-btn {
@@ -819,7 +874,7 @@
 
     /* Watermark Badge */
     .wc-watermark-badge {
-      position: fixed; bottom: 14px; right: 16px;
+      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
       display: inline-flex; align-items: center; gap: 6px;
       background: rgba(2,5,11,0.85); backdrop-filter: blur(10px);
       border: 1px solid rgba(229,193,88,0.3); border-radius: 999px;
@@ -831,7 +886,7 @@
     .wc-watermark-badge:hover {
       border-color: var(--gold-primary);
       color: #fff;
-      transform: translateY(-2px);
+      transform: translateX(-50%) translateY(-2px);
     }
     .wc-badge-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold-primary); box-shadow: 0 0 6px var(--gold-primary); }
     .wc-badge-brand { color: var(--gold-light); font-weight: 600; }
@@ -903,8 +958,8 @@
 </head>
 <body>
 
-  <!-- Floating Audio Chimes Button -->
-  <button class="sound-btn" id="soundToggle" title="Toggle Ambience Music">♫</button>
+  ${hasBgMusic ? `<audio id="bgAudio" loop preload="auto" src="${escapeHtml(resolvedSongUrl)}"></audio>
+  <button class="sound-btn" id="soundToggle" title="Toggle Music">🎵</button>` : ''}
 
   <!-- Heavy Liquid Resin Background -->
   <div class="bg-container" id="bgContainer">
@@ -1044,7 +1099,7 @@
 
     <!-- SCENE 6: Security Override Keypad & Grand Finale -->
     <section class="experience-scene" id="scene6">
-      <div class="glass-card vault-card" id="card6">
+      <div class="glass-card vault-card" id="card6" style="padding-top:34px; padding-bottom:28px;">
         <div class="glare"></div>
         
         <!-- Keypad Phase -->
@@ -1076,8 +1131,8 @@
             <button type="button" class="key action-key" id="keyBack">⌫</button>
           </div>
 
-          <div style="font-size:11.5px; color:var(--gold-light); font-family:'Space Mono',monospace; margin-top:10px; background:rgba(229,193,88,0.1); border:1px solid rgba(229,193,88,0.3); border-radius:6px; padding:6px 12px; display:inline-block;">
-            🔑 Hint: ${escapeHtml(c.passcodeHint && c.passcodeHint.includes(c.passcode) ? c.passcodeHint : (c.passcodeHint ? `${c.passcodeHint} — Key: ${c.passcode}` : `Key: ${c.passcode}`))}
+          <div style="font-size:9.5px; color:var(--gold-light); font-family:'Space Mono',monospace; margin-top:10px; background:rgba(229,193,88,0.1); border:1px solid rgba(229,193,88,0.3); border-radius:6px; padding:5px 9px; display:inline-block; white-space:nowrap; letter-spacing:-0.2px;">
+            🔑 Hint: ${escapeHtml(c.passcodeHint || "Day of Birth (DDMMYY)")}
           </div>
         </div>
 
@@ -1095,33 +1150,29 @@
           <div class="finale-pre">${escapeHtml(c.finalePreTitle)}</div>
           <div class="finale-sub">${escapeHtml(c.finaleSubTitle)}</div>
           <h1 class="finale-main">${escapeHtml(c.finaleMainTitle)}</h1>
-          
-          <div class="finale-emojis">
-            <span>👑</span><span>🎂</span><span>🥂</span><span>✨</span>
-          </div>
 
           <div class="gold-divider"></div>
           ${Array.isArray(c.photos) && c.photos.length > 0 ? `
-          <div class="finale-memory-photos" style="display:flex; justify-content:center; gap:10px; margin:16px auto 14px; flex-wrap:wrap; max-width:380px;">
+          <div class="finale-memory-photos" style="display:flex; justify-content:center; gap:10px; margin:0 auto 18px; flex-wrap:wrap; max-width:360px; flex-shrink:0;">
             ${c.photos.slice(0, 3).map((p, idx) => `
-              <div style="width:96px; height:116px; background:rgba(255,255,255,0.06); border:1px solid rgba(229,193,88,0.45); border-radius:12px; padding:5px; box-shadow:0 8px 20px rgba(0,0,0,0.6); transform:rotate(${idx % 2 === 0 ? '-3deg' : '3deg'}); transition:transform 0.3s ease;">
+              <div style="width:88px; height:106px; flex-shrink:0; background:rgba(255,255,255,0.06); border:1px solid rgba(229,193,88,0.45); border-radius:12px; padding:4px; box-shadow:0 8px 20px rgba(0,0,0,0.55); transform:rotate(${idx % 2 === 0 ? '-2.5deg' : '2.5deg'});">
                 <img src="${escapeHtml(p)}" alt="Memory" style="width:100%; height:100%; object-fit:cover; border-radius:8px; display:block;" onerror="this.parentElement.style.display='none'">
               </div>
             `).join('')}
           </div>
           ` : ''}
           ${c.letter1 ? `
-          <div class="sapphire-letter-container" style="max-width:440px; margin:0 auto 20px; background:rgba(2,5,11,0.65); border:1px solid rgba(229,193,88,0.35); border-radius:14px; padding:18px 20px; text-align:left; box-shadow:0 10px 30px rgba(0,0,0,0.6);">
-            <p style="font-family:'Cinzel',serif; font-size:0.95rem; color:#fff; line-height:1.7; margin:0 0 10px;">${escapeHtml(c.letter1)}</p>
-            ${c.letter2 ? `<p style="font-family:'Cinzel',serif; font-size:0.95rem; color:#fff; line-height:1.7; margin:0 0 10px;">${escapeHtml(c.letter2)}</p>` : ''}
-            ${c.letter3 ? `<p style="font-family:'Cinzel',serif; font-size:0.95rem; color:#fff; line-height:1.7; margin:0 0 10px;">${escapeHtml(c.letter3)}</p>` : ''}
-            ${c.letter4 ? `<p style="font-family:'Cinzel',serif; font-size:0.95rem; color:#fff; line-height:1.7; margin:0;">${escapeHtml(c.letter4)}</p>` : ''}
+          <div class="sapphire-letter-container" style="width:100%; max-width:440px; margin:0 auto 18px; background:rgba(2,5,11,0.68); border:1px solid rgba(229,193,88,0.32); border-radius:14px; padding:16px 18px; text-align:left; box-shadow:0 10px 28px rgba(0,0,0,0.55); flex-shrink:0;">
+            <p style="font-family:'Cinzel',serif; font-size:0.9rem; color:#f8fafc; line-height:1.72; margin:0 0 10px;">${escapeHtml(c.letter1)}</p>
+            ${c.letter2 ? `<p style="font-family:'Cinzel',serif; font-size:0.9rem; color:#f8fafc; line-height:1.72; margin:0 0 10px;">${escapeHtml(c.letter2)}</p>` : ''}
+            ${c.letter3 ? `<p style="font-family:'Cinzel',serif; font-size:0.9rem; color:#f8fafc; line-height:1.72; margin:0 0 10px;">${escapeHtml(c.letter3)}</p>` : ''}
+            ${c.letter4 ? `<p style="font-family:'Cinzel',serif; font-size:0.9rem; color:#f8fafc; line-height:1.72; margin:0;">${escapeHtml(c.letter4)}</p>` : ''}
           </div>
           ` : ''}
           <div class="closing-text">${escapeHtml(c.closingNote)}</div>
-          <div style="font-family:'Cinzel',serif; font-size:1.1rem; color:var(--gold-primary); margin-bottom:24px;">— ${escapeHtml(c.sender)}</div>
+          <div class="finale-sender">— ${escapeHtml(c.sender)}</div>
 
-          <button type="button" class="btn" id="replayBtn" onclick="window.replayVault()" style="padding:14px 32px; font-size:0.8rem; background:transparent; border:1px solid var(--gold-primary); color:var(--gold-light);">↺ Replay Experience</button>
+          <button type="button" class="replay-btn" id="replayBtn" onclick="window.replayVault()"><span>↺</span><span>Replay Experience</span></button>
         </div>
 
       </div>
@@ -1150,9 +1201,10 @@
       }
     })();
 
-    // 2. 3D Tilt Card Engine
+    // 2. 3D Tilt Card Engine (Desktop pointer devices only)
+    const isDesktopTilt = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     function initCardTilt(cardEl, glareEl) {
-      if (!cardEl) return;
+      if (!cardEl || !isDesktopTilt) return;
       function handleMove(clientX, clientY) {
         const rect = cardEl.getBoundingClientRect();
         const x = clientX - rect.left;
@@ -1173,12 +1225,6 @@
       }
       cardEl.addEventListener('mousemove', (e) => handleMove(e.clientX, e.clientY));
       cardEl.addEventListener('mouseleave', handleReset);
-      cardEl.addEventListener('touchmove', (e) => {
-        if (e.touches && e.touches[0]) {
-          handleMove(e.touches[0].clientX, e.touches[0].clientY);
-        }
-      }, { passive: true });
-      cardEl.addEventListener('touchend', handleReset);
     }
 
     document.querySelectorAll('.glass-card').forEach(card => {
@@ -1207,6 +1253,15 @@
       });
       if (scenes[sceneNum]) {
         scenes[sceneNum].classList.add('active');
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({ type: 'wc_scene_change', scene: sceneNum }, '*');
+          }
+          if (window.top && window.top !== window && window.top !== window.parent) {
+            window.top.postMessage({ type: 'wc_scene_change', scene: sceneNum }, '*');
+          }
+        } catch(_) {}
+        if (typeof trySound === 'function') trySound();
         if (sceneNum === 4) initScratchPad();
         if (sceneNum === 5) initCalendar();
       }
@@ -1416,7 +1471,7 @@
         nextBtn.style.transform = 'translateY(10px)';
       }
       if (instruction) {
-        instruction.textContent = "${escapeHtml(c.scratchSubtitle)}";
+        instruction.textContent = ${JSON.stringify(String(c.scratchSubtitle || "Wipe the frosted glass to read"))};
       }
     }
 
@@ -1639,7 +1694,7 @@
         setTimeout(() => {
           if (card6) card6.classList.remove('error');
           if (vaultStatusSubtitle) {
-            vaultStatusSubtitle.textContent = "${escapeHtml(c.vaultSubtitle)}";
+            vaultStatusSubtitle.textContent = ${JSON.stringify(String(c.vaultSubtitle || "Enter 6-Digit Decryption Code"))};
             vaultStatusSubtitle.style.color = "rgba(255,255,255,0.6)";
           }
           clearDigits();
@@ -1729,7 +1784,7 @@
       clearDigits();
       if (card6) card6.classList.remove('error');
       if (vaultStatusSubtitle) {
-        vaultStatusSubtitle.textContent = "${escapeHtml(c.vaultSubtitle)}";
+        vaultStatusSubtitle.textContent = ${JSON.stringify(String(c.vaultSubtitle || "Enter 6-Digit Decryption Code"))};
         vaultStatusSubtitle.style.color = "rgba(255,255,255,0.6)";
       }
 
@@ -1766,6 +1821,8 @@
       // 4. Reset Keypad, Terminal & Finale (Scene 6)
       resetVaultKeypadAndFinale();
 
+      const finaleScrollEl = document.getElementById('finalePhase');
+      if (finaleScrollEl) finaleScrollEl.scrollTop = 0;
       // 5. Reset all Card 3D tilt effects & glares
       document.querySelectorAll('.glass-card').forEach(card => {
         card.style.transform = 'rotateX(0deg) rotateY(0deg)';
@@ -1783,58 +1840,45 @@
     function replayJourney() { return window.replayJourney(); }
     function replayExperience() { return window.replayExperience(); }
 
-    const replayBtn = document.getElementById('replayBtn');
-    if (replayBtn) {
-      replayBtn.addEventListener('click', window.replayVault);
-    }
+    // Replay button already bound via onclick="window.replayVault()"
 
-    // 9. Ambient Pentatonic Luxury Chimes Audio
-    let audioCtx = null;
+    // 9. Background Audio (khat.mp3 default, custom URL/upload, or disabled when 'none')
+    const aud = document.getElementById('bgAudio');
+    const soundBtn = document.getElementById('soundToggle');
     let isMusicPlaying = false;
-    let musicTimer = null;
+    let userMuted = false;
 
-    function getAudioContext() {
-      if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      }
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
-      return audioCtx;
-    }
-
-    function playLuxuryChime(freq, duration) {
+    function trySound() {
+      if (!aud || userMuted || isMusicPlaying) return;
       try {
-        const ctx = getAudioContext();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, ctx.currentTime);
-        gain.gain.setValueAtTime(0.06, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + duration);
+        const p = aud.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            isMusicPlaying = true;
+            if (soundBtn) {
+              soundBtn.textContent = '🔊';
+              soundBtn.style.borderColor = 'var(--gold-primary)';
+            }
+          }).catch(() => {});
+        }
       } catch(_) {}
     }
 
-    const soundBtn = document.getElementById('soundToggle');
-    if (soundBtn) {
+    if (soundBtn && aud) {
       soundBtn.addEventListener('click', () => {
-        isMusicPlaying = !isMusicPlaying;
-        soundBtn.textContent = isMusicPlaying ? '❚❚' : '♫';
-        soundBtn.style.borderColor = isMusicPlaying ? 'var(--gold-primary)' : 'rgba(229,193,88,0.3)';
-
-        if (isMusicPlaying) {
-          getAudioContext();
-          const chordNotes = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25];
-          musicTimer = setInterval(() => {
-            const freq = chordNotes[Math.floor(Math.random() * chordNotes.length)];
-            playLuxuryChime(freq, 2.5);
-          }, 1600);
+        if (aud.paused) {
+          userMuted = false;
+          aud.play().then(() => {
+            isMusicPlaying = true;
+            soundBtn.textContent = '🔊';
+            soundBtn.style.borderColor = 'var(--gold-primary)';
+          }).catch(() => {});
         } else {
-          clearInterval(musicTimer);
+          userMuted = true;
+          aud.pause();
+          isMusicPlaying = false;
+          soundBtn.textContent = '🔇';
+          soundBtn.style.borderColor = 'rgba(229,193,88,0.3)';
         }
       });
     }

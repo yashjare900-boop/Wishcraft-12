@@ -28,10 +28,13 @@
       quote: "To the world you may be one person, but to me you make everything better.",
       heartQuote: "Side by side or miles apart,\nwe are always connected by the heart.",
       heartTitle: "The Reserved Chamber",
+      treat1Emoji: "🛍️",
       treat1Title: "Shopping Spree!",
       treat1Desc: "My treat. Pick your favorites.",
+      treat2Emoji: "🍽️",
       treat2Title: "Royal Dinner!",
       treat2Desc: "Your favorite restaurant, anytime.",
+      songUrl: "khat.mp3",
       wishMessage: "May Every Dream Flourish",
       passcode: "2026",
       hint: "The year of magic",
@@ -43,9 +46,15 @@
       photos: []
     }, custom || {});
 
-    const nameParts = c.recipientName.split(' ');
+    const rawSongVal = (c.songUrl !== undefined && c.songUrl !== null && String(c.songUrl).trim() !== '')
+      ? String(c.songUrl).trim()
+      : (c.musicUrl !== undefined && c.musicUrl !== null && String(c.musicUrl).trim() !== '' ? String(c.musicUrl).trim() : 'khat.mp3');
+    const hasBgMusic = rawSongVal.toLowerCase() !== 'none' && rawSongVal.toLowerCase() !== 'off';
+    const resolvedSongUrl = hasBgMusic ? rawSongVal : '';
+
+    const nameParts = String(c.recipientName || 'My Dearest').trim().split(/\s+/);
     const firstName = nameParts[0] || "Special";
-    const restName = nameParts.slice(1).join(' ') || "One";
+    const restName = nameParts.slice(1).join(' ');
 
     const defaultFallbacks = [
       "https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=600&q=80",
@@ -73,7 +82,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>` + escapeHtml(c.recipientName) + ` // Premiere Experience</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <` + `script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><` + `/script>
   <` + `script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"><` + `/script>
@@ -573,47 +582,6 @@
       .wc-watermark-badge { bottom: 12px; font-size: 10.5px; padding: 5px 12px; }
     }
 
-
-    /* Floating Luxury Watermark Badge */
-    .wc-watermark-badge {
-      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
-      z-index: 9999; display: inline-flex; align-items: center; gap: 7px;
-      padding: 6px 14px; border-radius: 99px;
-      background: rgba(11, 12, 16, 0.75);
-      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(212, 175, 106, 0.35);
-      color: rgba(245, 240, 230, 0.85); text-decoration: none;
-      font-size: 11px; letter-spacing: 0.4px; font-weight: 500;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-      user-select: none; -webkit-user-select: none;
-    }
-    .wc-watermark-badge:hover {
-      background: rgba(11, 12, 16, 0.92);
-      border-color: var(--accent-gold);
-      color: #fff;
-      transform: translateX(-50%) translateY(-2px);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6), 0 0 16px rgba(212, 175, 106, 0.3);
-    }
-    .wc-badge-dot {
-      width: 6px; height: 6px; border-radius: 50%; background: var(--accent-gold);
-      box-shadow: 0 0 8px var(--accent-gold);
-      animation: pulse 2s ease-in-out infinite;
-    }
-    .wc-badge-brand {
-      font-weight: 700; color: var(--accent-gold); letter-spacing: 0.5px;
-    }
-    .wc-badge-arrow {
-      font-size: 10px; opacity: 0.6; transition: transform 0.2s ease;
-    }
-    .wc-watermark-badge:hover .wc-badge-arrow {
-      transform: translate(1px, -1px);
-      opacity: 1;
-    }
-    @media (max-width: 480px) {
-      .wc-watermark-badge { bottom: 12px; font-size: 10.5px; padding: 5px 12px; }
-    }
-
   </style>
 </head>
 <body>
@@ -622,8 +590,8 @@
     <div class="blob blob-2"></div>
   </div>
 
-  <audio id="bgAudio" loop preload="none" src="https://assets.mixkit.co/music/preview/mixkit-serene-view-443.mp3"></audio>
-  <div class="music-ctrl" id="musicToggle" title="Sound">🎵</div>
+  ` + (hasBgMusic ? `<audio id="bgAudio" loop preload="auto" src="` + escapeHtml(resolvedSongUrl) + `"></audio>
+  <div class="music-ctrl" id="musicToggle" title="Toggle Music">🎵</div>` : '') + `
 
   <div class="chapter-hud" id="chapterHud">
     <span>EDITION 01</span> // <span id="chapterName">PREMIERE</span>
@@ -633,7 +601,7 @@
   <div class="scene-wrap active" id="sc1">
     <div class="glass-card">
       <p class="top-label">EDITION 01 // PREMIERE</p>
-      <h1 class="glass-title">` + escapeHtml(firstName) + `<br><span>` + escapeHtml(restName) + `.</span></h1>
+      <h1 class="glass-title">` + (restName ? escapeHtml(firstName) + `<br><span>` + escapeHtml(restName) + `.</span>` : `<span>` + escapeHtml(firstName) + `.</span>`) + `</h1>
       <div class="separator"></div>
       <p class="sub-text">` + escapeHtml(c.tagline) + `</p>
       <button class="nav-btn" onclick="nextScene(2)">START JOURNEY →</button>
@@ -713,7 +681,7 @@
       <div class="stack-scratch">
         <div class="promise-card" id="card1">
           <div class="gift-content">
-            <div style="font-size:24px; margin-bottom:2px;">🛍️</div>
+            <div style="font-size:24px; margin-bottom:2px;">` + escapeHtml(c.treat1Emoji || "🛍️") + `</div>
             <div style="font-family:'Playfair Display',serif; font-weight:700; font-size:1.25rem; color:#ffb199;">` + escapeHtml(c.treat1Title || "Shopping Spree!") + `</div>
             <div style="font-size:0.75rem; color:rgba(255,255,255,0.75);">` + escapeHtml(c.treat1Desc || "My treat. Pick your favorites.") + `</div>
             <div class="card-status-badge" id="badge1" style="display:none; margin-top:6px; font-size:10px; font-weight:700; letter-spacing:2px; color:var(--accent-gold); text-transform:uppercase;">✨ Chosen Treat ✨</div>
@@ -727,7 +695,7 @@
         </div>
         <div class="promise-card" id="card2">
           <div class="gift-content">
-            <div style="font-size:24px; margin-bottom:2px;">🍽️</div>
+            <div style="font-size:24px; margin-bottom:2px;">` + escapeHtml(c.treat2Emoji || "🍽️") + `</div>
             <div style="font-family:'Playfair Display',serif; font-weight:700; font-size:1.25rem; color:#ffb199;">` + escapeHtml(c.treat2Title || "Royal Dinner!") + `</div>
             <div style="font-size:0.75rem; color:rgba(255,255,255,0.75);">` + escapeHtml(c.treat2Desc || "Your favorite restaurant, anytime.") + `</div>
             <div class="card-status-badge" id="badge2" style="display:none; margin-top:6px; font-size:10px; font-weight:700; letter-spacing:2px; color:var(--accent-gold); text-transform:uppercase;">✨ Chosen Treat ✨</div>
@@ -788,7 +756,7 @@
     <div class="terminal-card" id="termBox">
       <p class="top-label">Chapter 09 // Vault Access</p>
       <h2 style="font-family:'Playfair Display',serif; font-size:1.6rem; font-style:italic;">Secret Passcode</h2>
-      <p style="font-size:11.5px; color:var(--accent-gold); margin-top:6px; font-family:'Space Mono',monospace;">🔑 Hint: ` + escapeHtml((c.hint && c.hint.includes(c.passcode || "2026")) ? c.hint : `${c.hint || "The year of magic"} (Passcode: ${c.passcode || "2026"})`) + `</p>
+      <p style="font-size:11.5px; color:var(--accent-gold); margin-top:6px; font-family:'Space Mono',monospace;">🔑 Hint: ` + escapeHtml(c.hint || "The year of magic") + `</p>
       <input type="password" id="passInp" class="pass-input" placeholder="PASSCODE" maxlength="12" autocomplete="off">
       <div id="passStat" style="font-size:12px; min-height:18px; margin-bottom:12px; color:var(--accent-gold); letter-spacing:2px;"></div>
       <button class="nav-btn" onclick="checkPass()">Verify & Decrypt →</button>
@@ -892,7 +860,7 @@
       setInterval(verifyWatermark, 3000);
     })();
     ` : '') + `
-    const CORRECT_CODE = "` + escapeHtml(c.passcode || "2026") + `";
+    const CORRECT_CODE = ` + JSON.stringify(String(c.passcode || "2026")) + `;
     const CHAPTER_NAMES = {1:"PREMIERE", 2:"MEMORY", 3:"AFFECTION", 4:"VENTRICLE", 5:"BIOMETRIC", 6:"PROMISES", 7:"ARCHIVES", 8:"WISH", 9:"SECURITY", 10:"THE LETTER"};
     const disabledScenes = ` + JSON.stringify(Array.isArray(c.disabledScenes) ? c.disabledScenes.map(Number) : []) + `;
     let cur = 1;
@@ -910,6 +878,14 @@
         cur = n;
         const chName = document.getElementById('chapterName');
         if (chName) chName.textContent = CHAPTER_NAMES[n] || "JOURNEY";
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({ type: 'wc_scene_change', scene: n }, '*');
+          }
+          if (window.top && window.top !== window && window.top !== window.parent) {
+            window.top.postMessage({ type: 'wc_scene_change', scene: n }, '*');
+          }
+        } catch(e) {}
         trySound();
 
         if(n === 2) {
@@ -928,24 +904,33 @@
     };
     function nextScene(n) { return window.nextScene(n); }
 
-    // Audio
+    // Background Audio (khat.mp3 default, custom URL/upload, or disabled when 'none')
     const aud = document.getElementById('bgAudio');
     const mBtn = document.getElementById('musicToggle');
     let audOn = false;
+    let userMuted = false;
     function trySound() {
       try {
-        if(!audOn && aud && typeof aud.play === 'function') {
+        if (!aud || userMuted || audOn) return;
+        if (typeof aud.play === 'function') {
           const p = aud.play();
-          if(p && typeof p.then === 'function') {
-            p.then(() => { audOn = true; if(mBtn) mBtn.textContent = '🔊'; }).catch(() => {});
+          if (p && typeof p.then === 'function') {
+            p.then(() => { audOn = true; if (mBtn) mBtn.textContent = '🔊'; }).catch(() => {});
           }
         }
       } catch(e) {}
     }
-    if(mBtn && aud) {
+    if (mBtn && aud) {
       mBtn.addEventListener('click', () => {
-        if(aud.paused) { aud.play(); mBtn.textContent = '🔊'; audOn = true; }
-        else { aud.pause(); mBtn.textContent = '🔈'; }
+        if (aud.paused) {
+          userMuted = false;
+          aud.play().then(() => { audOn = true; mBtn.textContent = '🔊'; }).catch(() => {});
+        } else {
+          userMuted = true;
+          aud.pause();
+          audOn = false;
+          mBtn.textContent = '🔇';
+        }
       });
     }
 
@@ -1120,6 +1105,12 @@
         ctrl.update(); ren.render(sc, cam);
       }
       animH();
+
+      window.addEventListener('resize', () => {
+        cam.aspect = window.innerWidth / window.innerHeight;
+        cam.updateProjectionMatrix();
+        ren.setSize(window.innerWidth, window.innerHeight);
+      });
     }
 
     // Scratch (Choose 1 Treat with Auto-Lockout of Second Option)
@@ -1249,7 +1240,10 @@
     }
 
     // Carousel 3D
+    let carInited = false;
     function initCar() {
+    if (carInited) return;
+    carInited = true;
     // 3D Carousel (Strict 6 Memory Slots with Smooth Physics & Auto-Orbit)
     const car = document.getElementById("carousel3D");
     if (car) {
@@ -1492,6 +1486,8 @@
       }
       const petContainer = document.getElementById('petal-container');
       if (petContainer) petContainer.innerHTML = '';
+      const sc10El = document.getElementById('sc10');
+      if (sc10El) sc10El.scrollTop = 0;
 
       // 8. Transition back to Scene 1
       window.nextScene(1);

@@ -6097,27 +6097,6 @@
             </button>
           </div>
 
-          <!-- CHAPTER / SCENE SEQUENCE & VISIBILITY MANAGER -->
-          <div class="tmpl-sec-group" id="tmplSceneManagerGroup">
-            <div class="tmpl-sec-header">
-              <div class="tmpl-sec-header-left">
-                <span style="color:var(--gold);">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
-                </span>
-                <span>Story Chapters & Sequence</span>
-              </div>
-              <div class="tmpl-sec-chevron">⌄</div>
-            </div>
-            <div class="tmpl-sec-body">
-              <p style="font-size:11.5px; color:var(--cream-dim); margin:0 0 6px 0; line-height:1.5;">
-                Customize which chapters appear in this experience. Tap any chapter below to toggle or skip it.
-              </p>
-              <div class="scene-toggles-bar" id="tmplSceneTogglesBar">
-                <!-- Dynamically populated via JS according to template -->
-              </div>
-            </div>
-          </div>
-
           <!-- GROUP 1: Identity & Premiere Opening -->
           <div class="tmpl-sec-group">
             <div class="tmpl-sec-header">
@@ -6150,6 +6129,10 @@
                   <input type="text" id="tmplPolaroidCaption" value="Pure Grace." placeholder="e.g. Pure Grace. / Pure Magic.">
                 </div>
               </div>
+              <div class="tmpl-input-group" id="tmplCoverSubtitleGroup" style="display:none;">
+                <label id="tmplCoverSubtitleLabel">Scene 1 Top Label (Above Name)</label>
+                <input type="text" id="tmplCoverSubtitle" value="Advance Wish For" placeholder="e.g. Advance Wish For / Happy Birthday">
+              </div>
             </div>
           </div>
 
@@ -6180,6 +6163,10 @@ we are always connected by the heart.">
                   <input type="text" id="tmplHeartTitle" value="The Reserved Chamber" placeholder="e.g. The Reserved Chamber / An Eternal Orbit">
                 </div>
               </div>
+              <div class="tmpl-input-group" id="tmplScratchNoteHeadingGroup" style="display:none;">
+                <label id="tmplScratchNoteHeadingLabel">Secret Note Heading (Inside Scratch Card)</label>
+                <input type="text" id="tmplScratchNoteHeading" value="A Timeless Bond" placeholder="e.g. A Timeless Bond">
+              </div>
             </div>
           </div>
 
@@ -6196,6 +6183,10 @@ we are always connected by the heart.">
             </div>
             <div class="tmpl-sec-body">
               <div class="tmpl-field-row">
+                <div class="tmpl-input-group" style="max-width:74px; flex:0 0 74px;">
+                  <label>Emoji</label>
+                  <input type="text" id="tmplTreat1Emoji" value="🛍️" maxlength="4" style="text-align:center; font-size:18px; padding:8px 4px;">
+                </div>
                 <div class="tmpl-input-group">
                   <label>Treat 1 Title</label>
                   <input type="text" id="tmplTreat1Title" value="Shopping Spree!">
@@ -6206,6 +6197,10 @@ we are always connected by the heart.">
                 </div>
               </div>
               <div class="tmpl-field-row">
+                <div class="tmpl-input-group" style="max-width:74px; flex:0 0 74px;">
+                  <label>Emoji</label>
+                  <input type="text" id="tmplTreat2Emoji" value="🍽️" maxlength="4" style="text-align:center; font-size:18px; padding:8px 4px;">
+                </div>
                 <div class="tmpl-input-group">
                   <label>Treat 2 Title</label>
                   <input type="text" id="tmplTreat2Title" value="Royal Dinner!">
@@ -6296,28 +6291,43 @@ we are always connected by the heart.">
                   <textarea id="tmplLetter4" rows="2">Never stop exploring. Never settle for the ordinary. May this year shower you with laughter, boundless success, and unforgettable moments.</textarea>
                 </div>
               </div>
-              <div class="tmpl-input-group">
-                <label>Sender Sign-off / Signature</label>
-                <input type="text" id="tmplSender" value="Forever Yours" placeholder="e.g. Forever Yours / With Endless Love, Alex">
+              <div class="tmpl-field-row" id="tmplGoldenClausesRow" style="display:none;">
+                <div class="tmpl-input-group" id="tmplClause4Group">
+                  <label id="tmplClause4Label">Clause 04: True Empathy</label>
+                  <textarea id="tmplClause4" rows="2">I should have paused and considered how you felt, before speaking.</textarea>
+                </div>
+                <div class="tmpl-input-group" id="tmplClause5Group">
+                  <label id="tmplClause5Label">Clause 05: The Truce</label>
+                  <textarea id="tmplClause5" rows="2">From the bottom of my heart, I am truly sorry. Can we make things right? ❤️</textarea>
+                </div>
               </div>
-
-              <!-- Grand Finale Question & 10/10 Box -->
-              <div id="tmplFinaleBoxGroup" style="margin-top:14px; padding-top:14px; border-top:1px dashed rgba(255,255,255,0.15);">
-                <div style="font-size:12px; font-weight:700; color:var(--gold); margin-bottom:8px; display:flex; align-items:center; gap:6px;">
-                  <span>✨</span>
-                  <span>Grand Finale Question / 10/10 Box</span>
-                </div>
-                <div class="tmpl-input-group" style="margin-bottom:8px;">
-                  <label id="tmplFinaleIntroLabel">Finale Question Heading</label>
-                  <input type="text" id="tmplFinaleIntro" value="Anddd in the end I have a small question 🙈" placeholder="e.g. Anddd in the end I have a small question 🙈">
-                </div>
-                <div class="tmpl-input-group" style="margin-bottom:8px;">
-                  <label id="tmplFinaleQuestionLabel">Finale Question Hook</label>
-                  <input type="text" id="tmplFinaleQuestion" value="Know what you are to me? 🥹✨" placeholder="e.g. Know what you are to me? 🥹✨">
+              <div class="tmpl-input-group" id="tmplSuccessMessageGroup" style="display:none;">
+                <label id="tmplSuccessMessageLabel">Final Forgiveness Message (Chapter 04 Success)</label>
+                <textarea id="tmplSuccessMessage" rows="2">You are truly extraordinary and have the kindest heart in the world. Thank you for forgiving me. ❤️</textarea>
+              </div>
+              <div class="tmpl-field-row">
+                <div class="tmpl-input-group" id="tmplSignOffPrefixGroup" style="display:none;">
+                  <label id="tmplSignOffPrefixLabel">Sign-off Line</label>
+                  <input type="text" id="tmplSignOffPrefix" value="With all my love," placeholder="e.g. With all my love,">
                 </div>
                 <div class="tmpl-input-group">
-                  <label id="tmplFinaleAnswerLabel">Finale 10/10 Golden Answer</label>
-                  <input type="text" id="tmplFinaleAnswer" value="An absolute 10/10, forever and always! 💖👑" placeholder="e.g. An absolute 10/10, forever and always! 💖👑">
+                  <label>Sender Sign-off / Signature</label>
+                  <input type="text" id="tmplSender" value="Forever Yours" placeholder="e.g. Forever Yours / With Endless Love, Alex">
+                </div>
+              </div>
+
+              <div class="tmpl-input-group" id="tmplVgTimeQuoteGroup" style="display:none; margin-top:10px;">
+                <label id="tmplVgTimeQuoteLabel">Scene 6 Time Quote</label>
+                <textarea id="tmplVgTimeQuote" rows="2">"Every second of your existence has made the world a whole lot brighter, Sophia."</textarea>
+              </div>
+              <div class="tmpl-field-row" id="tmplVgExtrasRow" style="display:none;">
+                <div class="tmpl-input-group" id="tmplVgBadgeGroup">
+                  <label id="tmplVgBadgeLabel">Scene 9 Badge Label</label>
+                  <input type="text" id="tmplVgBadge" value="• FOREVER BESTIE •" placeholder="e.g. • FOREVER BESTIE •">
+                </div>
+                <div class="tmpl-input-group" id="tmplVgLetterGreetingGroup">
+                  <label id="tmplVgLetterGreetingLabel">Scene 11 Greeting Line</label>
+                  <input type="text" id="tmplVgLetterGreeting" value="Hey Sophia 🥹❤️," placeholder="e.g. Hey Sophia 🥹❤️,">
                 </div>
               </div>
             </div>
@@ -6384,7 +6394,10 @@ we are always connected by the heart.">
                     <span>🎵</span>
                     <span>Khat (Acoustic Vinyl)</span>
                   </button>
-                  
+                  <button type="button" class="tmpl-song-chip" data-song="none" data-name="No Background Music">
+                    <span>🔇</span>
+                    <span>No Background Music</span>
+                  </button>
                 </div>
               </div>
 
@@ -7818,52 +7831,57 @@ we are always connected by the heart.">
       reader.onload = (e) => {
         const img = new Image();
         img.onload = () => {
-          let width = img.width;
-          let height = img.height;
-          if (width > maxWidth || height > maxHeight) {
-            if (width / height > maxWidth / maxHeight) {
-              height = Math.round((height * maxWidth) / width);
-              width = maxWidth;
-            } else {
-              width = Math.round((width * maxHeight) / height);
-              height = maxHeight;
+          try {
+            let width = img.width;
+            let height = img.height;
+            if (width > maxWidth || height > maxHeight) {
+              if (width / height > maxWidth / maxHeight) {
+                height = Math.round((height * maxWidth) / width);
+                width = maxWidth;
+              } else {
+                width = Math.round((width * maxHeight) / height);
+                height = maxHeight;
+              }
             }
-          }
 
-          let canvas = document.createElement('canvas');
-          canvas.width = width;
-          canvas.height = height;
-          let ctx = canvas.getContext('2d');
-          ctx.imageSmoothingEnabled = true;
-          ctx.imageSmoothingQuality = 'high';
-          ctx.drawImage(img, 0, 0, width, height);
+            let canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            let ctx = canvas.getContext('2d');
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+            ctx.drawImage(img, 0, 0, width, height);
 
-          let quality = 0.65;
-          let dataUrl = canvas.toDataURL('image/jpeg', quality);
+            let quality = 0.65;
+            let dataUrl = canvas.toDataURL('image/jpeg', quality);
 
-          // Progressive reduction if byte length of base64 exceeds targetMaxBytes
-          let attempts = 0;
-          while (dataUrl.length * 0.75 > targetMaxBytes && attempts < 6) {
-            attempts++;
-            quality = Math.max(0.35, quality - 0.08);
-            if (quality <= 0.40) {
-              // Scale down dimensions and cleanly re-draw to avoid context clearing issues
-              width = Math.max(200, Math.round(width * 0.85));
-              height = Math.max(200, Math.round(height * 0.85));
-              const nextCanvas = document.createElement('canvas');
-              nextCanvas.width = width;
-              nextCanvas.height = height;
-              const nextCtx = nextCanvas.getContext('2d');
-              nextCtx.imageSmoothingEnabled = true;
-              nextCtx.imageSmoothingQuality = 'high';
-              nextCtx.drawImage(img, 0, 0, width, height);
-              canvas = nextCanvas;
-              ctx = nextCtx;
-              quality = 0.50;
+            // Progressive reduction if byte length of base64 exceeds targetMaxBytes
+            let attempts = 0;
+            while (dataUrl.length * 0.75 > targetMaxBytes && attempts < 6) {
+              attempts++;
+              quality = Math.max(0.35, quality - 0.08);
+              if (quality <= 0.40) {
+                // Scale down dimensions and cleanly re-draw to avoid context clearing issues
+                width = Math.max(200, Math.round(width * 0.85));
+                height = Math.max(200, Math.round(height * 0.85));
+                const nextCanvas = document.createElement('canvas');
+                nextCanvas.width = width;
+                nextCanvas.height = height;
+                const nextCtx = nextCanvas.getContext('2d');
+                nextCtx.imageSmoothingEnabled = true;
+                nextCtx.imageSmoothingQuality = 'high';
+                nextCtx.drawImage(img, 0, 0, width, height);
+                canvas = nextCanvas;
+                ctx = nextCtx;
+                quality = 0.50;
+              }
+              dataUrl = canvas.toDataURL('image/jpeg', quality);
             }
-            dataUrl = canvas.toDataURL('image/jpeg', quality);
+            resolve(dataUrl);
+          } catch (canvasErr) {
+            console.warn('compressImageFile fallback to raw dataUrl:', canvasErr);
+            resolve(e.target.result);
           }
-          resolve(dataUrl);
         };
         img.onerror = () => resolve(e.target.result);
         img.src = e.target.result;
@@ -10014,7 +10032,114 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
     if (expModal) expModal.style.display = 'none';
   };
 
-  window.downloadFreeCode = function() {
+  // Convert local/same-origin audio & photo assets to base64 ONLY during offline HTML download.
+  // Never mutates live preview or Firestore-published HTML.
+  window.inlineLocalMediaForExport = async function(html) {
+    if (!html || typeof html !== 'string') return html;
+    if (typeof fetch !== 'function' || !window.location || !/^https?:$/i.test(window.location.protocol)) {
+      return html;
+    }
+
+    const origin = window.location.origin;
+    const cache = new Map();
+
+    function shouldInlineUrl(rawUrl) {
+      if (!rawUrl) return false;
+      const u = String(rawUrl).trim();
+      if (!u || /^data:/i.test(u) || /^blob:/i.test(u) || /^#/i.test(u)) return false;
+      if (/^(none|off)$/i.test(u)) return false;
+      if (/^https?:\/\//i.test(u)) {
+        return u.startsWith(origin + '/');
+      }
+      if (/^\/\//.test(u)) return false;
+      return true;
+    }
+
+    async function toDataUrl(rawUrl) {
+      const cleanUrl = String(rawUrl).trim().replace(/&amp;/g, '&');
+      if (cache.has(cleanUrl)) return cache.get(cleanUrl);
+      const promise = (async () => {
+        try {
+          const absUrl = /^https?:\/\//i.test(cleanUrl)
+            ? cleanUrl
+            : new URL(cleanUrl, window.location.href).href;
+          const res = await fetch(absUrl);
+          if (!res.ok) return null;
+          const blob = await res.blob();
+          return await new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onloadend = () => resolve(typeof reader.result === 'string' ? reader.result : null);
+            reader.onerror = () => resolve(null);
+            reader.readAsDataURL(blob);
+          });
+        } catch (err) {
+          console.warn('inlineLocalMediaForExport skipped:', cleanUrl, err && err.message);
+          return null;
+        }
+      })();
+      cache.set(cleanUrl, promise);
+      return promise;
+    }
+
+    async function inlineMediaInSnippet(snippet) {
+      let out = snippet;
+      const attrRegex = /(<(?:audio|source|img)\b[^>]*?\bsrc\s*=\s*)(["'])([^"']+)\2/gi;
+      const matches = [...out.matchAll(attrRegex)];
+      const replacements = new Map();
+
+      await Promise.all(matches.map(async (m) => {
+        const srcVal = m[3];
+        if (!shouldInlineUrl(srcVal) || replacements.has(srcVal)) return;
+        const dataUrl = await toDataUrl(srcVal);
+        if (dataUrl) replacements.set(srcVal, dataUrl);
+      }));
+
+      if (replacements.size > 0) {
+        out = out.replace(attrRegex, (full, prefix, quote, srcVal) => {
+          return replacements.has(srcVal) ? (prefix + quote + replacements.get(srcVal) + quote) : full;
+        });
+      }
+      return out;
+    }
+
+    // 1. Inline media in the top-level document (audio + img)
+    let result = await inlineMediaInSnippet(html);
+
+    // 2. Also inline any local <img> sources inside Velvet Glass B64_SCENES iframe array
+    const b64Match = result.match(/window\.B64_SCENES\s*=\s*(\[[^\]]*\]);/);
+    if (b64Match) {
+      try {
+        const arr = JSON.parse(b64Match[1]);
+        let changed = false;
+        const updated = await Promise.all(arr.map(async (b64) => {
+          try {
+            const bin = atob(b64);
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            const decoded = new TextDecoder().decode(bytes);
+            const inlined = await inlineMediaInSnippet(decoded);
+            if (inlined === decoded) return b64;
+            changed = true;
+            const outBytes = new TextEncoder().encode(inlined);
+            let outBin = '';
+            for (let i = 0; i < outBytes.length; i++) outBin += String.fromCharCode(outBytes[i]);
+            return btoa(outBin);
+          } catch (e) {
+            return b64;
+          }
+        }));
+        if (changed) {
+          result = result.replace(b64Match[0], 'window.B64_SCENES = ' + JSON.stringify(updated) + ';');
+        }
+      } catch (e) {
+        console.warn('inlineLocalMediaForExport B64_SCENES skipped:', e && e.message);
+      }
+    }
+
+    return result;
+  };
+
+  window.downloadFreeCode = async function() {
     let cleanHtml = window.currentHtml || "";
     if (!cleanHtml && window.WishCraftTemplate_RoyalVelvet) {
       cleanHtml = window.WishCraftTemplate_RoyalVelvet.build({ showWatermark: true });
@@ -10024,31 +10149,46 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
       return;
     }
 
-    cleanHtml = typeof stripEditorArtifacts === 'function' ? stripEditorArtifacts(cleanHtml) : cleanHtml;
-    // Ensure free version has the watermark badge & sentinel
-    if (!cleanHtml.includes('wc-watermark-badge') && cleanHtml.includes('</body>')) {
-      const badge = `
+    const freeBtn = document.getElementById('downloadFreeCodeBtn') || document.getElementById('shareDownloadWatermarkBtn');
+    const origFreeText = freeBtn ? freeBtn.innerHTML : '';
+    if (freeBtn) {
+      freeBtn.disabled = true;
+      freeBtn.innerHTML = '<span>⏳ Embedding photos &amp; audio...</span>';
+    }
+
+    try {
+      cleanHtml = typeof stripEditorArtifacts === 'function' ? stripEditorArtifacts(cleanHtml) : cleanHtml;
+      // Ensure free version has the watermark badge & sentinel
+      if (!cleanHtml.includes('wc-watermark-badge') && cleanHtml.includes('</body>')) {
+        const badge = `
   <!-- Crafted with WishCraft (Free Standard License) -->
   <a href="https://wishcraft-12.netlify.app/" target="_blank" rel="noopener" class="wc-watermark-badge" id="wcWatermarkBadge" title="Craft your own interactive experience on WishCraft">
     <span class="wc-badge-dot"></span>
     <span>Crafted with <span class="wc-badge-brand">WishCraft</span></span>
     <span class="wc-badge-arrow">↗</span>
   </a>`;
-      cleanHtml = cleanHtml.replace('</body>', badge + '\n</body>');
-    }
+        cleanHtml = cleanHtml.replace('</body>', badge + '\n</body>');
+      }
 
-    window.downloadHtmlFile('wishcraft-experience.html', cleanHtml);
-    window.closeExportModal();
+      cleanHtml = await window.inlineLocalMediaForExport(cleanHtml);
+      window.downloadHtmlFile('wishcraft-experience.html', cleanHtml);
+      window.closeExportModal();
 
-    if (typeof window.appModal === 'function') {
-      window.appModal({
-        title: "Download Started",
-        msg: "Your standalone file 'wishcraft-experience.html' has been downloaded. You can double-click it to run offline or host on any web server!"
-      });
+      if (typeof window.appModal === 'function') {
+        window.appModal({
+          title: "Download Started",
+          msg: "Your self-contained file 'wishcraft-experience.html' (with embedded photos & audio) has been downloaded. You can double-click it to run 100% offline or share it directly!"
+        });
+      }
+    } finally {
+      if (freeBtn) {
+        freeBtn.disabled = false;
+        freeBtn.innerHTML = origFreeText;
+      }
     }
   };
 
-  window.downloadProCode = function() {
+  window.downloadProCode = async function() {
     let proHtml = window.currentHtml || "";
     if (!proHtml && window.WishCraftTemplate_RoyalVelvet) {
       proHtml = window.WishCraftTemplate_RoyalVelvet.build({ showWatermark: false });
@@ -10077,18 +10217,33 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
       return;
     }
 
-    proHtml = typeof stripEditorArtifacts === 'function' ? stripEditorArtifacts(proHtml) : proHtml;
-    // Strip watermark badge AND sentinel completely
-    proHtml = window.stripWatermarkFromHtml(proHtml);
+    const proBtn = document.getElementById('downloadProCodeBtn');
+    const origProText = proBtn ? proBtn.innerHTML : '';
+    if (proBtn) {
+      proBtn.disabled = true;
+      proBtn.innerHTML = '<span>⏳ Embedding photos &amp; audio...</span>';
+    }
 
-    window.downloadHtmlFile('wishcraft-whitelabel.html', proHtml);
-    window.closeExportModal();
+    try {
+      proHtml = typeof stripEditorArtifacts === 'function' ? stripEditorArtifacts(proHtml) : proHtml;
+      // Strip watermark badge AND sentinel completely
+      proHtml = window.stripWatermarkFromHtml(proHtml);
+      proHtml = await window.inlineLocalMediaForExport(proHtml);
 
-    if (typeof window.appModal === 'function') {
-      window.appModal({
-        title: "Pro Source Downloaded",
-        msg: "Downloaded 'wishcraft-whitelabel.html' with 100% clean white-label code. Ready for custom domain hosting!"
-      });
+      window.downloadHtmlFile('wishcraft-whitelabel.html', proHtml);
+      window.closeExportModal();
+
+      if (typeof window.appModal === 'function') {
+        window.appModal({
+          title: "Pro Source Downloaded",
+          msg: "Downloaded 'wishcraft-whitelabel.html' with 100% clean white-label code and embedded offline photos & audio. Ready to share or host anywhere!"
+        });
+      }
+    } finally {
+      if (proBtn) {
+        proBtn.disabled = false;
+        proBtn.innerHTML = origProText;
+      }
     }
   };
 
@@ -10527,6 +10682,7 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
             }
             window.customTmplPhotos[i] = null;
             renderPhotoSlots();
+            if (typeof window.renderTemplateStudioLive === "function") window.renderTemplateStudioLive(100);
           });
         }
         slotEl.addEventListener("click", () => {
@@ -10579,6 +10735,7 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
           if (compressed) {
             window.customTmplPhotos[activeSlotTargetIdx] = compressed;
             renderPhotoSlots();
+            if (typeof window.renderTemplateStudioLive === "function") window.renderTemplateStudioLive(100);
           }
         } catch (err) {
           console.warn("Failed to compress single slot image:", err);
@@ -10591,22 +10748,36 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
   if (tmplBatchPhotoUpload) {
     tmplBatchPhotoUpload.addEventListener("change", async (e) => {
       const maxSlots = getPhotoSlotLimit();
-      const files = Array.from(e.target.files || []).slice(0, maxSlots);
-      if (!files.length) return;
-      if (tmplPhotoStatusText) tmplPhotoStatusText.textContent = "Optimizing and compressing up to 6 images...";
-      for (let i = 0; i < files.length && i < maxSlots; i++) {
-        if (!files[i].type.startsWith("image/")) continue;
-        try {
-          const compressed = await compressImageFile(files[i], 500, 500, 40000);
-          if (compressed) {
-            window.customTmplPhotos[i] = compressed;
-          }
-        } catch (err) {
-          console.warn("Batch compress error:", err);
-        }
+      const rawFiles = Array.from(e.target.files || []);
+      const imgExtRe = /\.(jpe?g|png|webp|gif|bmp|avif|heic|heif)$/i;
+      const files = rawFiles.filter(f => (f.type && f.type.startsWith("image/")) || imgExtRe.test(f.name || "")).slice(0, maxSlots);
+      if (!files.length) {
+        tmplBatchPhotoUpload.value = "";
+        return;
       }
-      renderPhotoSlots();
-      tmplBatchPhotoUpload.value = "";
+      try {
+        let slotIdx = 0;
+        for (let i = 0; i < files.length && slotIdx < maxSlots; i++) {
+          if (tmplPhotoStatusText) {
+            tmplPhotoStatusText.textContent = `Optimizing photo ${i + 1} of ${files.length}...`;
+          }
+          try {
+            const compressed = await compressImageFile(files[i], 500, 500, 40000);
+            if (compressed) {
+              window.customTmplPhotos[slotIdx] = compressed;
+              slotIdx++;
+              renderPhotoSlots();
+            }
+          } catch (err) {
+            console.warn("Batch compress error:", err);
+          }
+        }
+        renderPhotoSlots();
+        // Force live preview rebuild AFTER all selected photos finish compressing
+        if (typeof window.renderTemplateStudioLive === "function") window.renderTemplateStudioLive(0);
+      } finally {
+        tmplBatchPhotoUpload.value = "";
+      }
     });
   }
 
@@ -10618,6 +10789,7 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
       }
       window.customTmplPhotos = new Array(10).fill(null);
       renderPhotoSlots();
+      if (typeof window.renderTemplateStudioLive === "function") window.renderTemplateStudioLive(100);
     });
   }
 
@@ -10629,26 +10801,30 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
       return window.WishCraftTemplate_GoldenTruce.build({
         recipientName: rec,
         senderName: (custom && (custom.sender || custom.senderName)) || "",
-        chapter1Subtitle: `Chapter 01 • For ${rec}`,
-        chapter1Title: (custom && custom.tagline && custom.tagline.includes('<br>')) ? custom.tagline : `Can We Clear The Air?<br>Here is <span>my sincere truth.</span>`,
+        chapter1Subtitle: (custom && custom.polaroidText) || `Chapter 01 • For ${rec}`,
+        chapter1Title: (custom && custom.tagline) ? custom.tagline : `Can We Clear The Air?<br>Here is <span>my sincere truth.</span>`,
         chapter1Subtext: (custom && custom.quote) || `${rec}, would you please hear me out just for a moment? 🥺`,
         chapter2Subtitle: "Chapter 02 • Confession",
         chapter2Title: "My Confession",
         confessionHeading: (custom && custom.heartTitle) || "I am so genuinely sorry.",
         confessionMessage: (custom && (custom.heartQuote || custom.confessionMessage || custom.scratchNote)),
         clause1Title: "Clause 01: Sincere Apology",
-        clause1Text: (custom && custom.letter1) ? `No excuses, no defenses—<span>${custom.letter1.slice(0, 95)}</span>` : "No excuses, no defenses—just an honest promise to <span>always communicate with kindness.</span>",
+        clause1Text: (custom && custom.letter1) ? `<span>${custom.letter1}</span>` : "No excuses, no defenses—just an honest promise to <span>always communicate with kindness.</span>",
         clause2Title: "Clause 02: Pure Intentions",
-        clause2Text: (custom && custom.letter2) ? `<span>${custom.letter2.slice(0, 95)}</span>` : "My words may have stumbled, but my heart has only <span>respect and warmth for you.</span>",
+        clause2Text: (custom && custom.letter2) ? `<span>${custom.letter2}</span>` : "My words may have stumbled, but my heart has only <span>respect and warmth for you.</span>",
         clause3Title: "Clause 03: Mutual Harmony",
-        clause3Text: (custom && custom.letter3) ? `<span>${custom.letter3.slice(0, 95)}</span>` : "Clear, open conversations from here on out—<span>no more misunderstandings.</span>",
+        clause3Text: (custom && custom.letter3) ? `<span>${custom.letter3}</span>` : "Clear, open conversations from here on out—<span>no more misunderstandings.</span>",
         clause4Title: "Clause 04: True Empathy",
-        clause4Text: "I should have paused and considered how you felt, <span>before speaking.</span>",
+        clause4Text: (custom && custom.clause4Text) ? `<span>${custom.clause4Text}</span>` : "I should have paused and considered how you felt, <span>before speaking.</span>",
         clause5Title: "Clause 05: The Truce",
-        clause5Text: "From the bottom of my heart, I am truly sorry.<br>Can we <span>make things right?</span> ❤️",
+        clause5Text: (custom && custom.clause5Text) ? `<span>${custom.clause5Text}</span>` : "From the bottom of my heart, I am truly sorry.<br>Can we <span>make things right?</span> ❤️",
         finalPromise: (custom && (custom.letter4 || custom.wishMessage)) || `I promise to always protect our bond and never take your trust for granted.<br><br>Can we hit reset and start fresh? 🥺`,
         successSubtitle: "Forever Grateful ✨",
         successTitle: "Thank You.",
+        successMessage: (custom && custom.successMessage) || "You are truly extraordinary and have the kindest heart in the world. Thank you for forgiving me. ❤️",
+        signOffPrefix: (custom && custom.signOffPrefix) || "With Deep Sincerity,",
+        songUrl: (custom && custom.songUrl !== undefined) ? custom.songUrl : "khat.mp3",
+        musicUrl: (custom && custom.musicUrl !== undefined) ? custom.musicUrl : "",
         showWatermark: (custom && typeof custom.showWatermark === 'boolean') ? custom.showWatermark : true,
         disabledScenes: (custom && custom.disabledScenes) ? custom.disabledScenes : []
       });
@@ -10777,24 +10953,31 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
       quote: 'Having a best friend like you makes the whole journey of life vastly more rich, velvet, and unforgettable.',
       heartTitle: 'The Sovereign Keepsake',
       heartQuote: 'You are not just an incredible person in my life; you bring a warmth, laughter, and rare brilliance that makes every single day vastly more colorful.',
-      wishMessage: 'Happy Birthday!',
       targetDateTime: '2012-10-15T13:24:00',
       birthDay: 15,
       birthMonth: 'October',
       birthYear: 2012,
       passcode: '151012',
       passcodeHint: 'Day of Birth (DDMMYY) — 151012',
+      treat1Emoji: '💅',
       treat1Title: 'Luxury Nail Session',
       scratchGift1Name: 'Luxury Nail Session',
       treat1Desc: 'Full custom manicure, gel extensions & luxury pamper day!',
       scratchGift1Note: 'Full custom manicure, gel extensions & luxury pamper day!',
+      treat2Emoji: '💄',
       treat2Title: 'Designer Lip Gloss',
       scratchGift2Name: 'Designer Lip Gloss',
       treat2Desc: 'Exclusive designer cosmetics & favorite sweet treats!',
       scratchGift2Note: 'Exclusive designer cosmetics & favorite sweet treats!',
-      finaleIntro: 'Anddd in the end I have a small question 🙈',
-      finaleQuestion: 'Know what you are to me? 🥹✨',
-      finaleAnswer: 'An absolute 10/10, forever and always! 💖👑',
+      tagline: 'Unstoppable aura, genuine soul, best friend forever.',
+      polaroidCaption: '"To the coolest, most iconic bestie — Sophia, the one true Divaaa." ✨👑',
+      vgTimeQuote: '"Every second of your existence has made the world a whole lot brighter, Sophia."',
+      wishMessage: 'May this year bring you endless victories, boundless laughter, and everything your fierce heart desires.',
+      vgBadge: '• FOREVER BESTIE •',
+      quote: 'Thank you for being my constant, my absolute favorite person to talk to, and always bringing your genuine brilliance everywhere you go. You mean the world to me, Sophia!',
+      heartTitle: 'To my favourite person, Sophia ❤️🧿',
+      vgLetterGreeting: 'Hey Sophia 🥹❤️,',
+      signOffPrefix: 'With Love & Respect,',
       letter1: 'You are not just an incredible person in my life; you bring a warmth, laughter, and rare brilliance that makes every single day vastly more colorful.',
       letter2: 'From our quietest conversations to our biggest milestones, having you along for the journey is one of the greatest blessings imaginable.',
       letter3: 'Always stay the fierce, genuine, radiant soul that you are. May all your dreams unfold with effortless grace and triumph.',
@@ -10818,6 +11001,10 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
       letter2: 'My words may have stumbled, but my heart has only respect and warmth for you.',
       letter3: 'Clear, open conversations from here on out—no more misunderstandings.',
       letter4: 'I promise to always protect our bond and never take your trust for granted.',
+      clause4Text: 'I should have paused and considered how you felt, before speaking.',
+      clause5Text: 'From the bottom of my heart, I am truly sorry. Can we make things right? ❤️',
+      successMessage: 'You are truly extraordinary and have the kindest heart in the world. Thank you for forgiving me. ❤️',
+      signOffPrefix: 'With Deep Sincerity,',
       sender: 'With Deep Sincerity'
     },
     'sapphire-vault': {
@@ -10825,6 +11012,7 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
       title: 'Sapphire Protocol // Luxury Birthday Vault',
       recipientName: 'Alex',
       occasion: 'Sweet 16th Birthday',
+      coverSubtitle: 'Advance Wish For',
       tagline: 'Your special day is just around the corner, but celebrating someone as extraordinary as you simply cannot be confined to just one day.',
       polaroidCaption: 'For An Incredible Soul',
       quote: 'A regular text could never do justice to someone like you. Today demands an entire experience. Let the celebration officially commence.',
@@ -10847,17 +11035,19 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
       occasion: 'Anniversary & Eternity',
       tagline: 'A Journey of Moments',
       polaroidCaption: 'Where It Began',
-      quote: 'Every shared laugh and quiet glance has been a chapter in our favorite story.',
-      heartQuote: 'A lifetime of adventures still ahead, held forever in our private vault.',
+      quote: 'Every quiet conversation, shared laugh, and unforgettable memory has been a chapter in our favorite story. Here is to us, today and always.',
+      heartQuote: 'Every second with you is a moment held close to my heart. A lifetime of laughter, shared dreams, and quiet wonders still to come.\n\nForever and always.',
       heartTitle: 'Secured File',
+      scratchNoteHeading: 'A Timeless Bond',
       wishMessage: 'Forever & Always',
       startDate: '2023-06-29T20:25:00',
       passcode: '290623',
-      hint: 'The date it all started',
+      hint: 'The date it all started 290623',
       letter1: 'I wanted to create something truly magical and permanent for you today. A simple message could never capture the depth of what you mean to me.',
       letter2: 'From the very first day our paths crossed, my world shifted into warmer, brighter colors. Your laughter brings peace to the loudest days, and your kindness is a steady anchor.',
       letter3: 'Every milestone we reach, every adventure we embark on, and every quiet moment in between is etched into my heart. With you, time feels both boundless and too short.',
       letter4: 'Never forget how extraordinary, how deeply cherished, and how truly irreplaceable you are. May our journey continue to unfold with boundless love and wonder.',
+      signOffPrefix: 'With all my love,',
       sender: 'Forever Yours'
     },
     'royal-velvet': {
@@ -11036,9 +11226,9 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
         { num: 2, name: "02. The Portrait" },
         { num: 3, name: "03. Affection Quote" },
         { num: 4, name: "04. 3D Heart Chamber" },
-        { num: 5, name: "05. Constellation Orbit" },
-        { num: 6, name: "06. Interactive Polaroids" },
-        { num: 7, name: "07. Royal Treats" },
+        { num: 5, name: "05. Biometric Scanner" },
+        { num: 6, name: "06. Scratch Card Treats" },
+        { num: 7, name: "07. 3D Memory Carousel" },
         { num: 8, name: "08. The Candle Wish" },
         { num: 9, name: "09. Security Vault" },
         { num: 10, name: "10. Sovereign Scroll" }
@@ -11270,16 +11460,22 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
 
     const rName = getVal('tmplRecipient', preset.recipientName || "My Dearest");
     const occ = getVal('tmplOccasion', preset.occasion || "Birthday Premiere");
+    const coverSubtitle = getVal('tmplCoverSubtitle', preset.coverSubtitle || "Advance Wish For");
     const tag = getVal('tmplTagline', preset.tagline || "A celebration of grace, laughter, and timeless memories.");
     const polaroid = getVal('tmplPolaroidCaption', preset.polaroidCaption || "Pure Grace.");
     const sender = getVal('tmplSender', preset.sender || "Forever Yours");
+    const signOffPrefixEl = document.getElementById('tmplSignOffPrefix');
+    const signOffPrefix = signOffPrefixEl ? signOffPrefixEl.value.trim() : (preset.signOffPrefix || "With all my love,");
     const pass = getVal('tmplPasscode', preset.passcode || "2026");
     const hint = getVal('tmplHint', preset.hint || "The year of magic");
     const quote = getVal('tmplQuote', preset.quote || "To the world you may be one person, but to me you make everything better.");
     const heartQuote = getVal('tmplHeartQuote', preset.heartQuote || "Side by side or miles apart,\nwe are always connected by the heart.");
     const heartTitle = getVal('tmplHeartTitle', preset.heartTitle || "The Reserved Chamber");
+    const scratchNoteHeading = getVal('tmplScratchNoteHeading', preset.scratchNoteHeading || "A Timeless Bond");
+    const treat1E = getVal('tmplTreat1Emoji', preset.treat1Emoji || "🛍️");
     const treat1T = getVal('tmplTreat1Title', preset.treat1Title || "Shopping Spree!");
     const treat1D = getVal('tmplTreat1Desc', preset.treat1Desc || "My treat. Pick your favorites.");
+    const treat2E = getVal('tmplTreat2Emoji', preset.treat2Emoji || "🍽️");
     const treat2T = getVal('tmplTreat2Title', preset.treat2Title || "Royal Dinner!");
     const treat2D = getVal('tmplTreat2Desc', preset.treat2Desc || "Your favorite restaurant, anytime.");
     const wishMsg = getVal('tmplWishMessage', preset.wishMessage || "May Every Dream Flourish");
@@ -11288,9 +11484,12 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
     const letter2 = getVal('tmplLetter2', preset.letter2 || "");
     const letter3 = getVal('tmplLetter3', preset.letter3 || "");
     const letter4 = getVal('tmplLetter4', preset.letter4 || "");
-    const finaleIntro = getVal('tmplFinaleIntro', preset.finaleIntro || "Anddd in the end I have a small question 🙈");
-    const finaleQuestion = getVal('tmplFinaleQuestion', preset.finaleQuestion || "Know what you are to me? 🥹✨");
-    const finaleAnswer = getVal('tmplFinaleAnswer', preset.finaleAnswer || "An absolute 10/10, forever and always! 💖👑");
+    const clause4Text = getVal('tmplClause4', preset.clause4Text || "");
+    const clause5Text = getVal('tmplClause5', preset.clause5Text || "");
+    const successMessage = getVal('tmplSuccessMessage', preset.successMessage || "");
+    const vgTimeQuote = getVal('tmplVgTimeQuote', preset.vgTimeQuote || "");
+    const vgBadge = getVal('tmplVgBadge', preset.vgBadge || "");
+    const vgLetterGreeting = getVal('tmplVgLetterGreeting', preset.vgLetterGreeting || "");
     const songUrl = window._customSongDataUrl || getVal('tmplSongUrlInput', preset.musicUrl || preset.songUrl || "khat.mp3");
 
     const tmplToggle = document.getElementById('tmplShowWatermark');
@@ -11328,16 +11527,21 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
       templateId: tmplId,
       recipientName: rName,
       occasion: occ,
+      coverSubtitle: coverSubtitle,
       tagline: tag,
       polaroidCaption: polaroid,
       sender: sender,
+      signOffPrefix: signOffPrefix,
       passcode: pass,
       hint: hint,
       quote: quote,
       heartQuote: heartQuote,
       heartTitle: heartTitle,
+      scratchNoteHeading: scratchNoteHeading,
+      treat1Emoji: treat1E,
       treat1Title: treat1T,
       treat1Desc: treat1D,
+      treat2Emoji: treat2E,
       treat2Title: treat2T,
       treat2Desc: treat2D,
       wishMessage: wishMsg,
@@ -11346,11 +11550,14 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
       letter2: letter2,
       letter3: letter3,
       letter4: letter4,
+      clause4Text: clause4Text,
+      clause5Text: clause5Text,
+      successMessage: successMessage,
       songUrl: songUrl,
       musicUrl: songUrl,
-      finaleIntro: finaleIntro,
-      finaleQuestion: finaleQuestion,
-      finaleAnswer: finaleAnswer,
+      vgTimeQuote: vgTimeQuote,
+      vgBadge: vgBadge,
+      vgLetterGreeting: vgLetterGreeting,
       disabledScenes: disabledList,
       photos: (window.customTmplPhotos || []).filter(Boolean),
       showWatermark: showWatermark,
@@ -11597,7 +11804,7 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
       }
 
       if (hTitleLabel) {
-        if (isVelvetGlass) hTitleLabel.textContent = 'Scene 11 Keepsake Title';
+        if (isVelvetGlass) hTitleLabel.textContent = 'Scene 11 Letter Heading (To...)';
         else if (isGoldenTruce) hTitleLabel.textContent = 'Chapter 2 Confession Heading';
         else if (isSapphire) hTitleLabel.textContent = 'Secured File Scratch Title';
         else if (isObsidian) hTitleLabel.textContent = 'Secured File Secret Heading';
@@ -11613,11 +11820,45 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
       }
 
       if (quoteGroup) {
-        quoteGroup.style.display = (isRoyal || isVelvetGlass) ? 'block' : 'none';
+        quoteGroup.style.display = (isRoyal || isVelvetGlass || isObsidian || isSapphire || isGoldenTruce) ? 'block' : 'none';
+        const qLabel = document.getElementById('tmplQuoteLabel');
+        if (qLabel) {
+          qLabel.textContent = isGoldenTruce ? 'Chapter 1 Subtext (Under Title)' : (isSapphire ? 'Scene 2 Protocol Message' : (isObsidian ? 'Scene 1 Opening Message' : (isVelvetGlass ? 'Scene 9 Constant Message' : 'Chapter 03 Affection Quote')));
+        }
+      }
+
+      const scratchNoteHeadingGroup = document.getElementById('tmplScratchNoteHeadingGroup');
+      if (scratchNoteHeadingGroup) {
+        scratchNoteHeadingGroup.style.display = isObsidian ? 'block' : 'none';
+      }
+
+      const signOffPrefixGroup = document.getElementById('tmplSignOffPrefixGroup');
+      if (signOffPrefixGroup) {
+        signOffPrefixGroup.style.display = (isObsidian || isGoldenTruce || isVelvetGlass) ? 'block' : 'none';
+      }
+
+      const vgTimeQuoteGroup = document.getElementById('tmplVgTimeQuoteGroup');
+      if (vgTimeQuoteGroup) vgTimeQuoteGroup.style.display = isVelvetGlass ? 'block' : 'none';
+      const vgExtrasRow = document.getElementById('tmplVgExtrasRow');
+      if (vgExtrasRow) vgExtrasRow.style.display = isVelvetGlass ? 'grid' : 'none';
+
+      const goldenClausesRow = document.getElementById('tmplGoldenClausesRow');
+      if (goldenClausesRow) {
+        goldenClausesRow.style.display = isGoldenTruce ? 'grid' : 'none';
+      }
+
+      const successMessageGroup = document.getElementById('tmplSuccessMessageGroup');
+      if (successMessageGroup) {
+        successMessageGroup.style.display = isGoldenTruce ? 'block' : 'none';
+      }
+
+      const coverSubtitleGroup = document.getElementById('tmplCoverSubtitleGroup');
+      if (coverSubtitleGroup) {
+        coverSubtitleGroup.style.display = isSapphire ? 'block' : 'none';
       }
 
       if (polLabel) {
-        polLabel.textContent = isGoldenTruce ? 'Chapter 1 Opening Subtitle' : 'Scene 2 Polaroid Headline';
+        polLabel.textContent = isGoldenTruce ? 'Chapter 1 Opening Subtitle' : (isVelvetGlass ? 'Scene 2 Polaroid Quote' : 'Scene 2 Polaroid Headline');
       }
 
       // Group 4 (Passcode & Clock) — Hidden completely for Golden Truce
@@ -11647,7 +11888,7 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
           passInp.value = preset.passcode || (isVelvetGlass ? '151012' : (isSapphire ? '120711' : '290623'));
         }
         if (hintInp) {
-          hintInp.value = preset.passcodeHint || preset.hint || (isVelvetGlass ? 'Day of Birth (DDMMYY) — 151012' : (isSapphire ? 'Day of Birth (DDMMYY) — 120711' : 'The date it all started'));
+          hintInp.value = preset.passcodeHint || preset.hint || (isVelvetGlass ? 'Day of Birth (DDMMYY) — 151012' : (isSapphire ? 'Day of Birth (DDMMYY) — 120711' : 'The date it all started 290623'));
         }
       } else if (isRoyal) {
         if (passLabel) passLabel.textContent = 'Secret Vault Passcode';
@@ -11688,7 +11929,7 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
       if (l1L) l1L.textContent = isGoldenTruce ? 'Clause 01: Sincere Apology' : 'Letter Paragraph 1';
       if (l2L) l2L.textContent = isGoldenTruce ? 'Clause 02: Pure Intentions' : 'Letter Paragraph 2';
       if (l3L) l3L.textContent = isGoldenTruce ? 'Clause 03: Mutual Harmony' : 'Letter Paragraph 3';
-      if (l4L) l4L.textContent = isGoldenTruce ? 'Clause 04 & Final Reconciliation Promise' : 'Letter Paragraph 4';
+      if (l4L) l4L.textContent = isGoldenTruce ? 'Final Reconciliation Promise (Chapter 04)' : 'Letter Paragraph 4';
 
       // Group 6: Photo Memories (COMPLETELY HIDDEN for Sapphire & Golden Truce)
       const photosGroup = document.getElementById('tmplPhotosGroup');
@@ -11721,26 +11962,32 @@ Do NOT wrap the output in markdown code fences. Output ONLY the raw JSON object.
       };
       fill('tmplRecipient', preset.recipientName);
       fill('tmplOccasion', preset.occasion);
+      fill('tmplCoverSubtitle', preset.coverSubtitle || 'Advance Wish For');
       fill('tmplTagline', preset.tagline);
       fill('tmplPolaroidCaption', preset.polaroidCaption);
       fill('tmplQuote', preset.quote);
       fill('tmplHeartQuote', preset.heartQuote);
       fill('tmplHeartTitle', preset.heartTitle);
+      fill('tmplScratchNoteHeading', preset.scratchNoteHeading || 'A Timeless Bond');
       fill('tmplWishMessage', preset.wishMessage);
+      fill('tmplSignOffPrefix', preset.signOffPrefix || 'With all my love,');
       fill('tmplSender', preset.sender || 'Forever Yours');
+      fill('tmplTreat1Emoji', preset.treat1Emoji || '🛍️');
       fill('tmplTreat1Title', preset.treat1Title || 'Shopping Spree!');
       fill('tmplTreat1Desc', preset.treat1Desc || 'My treat. Pick your favorites.');
+      fill('tmplTreat2Emoji', preset.treat2Emoji || '🍽️');
       fill('tmplTreat2Title', preset.treat2Title || 'Royal Dinner!');
       fill('tmplTreat2Desc', preset.treat2Desc || 'Your favorite restaurant, anytime.');
       fill('tmplLetter1', preset.letter1 || '');
       fill('tmplLetter2', preset.letter2 || '');
       fill('tmplLetter3', preset.letter3 || '');
       fill('tmplLetter4', preset.letter4 || '');
-      fill('tmplFinaleIntro', preset.finaleIntro || 'Anddd in the end I have a small question 🙈');
-      fill('tmplFinaleQuestion', preset.finaleQuestion || 'Know what you are to me? 🥹✨');
-      fill('tmplFinaleAnswer', preset.finaleAnswer || 'An absolute 10/10, forever and always! 💖👑');
-      const finaleBox = document.getElementById('tmplFinaleBoxGroup');
-      if (finaleBox) finaleBox.style.display = isVelvetGlass ? 'block' : 'none';
+      fill('tmplClause4', preset.clause4Text || 'I should have paused and considered how you felt, before speaking.');
+      fill('tmplClause5', preset.clause5Text || 'From the bottom of my heart, I am truly sorry. Can we make things right? ❤️');
+      fill('tmplSuccessMessage', preset.successMessage || 'You are truly extraordinary and have the kindest heart in the world. Thank you for forgiving me. ❤️');
+      fill('tmplVgTimeQuote', preset.vgTimeQuote || '"Every second of your existence has made the world a whole lot brighter, Sophia."');
+      fill('tmplVgBadge', preset.vgBadge || '• FOREVER BESTIE •');
+      fill('tmplVgLetterGreeting', preset.vgLetterGreeting || 'Hey Sophia 🥹❤️,');
       const songInp = document.getElementById('tmplSongUrlInput');
       if (songInp && !window._customSongDataUrl) {
         songInp.value = preset.musicUrl || preset.songUrl || "khat.mp3";
@@ -13709,6 +13956,15 @@ https://wishcraft-12.netlify.app
       });
     }
 
+    // Sync scene progress line live when user navigates inside the preview iframe
+    window.addEventListener('message', (e) => {
+      const d = e.data;
+      if (d && d.type === 'wc_scene_change' && typeof d.scene === 'number') {
+        const target = Math.max(1, Math.min(window._studioTotalSteps, Math.round(d.scene)));
+        window.updateStoryBar(target);
+      }
+    });
+
     // Build initial dashes
     window.buildStoryDashes(9);
   })();
@@ -13813,9 +14069,9 @@ https://wishcraft-12.netlify.app
       const tmpl = tmplId || 'royal-velvet';
       const sceneCounts = {
         'royal-velvet': 10,
-        'obsidian-vault': 8,
-        'sapphire-vault': 8,
-        'golden-truce': 5,
+        'obsidian-vault': 6,
+        'sapphire-vault': 6,
+        'golden-truce': 4,
         'velvet-glass': 11
       };
       if (typeof window.buildStoryDashes === 'function') {
@@ -13861,16 +14117,25 @@ https://wishcraft-12.netlify.app
       chip.addEventListener('click', () => {
         const song = chip.getAttribute('data-song');
         const name = chip.getAttribute('data-name');
+        const isMuted = song === 'none';
         window._customSongDataUrl = null;
         if (songInput) songInput.value = song;
         if (statusBadge) statusBadge.textContent = 'Active: ' + name;
-        if (fileNameText) fileNameText.textContent = 'Curated Preset: ' + name;
+        if (fileNameText) fileNameText.textContent = isMuted ? 'Background music disabled' : ('Curated Preset: ' + name);
         updateActiveChip(song);
         if (previewAudio) {
           previewAudio.pause();
-          previewAudio.src = song;
+          if (isMuted) {
+            previewAudio.removeAttribute('src');
+          } else {
+            previewAudio.src = song;
+          }
           if (playIcon) playIcon.textContent = '▶';
           if (playText) playText.textContent = 'Preview';
+        }
+        if (playBtn) {
+          playBtn.disabled = isMuted;
+          playBtn.style.opacity = isMuted ? '0.45' : '1';
         }
         if (typeof window.renderTemplateStudioLive === 'function') {
           window.renderTemplateStudioLive();
@@ -13880,9 +14145,15 @@ https://wishcraft-12.netlify.app
 
     if (songInput) {
       songInput.addEventListener('input', () => {
+        const val = songInput.value.trim();
+        const isMuted = val.toLowerCase() === 'none' || val.toLowerCase() === 'off';
         window._customSongDataUrl = null;
-        updateActiveChip(songInput.value.trim());
-        if (statusBadge) statusBadge.textContent = 'Custom Audio URL';
+        updateActiveChip(isMuted ? 'none' : val);
+        if (statusBadge) statusBadge.textContent = isMuted ? 'Active: No Background Music' : 'Custom Audio URL';
+        if (playBtn) {
+          playBtn.disabled = isMuted;
+          playBtn.style.opacity = isMuted ? '0.45' : '1';
+        }
         if (typeof window.renderTemplateStudioLive === 'function') {
           window.renderTemplateStudioLive();
         }
@@ -13903,6 +14174,10 @@ https://wishcraft-12.netlify.app
           if (songInput) songInput.value = file.name;
           if (statusBadge) statusBadge.textContent = 'Custom File Uploaded';
           if (fileNameText) fileNameText.textContent = 'Loaded: ' + file.name + ' (' + (file.size / (1024 * 1024)).toFixed(2) + ' MB)';
+          if (playBtn) {
+            playBtn.disabled = false;
+            playBtn.style.opacity = '1';
+          }
           updateActiveChip('');
           if (previewAudio) {
             previewAudio.pause();
@@ -13921,6 +14196,7 @@ https://wishcraft-12.netlify.app
     if (playBtn && previewAudio) {
       playBtn.addEventListener('click', () => {
         const rawSrc = window._customSongDataUrl || (songInput ? songInput.value.trim() : 'khat.mp3') || 'khat.mp3';
+        if (rawSrc.toLowerCase() === 'none' || rawSrc.toLowerCase() === 'off') return;
         let resolvedSrc = rawSrc;
         try {
           resolvedSrc = new URL(rawSrc, window.location.href).href;
@@ -15568,6 +15844,32 @@ Anyone who enters this code in Account > Redeem will permanently unlock this tem
             
             // 4. Trigger the native sharing / QR code modal!
             shareWish(finalDocId, enteredSlug);
+
+            // 5. Auto-send confirmation email with Live Link + Offline Backup Link (non-blocking)
+            try {
+              const userEmail = auth.currentUser && auth.currentUser.email;
+              if (userEmail && /^https?:$/i.test(window.location.protocol)) {
+                const baseDir = `${window.location.origin}${window.location.pathname.replace(/[^/]*$/, '')}`;
+                const liveUrl = `${baseDir}view.html?id=${encodeURIComponent(finalDocId)}`;
+                const backupUrl = `${baseDir}index.html?wish=${encodeURIComponent(finalDocId)}&backup=1`;
+                fetch('/api/send-wish-email', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({
+                    email: userEmail,
+                    recipientName: (document.getElementById('tmplRecipient')?.value || '').trim() || wishTitle || 'Someone Special',
+                    wishTitle: wishTitle || 'WishCraft Keepsake',
+                    wishUrl: liveUrl,
+                    backupUrl: backupUrl
+                  })
+                }).then(r => r.json()).then(res => {
+                  if (res && res.ok) console.log('Wish email sent:', res.messageId);
+                  else console.warn('Wish email skipped/failed:', res && res.error);
+                }).catch(err => console.warn('Wish email request error:', err && err.message));
+              }
+            } catch (emailErr) {
+              console.warn('Email trigger skipped:', emailErr);
+            }
             
           } catch (e) { 
             console.error("Publishing error:", e);
@@ -15586,6 +15888,68 @@ Anyone who enters this code in Account > Redeem will permanently unlock this tem
         };
       });
     }
+
+    // Auto-handle ?wish=<id>&backup=1 links from confirmation emails (0 extra Firebase storage)
+    (async function handleBackupDownloadParam() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const backupWishId = (params.get('wish') || '').trim();
+        if (!backupWishId || params.get('backup') !== '1') return;
+
+        if (typeof window.appModal === 'function') {
+          window.appModal({
+            title: 'Preparing Offline Backup...',
+            msg: 'Loading your wish and embedding photos & audio into a standalone offline HTML file.'
+          });
+        }
+
+        const snap = await getDoc(doc(db, 'published_pages', backupWishId));
+        if (!snap.exists()) {
+          if (typeof window.appModal === 'function') {
+            window.appModal({ title: 'Backup Not Found', msg: 'This wish could not be found or may have been removed.' });
+          }
+          return;
+        }
+
+        const data = snap.data();
+        let html = '';
+        if (data.isEncrypted && data.encryptedData) {
+          const pwd = window.prompt('This wish is password-protected. Enter the password to download your offline backup:');
+          if (!pwd) return;
+          html = await WishCrypto.decrypt(data.encryptedData, pwd.trim());
+        } else {
+          html = data.html || '';
+        }
+
+        if (!html) {
+          if (typeof window.appModal === 'function') {
+            window.appModal({ title: 'Backup Error', msg: 'No HTML content found for this wish.' });
+          }
+          return;
+        }
+
+        if (typeof window.inlineLocalMediaForExport === 'function') {
+          html = await window.inlineLocalMediaForExport(html);
+        }
+
+        const safeName = backupWishId.replace(/[^a-z0-9-_]/gi, '').slice(0, 40) || 'wish';
+        if (typeof window.downloadHtmlFile === 'function') {
+          window.downloadHtmlFile(`wishcraft-backup-${safeName}.html`, html);
+        }
+
+        if (typeof window.appModal === 'function') {
+          window.appModal({
+            title: 'Offline Backup Ready ✨',
+            msg: `Downloaded 'wishcraft-backup-${safeName}.html' with your photos & music embedded inside. Save it to your phone or Google Drive!`
+          });
+        }
+      } catch (err) {
+        console.error('Backup download error:', err);
+        if (typeof window.appModal === 'function') {
+          window.appModal({ title: 'Backup Error', msg: err.message || 'Could not generate offline backup. Please try again.' });
+        }
+      }
+    })();
 
     const myWishesModal = document.getElementById('myWishesModal');
     const myWishesList = document.getElementById('myWishesList');

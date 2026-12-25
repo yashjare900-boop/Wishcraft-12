@@ -37,17 +37,26 @@
       clockSubtitle: "Time Since We Began",
       startDate: "2023-06-29T20:25:00",
       passcode: "290623",
+      hint: "The date it all started 290623",
       terminalName: "BELOVED",
       finaleTitle: "Forever & Always",
       letter1: "I wanted to create something truly magical and permanent for you today. A simple message could never capture the depth of what you mean to me.",
       letter2: "From the very first day our paths crossed, my world shifted into warmer, brighter colors. Your laughter brings peace to the loudest days, and your kindness is a steady anchor.",
       letter3: "Every milestone we reach, every adventure we embark on, and every quiet moment in between is etched into my heart. With you, time feels both boundless and too short.",
       letter4: "Never forget how extraordinary, how deeply cherished, and how truly irreplaceable you are. May our journey continue to unfold with boundless love and wonder.",
+      signOffPrefix: "With all my love,",
       signature: "With all my love,\nForever Yours",
       photos: [],
       photoCaptions: [],
+      songUrl: "khat.mp3",
       showWatermark: true
     }, custom || {});
+
+    const rawSongVal = (c.songUrl !== undefined && c.songUrl !== null && String(c.songUrl).trim() !== '')
+      ? String(c.songUrl).trim()
+      : (c.musicUrl !== undefined && c.musicUrl !== null && String(c.musicUrl).trim() !== '' ? String(c.musicUrl).trim() : 'khat.mp3');
+    const hasBgMusic = rawSongVal.toLowerCase() !== 'none' && rawSongVal.toLowerCase() !== 'off';
+    const resolvedSongUrl = hasBgMusic ? rawSongVal : '';
 
     if (custom) {
       if (custom.heartTitle && !custom.scratchTitle) c.scratchTitle = custom.heartTitle;
@@ -55,7 +64,10 @@
       if (custom.wishMessage && !custom.finaleTitle) c.finaleTitle = custom.wishMessage;
       if (custom.quote && !custom.introMessage) c.introMessage = custom.quote;
       if (custom.polaroidCaption && !custom.carouselSubtitle) c.carouselSubtitle = custom.polaroidCaption;
-      if (custom.sender && !custom.signature) c.signature = "With all my love,\n" + custom.sender;
+      if (custom.sender && !custom.signature) {
+        const prefix = (custom.signOffPrefix !== undefined && custom.signOffPrefix !== null) ? String(custom.signOffPrefix).trim() : "With all my love,";
+        c.signature = prefix ? (prefix + "\n" + custom.sender) : custom.sender;
+      }
       if (custom.recipientName && !custom.terminalName) c.terminalName = custom.recipientName.toUpperCase();
     }
 
@@ -665,7 +677,8 @@
   <div class="vault-hud">
     <span id="hud-chapter">CHAPTER 01 / 06</span>
   </div>
-  <button class="sound-btn" id="sound-toggle" title="Toggle soundtrack">♫</button>
+  ` + (hasBgMusic ? `<audio id="bgAudio" loop preload="auto" src="` + escapeHtml(resolvedSongUrl) + `"></audio>
+  <button class="sound-btn" id="sound-toggle" title="Toggle music">🎵</button>` : '') + `
 
   <!-- ================= SCENE 1: THE OBSIDIAN PREMIERE ================= -->
   <div class="scene-wrap active" id="scene-1">
@@ -706,7 +719,7 @@
       <div style="display:none; flex-direction:column; align-items:center; opacity:0; transition:opacity 0.8s ease;" id="success-phase">
         <div style="width:54px; height:54px; border-radius:50%; background:rgba(212,175,55,0.15); border:1px solid var(--gold-primary); display:flex; align-items:center; justify-content:center; font-size:24px; color:var(--gold-light); margin-bottom:16px;">✓</div>
         <h2 style="font-family: 'Cinzel', serif; color: var(--gold-primary); font-size: 1.7rem; margin-bottom: 12px; text-shadow: 0 0 15px rgba(212, 175, 55, 0.3);">Access Granted</h2>
-        <p style="font-size: 0.9rem; color: rgba(255,255,255,0.7); margin-bottom: 30px; line-height: 1.6;">Identity confirmed. Access granted to secured anniversary vaults.</p>
+        <p style="font-size: 0.9rem; color: rgba(255,255,255,0.7); margin-bottom: 30px; line-height: 1.6;">Identity confirmed. Access granted to the secured vault.</p>
         <button class="btn-gold" onclick="window.nextScene(3)">✦ Enter Protocol</button>
       </div>
 
@@ -803,8 +816,8 @@
         <div style="margin-bottom: 15px;">
           <h2 style="font-family: 'Cinzel', serif; font-size: 1.8rem; margin-bottom: 5px; background: linear-gradient(to bottom, #FFFFFF 20%, var(--gold-light) 50%, var(--gold-dark) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Final Decryption</h2>
           <p style="font-size: 0.72rem; color: rgba(255, 255, 255, 0.6); letter-spacing: 3px; text-transform: uppercase;">Enter The 6-Digit Passcode</p>
-          <div style="font-size: 11.5px; color: var(--gold-light); font-family: 'Space Mono', monospace; margin-top: 8px; background: rgba(212,175,55,0.1); border: 1px solid rgba(212,175,55,0.3); border-radius: 6px; padding: 5px 12px; display: inline-block;">
-            🔑 Hint: ${escapeHtml((c.hint || "The date it all started").includes(c.passcode || "290623") ? (c.hint || "The date it all started") : `${c.hint || "The date it all started"} — Key: ${c.passcode || "290623"}`)}
+          <div style="font-size: 9.5px; color: var(--gold-light); font-family: 'Space Mono', monospace; margin-top: 8px; background: rgba(212,175,55,0.1); border: 1px solid rgba(212,175,55,0.3); border-radius: 6px; padding: 5px 9px; display: inline-block; white-space: nowrap; letter-spacing: -0.2px;">
+            🔑 Hint: ${escapeHtml(c.hint || "The date it all started 290623")}
           </div>
         </div>
 
@@ -885,6 +898,15 @@
       currentScene = n;
       const hud = document.getElementById('hud-chapter');
       if (hud) hud.textContent = 'CHAPTER 0' + n + ' / 0' + totalScenes;
+      try {
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: 'wc_scene_change', scene: n }, '*');
+        }
+        if (window.top && window.top !== window && window.top !== window.parent) {
+          window.top.postMessage({ type: 'wc_scene_change', scene: n }, '*');
+        }
+      } catch(e) {}
+      if (typeof trySound === 'function') trySound();
 
       setTimeout(() => {
         nextEl.style.display = 'flex';
@@ -1159,7 +1181,7 @@
       if (instructionText) {
         instructionText.innerText = 'Scratch Card to Reveal Message';
         instructionText.style.color = 'rgba(255, 255, 255, 0.7)';
-        instructionText.style.animation = 'pulse-gold 2s infinite ease-in-out';
+        instructionText.style.animation = 'pulse 2s infinite ease-in-out';
       }
       if (continueBtn) {
         continueBtn.style.opacity = '0';
@@ -1387,8 +1409,8 @@
       // Full reset of all scenes back to pristine initial state
       resetBiometricScanner();
       resetScratchCard();
-      const carousel = document.getElementById('memories-carousel');
-      if (carousel) carousel.scrollLeft = 0;
+      const carousel = document.getElementById('carousel');
+      if (carousel) { carousel.scrollLeft = 0; carousel.scrollTop = 0; }
 
       window.nextScene(1);
     };
@@ -1397,30 +1419,31 @@
     function replayJourney() { return window.replayJourney(); }
 
     // ----------------------------------------------------
-    // 8. SYNTHESIZED WEB AUDIO ENGINE (OBSIDIAN SOUNDTRACK)
+    // 8. BACKGROUND AUDIO (khat.mp3 default, custom URL, or disabled when 'none')
     // ----------------------------------------------------
+    const HAS_BG_MUSIC = ` + (hasBgMusic ? 'true' : 'false') + `;
     let audioCtx = null;
-    let isMusicPlaying = false;
-    let musicTimer = null;
 
     function getAudioContext() {
-      if (!audioCtx) {
+      if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
         audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       }
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
       }
       return audioCtx;
     }
 
     function playChime(freq, duration) {
+      if (!HAS_BG_MUSIC || userMuted) return;
       try {
         const ctx = getAudioContext();
+        if (!ctx) return;
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = 'sine';
         osc.frequency.setValueAtTime(freq, ctx.currentTime);
-        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.setValueAtTime(0.06, ctx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
         osc.connect(gain);
         gain.connect(ctx.destination);
@@ -1429,22 +1452,42 @@
       } catch(e) {}
     }
 
+    const aud = document.getElementById('bgAudio');
     const soundBtn = document.getElementById('sound-toggle');
-    if (soundBtn) {
-      soundBtn.addEventListener('click', () => {
-        isMusicPlaying = !isMusicPlaying;
-        soundBtn.textContent = isMusicPlaying ? '❚❚' : '♫';
-        soundBtn.style.borderColor = isMusicPlaying ? 'var(--gold-primary)' : 'rgba(212, 175, 55, 0.3)';
+    let isMusicPlaying = false;
+    let userMuted = false;
 
-        if (isMusicPlaying) {
-          getAudioContext();
-          const chordNotes = [261.63, 329.63, 392.00, 523.25, 659.25]; // C major pentatonic luxury chimes
-          musicTimer = setInterval(() => {
-            const freq = chordNotes[Math.floor(Math.random() * chordNotes.length)];
-            playChime(freq, 2.5);
-          }, 1800);
+    function trySound() {
+      if (!HAS_BG_MUSIC || !aud || userMuted || isMusicPlaying) return;
+      try {
+        const p = aud.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            isMusicPlaying = true;
+            if (soundBtn) {
+              soundBtn.textContent = '🔊';
+              soundBtn.style.borderColor = 'var(--gold-primary)';
+            }
+          }).catch(() => {});
+        }
+      } catch(e) {}
+    }
+
+    if (soundBtn && aud) {
+      soundBtn.addEventListener('click', () => {
+        if (aud.paused) {
+          userMuted = false;
+          aud.play().then(() => {
+            isMusicPlaying = true;
+            soundBtn.textContent = '🔊';
+            soundBtn.style.borderColor = 'var(--gold-primary)';
+          }).catch(() => {});
         } else {
-          clearInterval(musicTimer);
+          userMuted = true;
+          aud.pause();
+          isMusicPlaying = false;
+          soundBtn.textContent = '🔇';
+          soundBtn.style.borderColor = 'rgba(212, 175, 55, 0.3)';
         }
       });
     }

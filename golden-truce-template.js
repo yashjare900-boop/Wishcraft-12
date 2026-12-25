@@ -62,10 +62,16 @@
       successSubtitle: "Forever Grateful ✨",
       successTitle: "Thank You.",
       successMessage: "You are truly extraordinary and have the kindest heart in the world. Thank you for forgiving me. ❤️",
+      signOffPrefix: "With Deep Sincerity,",
 
+      songUrl: "khat.mp3",
       musicUrl: "",
       showWatermark: true
     }, custom || {});
+
+    const rawSongUrl = (custom && (custom.songUrl !== undefined ? custom.songUrl : (custom.musicUrl !== undefined ? custom.musicUrl : c.songUrl))) || '';
+    const resolvedSongUrl = rawSongUrl || 'khat.mp3';
+    const hasBgMusic = !['none', 'off'].includes(String(resolvedSongUrl).trim().toLowerCase());
 
     // Intelligent fallbacks and mapping
     const recName = escapeHtml(c.recipientName || "Someone Special");
@@ -629,10 +635,76 @@
             transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
+        #apology-phase, #success-phase {
+            max-height: 76dvh;
+            overflow-y: auto;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+            padding: 2px 4px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--gold-primary) rgba(255,255,255,0.06);
+        }
+        #apology-phase::-webkit-scrollbar, #success-phase::-webkit-scrollbar { width: 4px; }
+        #apology-phase::-webkit-scrollbar-thumb, #success-phase::-webkit-scrollbar-thumb { background: var(--gold-primary); border-radius: 10px; }
+
         #success-phase {
-            width: 100%; display: none; flex-direction: column; align-items: center; justify-content: center;
+            width: 100%; display: none; flex-direction: column; align-items: center; justify-content: flex-start;
             opacity: 0; transform: translateY(15px);
             transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .sound-btn {
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(18, 18, 24, 0.72);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            color: var(--gold-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 99999;
+            backdrop-filter: blur(10px);
+            font-size: 16px;
+            transition: all 0.25s ease;
+        }
+        .sound-btn:hover {
+            border-color: var(--gold-light);
+            box-shadow: 0 0 16px rgba(212, 175, 55, 0.32);
+        }
+
+        .replay-btn {
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            max-width: 230px;
+            margin: 14px auto 4px;
+            padding: 12px 24px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, rgba(212,175,55,0.18), rgba(138,90,18,0.12));
+            border: 1px solid rgba(212,175,55,0.55);
+            color: var(--gold-light);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.74rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 8px 22px rgba(0,0,0,0.45);
+            transition: all 0.25s ease;
+        }
+        .replay-btn:hover {
+            background: linear-gradient(135deg, rgba(212,175,55,0.3), rgba(138,90,18,0.2));
+            border-color: var(--gold-light);
+            color: #fff;
+            transform: translateY(-2px);
         }
 
         .hold-btn-wrapper { position: relative; width: 100%; }
@@ -699,6 +771,9 @@
     </style>
 </head>
 <body>
+
+    ${hasBgMusic ? `<audio id="bgAudio" src="${escapeHtml(resolvedSongUrl)}" loop preload="auto"></audio>
+    <button type="button" class="sound-btn" id="soundToggle" aria-label="Toggle music">♫</button>` : ''}
 
     <div class="bg-container">
         <canvas id="star-canvas"></canvas>
@@ -843,9 +918,10 @@
                     <p class="subtext" style="font-size: 0.96rem; color: rgba(255,255,255,0.95); margin-bottom: 22px; line-height: 1.8;">
                         ${escapeHtml(c.successMessage)}
                     </p>
-                    ${sndName ? `<div style="font-size: 0.82rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold-light); margin-bottom: 18px; opacity: 0.9;">— With Deep Sincerity, ${sndName} —</div>` : ''}
+                    ${sndName ? `<div style="font-size: 0.82rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold-light); margin-bottom: 18px; opacity: 0.9;">— ${escapeHtml(c.signOffPrefix || 'With Deep Sincerity,')} ${sndName} —</div>` : ''}
 
                     <p class="tap-prompt">🍃 Tap anywhere for golden leaves 🍃</p>
+                    <button type="button" class="replay-btn" id="replayBtn" onclick="window.replayVault()"><span>↺</span><span>Replay Experience</span></button>
                 </div>
 
             </main>
@@ -859,6 +935,42 @@
         // ---------------------------------
         // 1. Web Audio Synthesizer (Wipe tone, Heartbeat, Victory Fanfare)
         // ---------------------------------
+        let isAudioMuted = false;
+        const bgAudio = document.getElementById('bgAudio');
+        const soundToggle = document.getElementById('soundToggle');
+        let bgMusicStarted = false;
+
+        function startBgMusic() {
+            if (!bgAudio || isAudioMuted || bgMusicStarted) return;
+            bgAudio.volume = 0.55;
+            const p = bgAudio.play();
+            if (p && typeof p.then === 'function') {
+                p.then(() => { bgMusicStarted = true; }).catch(() => {});
+            } else {
+                bgMusicStarted = true;
+            }
+        }
+
+        if (soundToggle) {
+            soundToggle.addEventListener('click', (e) => {
+                e.stopPropagation();
+                isAudioMuted = !isAudioMuted;
+                if (bgAudio) {
+                    if (isAudioMuted) {
+                        bgAudio.pause();
+                    } else {
+                        bgAudio.volume = 0.55;
+                        bgAudio.play().then(() => { bgMusicStarted = true; }).catch(() => {});
+                    }
+                }
+                soundToggle.textContent = isAudioMuted ? '🔇' : '♫';
+                soundToggle.style.opacity = isAudioMuted ? '0.6' : '1';
+            });
+        }
+
+        document.addEventListener('pointerdown', startBgMusic, { once: true, passive: true });
+        document.addEventListener('click', startBgMusic, { once: true, passive: true });
+
         const AudioFX = {
             ctx: null,
             init() {
@@ -868,6 +980,7 @@
                 }
             },
             playWipeTone() {
+                if (isAudioMuted) return;
                 try {
                     this.init();
                     if (!this.ctx) return;
@@ -885,6 +998,7 @@
                 } catch(e) {}
             },
             playHeartbeatTone(progress) {
+                if (isAudioMuted) return;
                 try {
                     this.init();
                     if (!this.ctx) return;
@@ -904,6 +1018,7 @@
                 } catch(e) {}
             },
             playVictoryFanfare() {
+                if (isAudioMuted) return;
                 try {
                     this.init();
                     if (!this.ctx) return;
@@ -984,20 +1099,34 @@
         let currentSceneNum = 1;
         const disabledScenes = ` + JSON.stringify(Array.isArray(c.disabledScenes) ? c.disabledScenes.map(Number) : []) + `;
         function transitionToScene(targetNum) {
-        window.nextScene = transitionToScene;
+            targetNum = parseInt(targetNum, 10) || 1;
             while (disabledScenes.includes(targetNum) && targetNum < 4) {
                 targetNum++;
             }
             const currentEl = document.getElementById('scene' + currentSceneNum);
             const targetEl = document.getElementById('scene' + targetNum);
-            if (!currentEl || !targetEl) return;
+            if (!targetEl) return;
 
-            currentEl.style.opacity = '0';
-            currentEl.style.transform = 'translateY(-15px)';
+            try {
+                if (window.parent && window.parent !== window) {
+                    window.parent.postMessage({ type: 'wc_scene_change', scene: targetNum }, '*');
+                }
+                if (window.top && window.top !== window && window.top !== window.parent) {
+                    window.top.postMessage({ type: 'wc_scene_change', scene: targetNum }, '*');
+                }
+            } catch (e) {}
+
+            if (currentEl && currentEl !== targetEl) {
+                currentEl.style.opacity = '0';
+                currentEl.style.transform = 'translateY(-15px)';
+            }
             setTimeout(() => {
-                currentEl.classList.remove('active');
-                currentEl.style.display = 'none';
-                
+                document.querySelectorAll('.scene-block').forEach(el => {
+                    if (el !== targetEl) {
+                        el.classList.remove('active');
+                        el.style.display = 'none';
+                    }
+                });
                 targetEl.style.display = 'flex';
                 void targetEl.offsetWidth; // Reflow
                 targetEl.classList.add('active');
@@ -1008,8 +1137,9 @@
                 if (targetNum === 2) {
                     initScratchPad();
                 }
-            }, 400);
+            }, currentEl && currentEl !== targetEl ? 320 : 0);
         }
+        window.nextScene = transitionToScene;
 
         document.getElementById('btnToScene2')?.addEventListener('click', () => transitionToScene(2));
         document.getElementById('btnToScene3')?.addEventListener('click', () => transitionToScene(3));
@@ -1060,7 +1190,7 @@
             sCtx.font = "italic 600 16px 'Playfair Display', serif";
             sCtx.fillStyle = "rgba(251, 226, 133, 0.4)";
             sCtx.textAlign = "center";
-            sCtx.fillText("✨ Wipe & scratch the glass ✨", w / 2, h / 2);
+            sCtx.fillText(${JSON.stringify("✨ " + String(c.chapter2ScratchPrompt || "Wipe & scratch the mist") + " ✨")}, w / 2, h / 2);
 
             revealContainer.classList.add('canvas-ready');
         }
@@ -1171,11 +1301,11 @@
         const clauseText = document.getElementById('clauseText');
 
         const stories = [
-            { clause: "${escapeHtml(c.clause1Title)}", text: "${c.clause1Text.replace(/"/g, '\\"')}" },
-            { clause: "${escapeHtml(c.clause2Title)}", text: "${c.clause2Text.replace(/"/g, '\\"')}" },
-            { clause: "${escapeHtml(c.clause3Title)}", text: "${c.clause3Text.replace(/"/g, '\\"')}" },
-            { clause: "${escapeHtml(c.clause4Title)}", text: "${c.clause4Text.replace(/"/g, '\\"')}" },
-            { clause: "${escapeHtml(c.clause5Title)}", text: "${c.clause5Text.replace(/"/g, '\\"')}" }
+            { clause: ${JSON.stringify(String(c.clause1Title || ""))}, text: ${JSON.stringify(String(c.clause1Text || ""))} },
+            { clause: ${JSON.stringify(String(c.clause2Title || ""))}, text: ${JSON.stringify(String(c.clause2Text || ""))} },
+            { clause: ${JSON.stringify(String(c.clause3Title || ""))}, text: ${JSON.stringify(String(c.clause3Text || ""))} },
+            { clause: ${JSON.stringify(String(c.clause4Title || ""))}, text: ${JSON.stringify(String(c.clause4Text || ""))} },
+            { clause: ${JSON.stringify(String(c.clause5Title || ""))}, text: ${JSON.stringify(String(c.clause5Text || ""))} }
         ];
 
         let currentClauseIdx = 0;
@@ -1328,7 +1458,7 @@
                 return;
             }
 
-            btnLabel.innerText = "${escapeHtml(c.holdBtnText)}";
+            btnLabel.innerText = ${JSON.stringify(String(c.holdBtnText || "HOLD TO FORGIVE"))};
             subLabel.innerText = "Aww don't let go! Try again 🥺";
 
             drainTimer = setInterval(() => {
@@ -1352,11 +1482,13 @@
             setTimeout(() => leaf.remove(), (duration + 0.5) * 1000);
         }
 
+        let leavesRainTimer = null;
         function startLeavesRain() {
+            if (leavesRainTimer) clearInterval(leavesRainTimer);
             for (let i = 0; i < 20; i++) {
                 setTimeout(() => spawnGoldenLeaf(), i * 120);
             }
-            setInterval(() => spawnGoldenLeaf(), 400);
+            leavesRainTimer = setInterval(() => spawnGoldenLeaf(), 400);
         }
 
         function triggerForgiveness() {
@@ -1403,6 +1535,62 @@
             }
         });
         holdBtn.addEventListener('contextmenu', e => e.preventDefault());
+
+        // ---------------------------------
+        // 7. Replay Experience Engine
+        // ---------------------------------
+        window.replayVault = function() {
+            if (holdTimer) { clearInterval(holdTimer); holdTimer = null; }
+            if (drainTimer) { clearInterval(drainTimer); drainTimer = null; }
+            if (leavesRainTimer) { clearInterval(leavesRainTimer); leavesRainTimer = null; }
+            if (petalContainer) petalContainer.innerHTML = '';
+
+            // Reset Scene 2 scratch state
+            isScratching = false;
+            isRevealedS2 = false;
+            scratchCount = 0;
+            sparkles = [];
+            if (revealContainer) revealContainer.classList.remove('unlocked');
+            if (btnToScene3) btnToScene3.classList.remove('active');
+            if (s2Instruction) s2Instruction.innerText = ${JSON.stringify(String(c.chapter2ScratchPrompt || "Wipe & scratch the mist"))};
+
+            // Reset Scene 3 pond state
+            currentClauseIdx = 0;
+            isClauseTransitioning = false;
+            if (clauseText && stories[0]) clauseText.innerText = stories[0].clause;
+            if (dynamicText && stories[0]) dynamicText.innerHTML = stories[0].text;
+            dots.forEach((dot, idx) => dot.classList.toggle('active', idx === 0));
+            if (pondInstruction) {
+                pondInstruction.style.display = '';
+                pondInstruction.innerHTML = '<span>🌊</span><span>Tap the glass pond</span><span>🌊</span>';
+            }
+            if (btnToScene4) btnToScene4.style.display = 'none';
+
+            // Reset Scene 4 hold state
+            holdProgress = 0;
+            isForgiven = false;
+            beatCounter = 0;
+            root.style.setProperty('--fill-progress', '0%');
+            if (mainCardS4) mainCardS4.classList.remove('holding');
+            if (btnLabel) btnLabel.innerText = ${JSON.stringify(String(c.holdBtnText || "HOLD TO FORGIVE"))};
+            if (subLabel) subLabel.innerText = 'Press & hold tight';
+            if (apologyPhase) {
+                apologyPhase.style.display = 'flex';
+                apologyPhase.style.opacity = '1';
+                apologyPhase.style.transform = 'translateY(0)';
+                apologyPhase.scrollTop = 0;
+            }
+            if (successPhase) {
+                successPhase.style.display = 'none';
+                successPhase.style.opacity = '0';
+                successPhase.style.transform = 'translateY(15px)';
+                successPhase.scrollTop = 0;
+            }
+
+            transitionToScene(1);
+        };
+        window.replayJourney = window.replayVault;
+        window.replayExperience = window.replayVault;
     </script>
 </body>
 </html>`;
