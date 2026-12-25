@@ -95,7 +95,6 @@
 <script src="sapphire-vault-template.js"></script>
 <script src="golden-truce-template.js"></script>
 <script src="velvet-glass-template.js"></script>
-<script src="ai-wish-engine.js"></script>
 <!-- WishCraft Template Injection Engine -->
 <script src="templates/registry.js"></script>
 
@@ -1289,64 +1288,462 @@
   .empty-stage.visible{ display:flex; }
   iframe#preview.visible{ display:block; }
 
-  /* ---------- Entry Hub ---------- */
-  .hub{ display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:calc(100vh - 73px); padding:40px 24px; text-align:center; gap:36px; }
-  .hub-heading h1{ font-family:var(--serif); font-weight:600; font-size:clamp(28px,4vw,42px); margin:0 0 10px; letter-spacing:-0.01em; color:#fff; }
-  .hub-heading p{ color:var(--cream-dim); font-size:14.5px; max-width:460px; margin:0 auto; line-height:1.6; }
-  .hub-cards{ display:grid; grid-template-columns:repeat(3, 1fr); gap:22px; width:100%; max-width:1080px; }
-  @media (max-width:920px){ .hub-cards{ grid-template-columns:1fr; gap:16px; max-width:440px; } }
-
-  .hub-card{
-    background:linear-gradient(160deg, var(--panel) 0%, rgba(255,255,255,0.015) 100%);
-    border:1px solid var(--line); border-radius:20px; padding:34px 28px;
-    display:flex; flex-direction:column; align-items:flex-start; gap:13px; text-align:left; cursor:pointer;
-    transition:transform .22s cubic-bezier(.2,.8,.2,1), border-color .22s ease, box-shadow .22s ease, background .22s ease;
-    position:relative; overflow:hidden; isolation:isolate;
+  /* ---------- Entry Hub — Obsidian Espresso & Champagne Gold ---------- */
+  .wc-scroll-progress{
+    position:fixed; top:0; left:0; height:2px; width:0%; z-index:9999; pointer-events:none;
+    background:linear-gradient(90deg, #9E7B42, #D4AF6A, #F2DFB6);
+    box-shadow:0 0 10px rgba(212,175,106,0.45);
+    transition:width .08s linear;
   }
-  .hub-card:hover{ transform:translateY(-6px); border-color:var(--gold-dim); box-shadow:0 24px 60px -20px rgba(0,0,0,0.6); }
-  .hub-card:active{ transform:translateY(-2px); }
 
-  .hub-card .hub-ic-wrap{
-    width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center;
-    background:rgba(255,255,255,0.04); border:1px solid var(--line); z-index:2; position:relative;
-    transition:transform .22s ease, border-color .22s ease;
+  .hub{
+    position:relative; display:flex; flex-direction:column; align-items:center;
+    min-height:calc(100vh - 73px); padding:0 24px 0; text-align:center;
+    background:#0A0908;
+    overflow-x:hidden; isolation:isolate; scroll-behavior:smooth;
   }
-  .hub-card:hover .hub-ic-wrap{ transform:scale(1.06) rotate(-3deg); border-color:var(--gold-dim); }
-  .hub-card .hub-ic{ font-size:24px; line-height:1; }
+  .hub-bg-orb{
+    position:fixed; border-radius:50%; filter:blur(120px); pointer-events:none; z-index:0; opacity:0.32;
+    animation:hubOrbDrift 22s ease-in-out infinite alternate;
+  }
+  .hub-bg-orb.orb-gold{
+    width:560px; height:560px; top:-200px; left:10%;
+    background:radial-gradient(circle, rgba(212,175,106,0.38), rgba(212,175,106,0) 70%);
+  }
+  .hub-bg-orb.orb-rose{
+    width:460px; height:460px; top:28%; right:-140px;
+    background:radial-gradient(circle, rgba(180,132,76,0.26), rgba(180,132,76,0) 70%);
+    animation-duration:26s; animation-direction:alternate-reverse;
+  }
+  .hub-bg-orb.orb-sapphire{
+    width:520px; height:520px; bottom:-220px; left:32%;
+    background:radial-gradient(circle, rgba(158,123,66,0.20), rgba(158,123,66,0) 70%);
+    animation-duration:30s;
+  }
+  @keyframes hubOrbDrift{
+    0%{ transform:translate3d(0,0,0) scale(1); }
+    100%{ transform:translate3d(28px,-24px,0) scale(1.06); }
+  }
+  .hub-grid-overlay{
+    position:absolute; inset:0; z-index:0; pointer-events:none;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(ellipse 80% 45% at 50% 8%, #000 10%, transparent 80%);
+    -webkit-mask-image:radial-gradient(ellipse 80% 45% at 50% 8%, #000 10%, transparent 80%);
+  }
 
-  .hub-card h3{ font-family:var(--serif); font-size:21px; font-weight:600; margin:0; z-index:2; position:relative; color:#fff;}
-  .hub-card p{ color:var(--cream-dim); font-size:13px; line-height:1.65; margin:0; z-index:2; position:relative;}
-  .hub-card .hub-cta{
-    margin-top:auto; font-size:12.5px; font-weight:600; color:var(--gold); display:flex; align-items:center; gap:6px;
-    z-index:2; position:relative; padding-top:12px; border-top:1px solid var(--line); width:100%;
-    transition:gap .18s ease;
+  .hub-inner{
+    position:relative; z-index:2; width:100%; max-width:1120px;
+    display:flex; flex-direction:column; align-items:center;
   }
-  .hub-card:hover .hub-cta{ gap:10px; }
 
-  .hub-card.manual::before, .hub-card.ai::before, .hub-card.template::before{
-    content:''; position:absolute; top:-60px; right:-60px; width:180px; height:180px; border-radius:50%;
-    z-index:1; transition:opacity .3s ease;
+  /* Scroll-triggered reveal animations (NO tilt/rotation) */
+  [data-reveal]{
+    opacity:0; transform:translateY(26px);
+    transition:opacity .75s cubic-bezier(.16,1,.3,1), transform .75s cubic-bezier(.16,1,.3,1);
+    will-change:opacity, transform;
   }
-  .hub-card.manual::before{ background:radial-gradient(circle, rgba(76,139,130,0.2), transparent 70%); }
-  .hub-card.ai::before{ background:radial-gradient(circle, rgba(212,175,106,0.22), transparent 70%); }
-  .hub-card.template::before{ background:radial-gradient(circle, rgba(255,117,140,0.28), transparent 70%); }
-  .hub-card:hover::before{ opacity:1; }
+  [data-reveal].revealed{ opacity:1; transform:translateY(0); }
+  [data-reveal][data-delay="1"]{ transition-delay:.08s; }
+  [data-reveal][data-delay="2"]{ transition-delay:.16s; }
+  [data-reveal][data-delay="3"]{ transition-delay:.24s; }
+  [data-reveal][data-delay="4"]{ transition-delay:.32s; }
 
-  /* Premium Recommended Badge */
-  .rec-badge {
-    position: absolute; top: 14px; right: 14px; z-index: 10;
-    display: inline-flex; align-items: center; gap: 5px;
-    background: linear-gradient(135deg, rgba(212,175,106,0.25), rgba(255,117,140,0.25));
-    border: 1px solid rgba(212,175,106,0.6);
-    color: #fff; padding: 4px 10px; border-radius: 20px;
-    font-size: 10px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
-    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-    box-shadow: 0 4px 15px rgba(212,175,106,0.2), inset 0 1px 1px rgba(255,255,255,0.4);
-    animation: goldShimmer 3s infinite ease-in-out alternate;
+  /* Reusable section spacing */
+  .hub-section{
+    width:100%; padding:84px 0; display:flex; flex-direction:column; align-items:center; gap:40px;
+    border-top:1px solid rgba(255,255,255,0.06);
   }
-  @keyframes goldShimmer {
-    0% { border-color: rgba(212,175,106,0.45); box-shadow: 0 2px 10px rgba(212,175,106,0.15); }
-    100% { border-color: rgba(255,117,140,0.8); box-shadow: 0 4px 18px rgba(255,117,140,0.35); }
+  .hub-section-head{
+    max-width:640px; display:flex; flex-direction:column; align-items:center; gap:12px; text-align:center;
+  }
+  .hub-kicker{
+    font-family:var(--mono); font-size:10.5px; letter-spacing:0.18em; text-transform:uppercase;
+    color:var(--gold); padding:5px 12px; border-radius:999px;
+    background:rgba(212,175,106,0.08); border:1px solid rgba(212,175,106,0.22);
+  }
+  .hub-section-title{
+    font-family:var(--serif); font-size:clamp(28px,4vw,44px); font-weight:600; color:#fff;
+    margin:0; letter-spacing:-0.02em; line-height:1.12;
+  }
+  .hub-section-sub{
+    color:var(--cream-dim); font-size:15px; line-height:1.68; margin:0;
+  }
+
+  /* Hero */
+  .hub-hero{
+    width:100%; min-height:calc(100vh - 110px); max-width:800px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:24px; padding:64px 0 72px;
+  }
+  .hub-eyebrow{
+    display:inline-flex; align-items:center; gap:9px; padding:7px 16px; border-radius:999px;
+    background:rgba(212,175,106,0.08); border:1px solid rgba(212,175,106,0.28);
+    color:var(--gold); font-family:var(--mono); font-size:11px; letter-spacing:0.14em; text-transform:uppercase;
+    backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+    box-shadow:0 8px 28px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.12);
+    animation:hubFadeUp .65s cubic-bezier(.16,1,.3,1) both;
+  }
+  .hub-eyebrow-dot{
+    width:6px; height:6px; border-radius:50%; background:var(--gold);
+    box-shadow:0 0 10px var(--gold); animation:hubPulse 2.2s ease-in-out infinite;
+  }
+  @keyframes hubPulse{ 0%,100%{ opacity:1; transform:scale(1); } 50%{ opacity:0.4; transform:scale(0.8); } }
+
+  .hub-heading h1{
+    font-family:var(--serif); font-weight:600; font-size:clamp(42px,6.8vw,76px);
+    line-height:1.03; margin:0; letter-spacing:-0.03em; color:#fff;
+    animation:hubFadeUp .78s .08s cubic-bezier(.16,1,.3,1) both;
+  }
+  .hub-heading h1 .hub-accent{
+    font-style:italic; font-weight:500;
+    background:linear-gradient(120deg, #F5E6C4 0%, #D4AF6A 45%, #B88B44 80%, #F5E6C4 100%);
+    background-size:200% auto;
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+    animation:hubShimmerText 8s linear infinite;
+  }
+  @keyframes hubShimmerText{ to{ background-position:200% center; } }
+
+  .hub-heading p{
+    color:var(--cream-dim); font-size:clamp(15px,1.8vw,18px); max-width:580px; margin:20px auto 0; line-height:1.7;
+    animation:hubFadeUp .85s .16s cubic-bezier(.16,1,.3,1) both;
+  }
+
+  .hub-cta-row{
+    display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:14px; margin-top:6px;
+    animation:hubFadeUp .9s .24s cubic-bezier(.16,1,.3,1) both;
+  }
+  .hub-btn-primary{
+    position:relative; overflow:hidden; border:none; cursor:pointer;
+    display:inline-flex; align-items:center; gap:10px;
+    padding:15px 32px; border-radius:999px; font-family:var(--sans); font-size:14.5px; font-weight:700;
+    color:#110E0A; background:linear-gradient(135deg, #EAD19E 0%, #D4AF6A 60%, #C49A52 100%);
+    box-shadow:0 12px 34px -10px rgba(212,175,106,0.45), inset 0 1px 0 rgba(255,255,255,0.55);
+    transition:transform .24s cubic-bezier(.2,.8,.2,1), box-shadow .24s ease, filter .24s ease;
+  }
+  .hub-btn-primary::after{
+    content:''; position:absolute; top:0; left:-100%; width:55%; height:100%;
+    background:linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+    transform:skewX(-18deg); transition:left .7s ease;
+  }
+  .hub-btn-primary:hover{
+    transform:translateY(-2px); filter:brightness(1.06);
+    box-shadow:0 18px 42px -10px rgba(212,175,106,0.55), inset 0 1px 0 rgba(255,255,255,0.75);
+  }
+  .hub-btn-primary:hover::after{ left:145%; }
+  .hub-btn-primary:active{ transform:translateY(0); }
+
+  .hub-btn-ghost{
+    cursor:pointer; display:inline-flex; align-items:center; gap:8px; text-decoration:none;
+    padding:14px 26px; border-radius:999px; font-family:var(--sans); font-size:14px; font-weight:600;
+    color:var(--cream); background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.13);
+    backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+    transition:background .2s ease, border-color .2s ease, transform .2s ease;
+  }
+  .hub-btn-ghost:hover{ background:rgba(255,255,255,0.08); border-color:rgba(212,175,106,0.45); transform:translateY(-2px); }
+
+  .hub-scroll-cue{
+    margin-top:26px; display:inline-flex; flex-direction:column; align-items:center; gap:8px;
+    font-family:var(--mono); font-size:10px; letter-spacing:0.18em; text-transform:uppercase;
+    color:rgba(244,237,225,0.45); text-decoration:none;
+    animation:hubFadeUp 1s .36s cubic-bezier(.16,1,.3,1) both;
+  }
+  .hub-scroll-line{
+    width:1px; height:36px; background:linear-gradient(to bottom, var(--gold), transparent);
+    animation:hubScrollDrop 2s ease-in-out infinite;
+  }
+  @keyframes hubScrollDrop{
+    0%{ transform:scaleY(0.2); transform-origin:top; opacity:0.3; }
+    50%{ transform:scaleY(1); transform-origin:top; opacity:1; }
+    100%{ transform:scaleY(0.2); transform-origin:bottom; opacity:0.3; }
+  }
+
+  /* Metrics strip */
+  .hub-stats-bar{
+    width:100%; display:grid; grid-template-columns:repeat(4, 1fr); gap:16px;
+    padding:28px 24px; border-radius:22px; margin-bottom:20px;
+    background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08);
+    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  }
+  .hub-stat{ display:flex; flex-direction:column; align-items:center; gap:4px; }
+  .hub-stat-val{
+    font-family:var(--serif); font-size:clamp(24px,3vw,34px); font-weight:600; color:#fff; line-height:1.1;
+  }
+  .hub-stat-val.gold{ color:var(--gold); }
+  .hub-stat-lbl{
+    font-family:var(--mono); font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase;
+    color:rgba(244,237,225,0.55);
+  }
+
+  /* Infinite Occasion Marquee */
+  .hub-marquee-wrap{
+    width:100%; overflow:hidden; padding:18px 0; position:relative;
+    mask-image:linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    -webkit-mask-image:linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+  .hub-marquee-track{
+    display:flex; width:max-content; gap:14px; animation:hubMarquee 32s linear infinite;
+  }
+  .hub-marquee-wrap:hover .hub-marquee-track{ animation-play-state:paused; }
+  .hub-marquee-pill{
+    padding:10px 20px; border-radius:999px; font-size:13px; font-weight:500;
+    color:rgba(244,237,225,0.82); background:rgba(255,255,255,0.035);
+    border:1px solid rgba(255,255,255,0.09); white-space:nowrap;
+  }
+  @keyframes hubMarquee{
+    from{ transform:translateX(0); }
+    to{ transform:translateX(-50%); }
+  }
+
+  /* Highlights / Craftsmanship Grid (NO tilt) */
+  .hub-features{
+    width:100%; display:grid; grid-template-columns:repeat(4, 1fr); gap:18px;
+  }
+  .hub-feature-card{
+    padding:28px 22px; border-radius:20px; text-align:left;
+    background:linear-gradient(160deg, rgba(255,255,255,0.045) 0%, rgba(255,255,255,0.012) 100%);
+    border:1px solid rgba(255,255,255,0.08);
+    display:flex; flex-direction:column; gap:12px;
+    transition:transform .28s cubic-bezier(.2,.8,.2,1), border-color .28s ease, box-shadow .28s ease;
+  }
+  .hub-feature-card:hover{
+    transform:translateY(-5px); border-color:rgba(212,175,106,0.38);
+    box-shadow:0 22px 48px -20px rgba(0,0,0,0.85), inset 0 1px 0 rgba(255,255,255,0.14);
+  }
+  .hub-feature-icon{
+    width:44px; height:44px; border-radius:13px; display:flex; align-items:center; justify-content:center;
+    font-size:20px; background:rgba(212,175,106,0.1); border:1px solid rgba(212,175,106,0.28);
+  }
+  .hub-feature-card h3{ font-family:var(--serif); font-size:20px; font-weight:600; color:#fff; margin:0; }
+  .hub-feature-card p{ font-size:13px; line-height:1.65; color:var(--cream-dim); margin:0; }
+
+  /* 4-Step How To Use Timeline */
+  .hub-steps{
+    width:100%; display:grid; grid-template-columns:repeat(4, 1fr); gap:18px; position:relative;
+  }
+  .hub-step{
+    padding:26px 22px; border-radius:20px; text-align:left; position:relative;
+    background:rgba(255,255,255,0.028); border:1px solid rgba(255,255,255,0.08);
+    display:flex; flex-direction:column; gap:10px;
+    transition:transform .26s cubic-bezier(.2,.8,.2,1), border-color .26s ease, background .26s ease;
+  }
+  .hub-step:hover{
+    transform:translateY(-4px); border-color:rgba(212,175,106,0.35); background:rgba(255,255,255,0.045);
+  }
+  .hub-step-num{
+    font-family:var(--mono); font-size:11px; letter-spacing:0.16em; color:var(--gold); font-weight:700;
+  }
+  .hub-step h4{ font-family:var(--serif); font-size:20px; font-weight:600; color:#fff; margin:0; }
+  .hub-step p{ font-size:13px; line-height:1.62; color:var(--cream-dim); margin:0; }
+
+  /* Reviews Grid */
+  .hub-reviews{
+    width:100%; display:grid; grid-template-columns:repeat(3, 1fr); gap:18px;
+  }
+  .hub-review-card{
+    padding:28px 24px; border-radius:22px; text-align:left;
+    background:linear-gradient(160deg, rgba(255,255,255,0.042) 0%, rgba(255,255,255,0.014) 100%);
+    border:1px solid rgba(255,255,255,0.08);
+    display:flex; flex-direction:column; gap:14px;
+    transition:transform .26s cubic-bezier(.2,.8,.2,1), border-color .26s ease;
+  }
+  .hub-review-card:hover{ transform:translateY(-4px); border-color:rgba(212,175,106,0.32); }
+  .hub-stars{ color:var(--gold); font-size:14px; letter-spacing:2px; }
+  .hub-review-text{ font-size:13.8px; line-height:1.68; color:rgba(244,237,225,0.9); margin:0; flex:1; }
+  .hub-review-author{
+    display:flex; align-items:center; gap:12px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.07);
+  }
+  .hub-avatar{
+    width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    font-size:12.5px; font-weight:700; color:#140f08;
+    background:linear-gradient(135deg, #EAD19E, #C49A52); flex-shrink:0;
+  }
+  .hub-author-name{ font-size:13.5px; font-weight:600; color:#fff; line-height:1.25; }
+  .hub-author-meta{ font-family:var(--mono); font-size:10px; color:rgba(244,237,225,0.52); letter-spacing:0.06em; text-transform:uppercase; }
+
+  /* Feedback Form */
+  .hub-feedback-card{
+    width:100%; max-width:720px; padding:34px 32px; border-radius:24px; text-align:left;
+    background:linear-gradient(160deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.015) 100%);
+    border:1px solid rgba(212,175,106,0.22);
+    backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+    box-shadow:0 24px 64px -26px rgba(0,0,0,0.85), inset 0 1px 0 rgba(255,255,255,0.1);
+  }
+  .hub-fb-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .hub-fb-field{ display:flex; flex-direction:column; gap:6px; margin-bottom:14px; }
+  .hub-fb-field label{
+    font-family:var(--mono); font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase;
+    color:rgba(244,237,225,0.68);
+  }
+  .hub-fb-input, .hub-fb-select, .hub-fb-textarea{
+    width:100%; box-sizing:border-box; padding:12px 14px; border-radius:12px;
+    background:rgba(0,0,0,0.35); border:1px solid rgba(255,255,255,0.12);
+    color:#fff; font-family:var(--sans); font-size:13.5px; outline:none;
+    transition:border-color .2s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .hub-fb-textarea{ min-height:110px; resize:vertical; }
+  .hub-fb-input:focus, .hub-fb-select:focus, .hub-fb-textarea:focus{
+    border-color:var(--gold); background:rgba(0,0,0,0.5); box-shadow:0 0 0 3px rgba(212,175,106,0.14);
+  }
+  .hub-fb-select option{ background:#141219; color:#fff; }
+  .hub-rating-picker{ display:flex; gap:8px; margin-top:2px; }
+  .hub-rating-star{
+    width:38px; height:38px; border-radius:10px; cursor:pointer; font-size:18px;
+    background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.1); color:rgba(255,255,255,0.35);
+    transition:background .18s ease, border-color .18s ease, color .18s ease, transform .18s ease;
+  }
+  .hub-rating-star.active, .hub-rating-star:hover{
+    background:rgba(212,175,106,0.18); border-color:var(--gold); color:var(--gold); transform:translateY(-1px);
+  }
+  .hub-fb-thanks{
+    display:none; text-align:center; padding:28px 16px; flex-direction:column; align-items:center; gap:10px;
+  }
+  .hub-fb-thanks.show{ display:flex; animation:hubFadeUp .45s ease both; }
+  .hub-fb-thanks-ic{
+    width:52px; height:52px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    font-size:22px; background:rgba(74,222,128,0.14); border:1px solid rgba(74,222,128,0.4); color:#4ade80;
+  }
+
+  /* FAQ Accordion */
+  .hub-faq-list{
+    width:100%; max-width:780px; display:flex; flex-direction:column; gap:12px; text-align:left;
+  }
+  .hub-faq-item{
+    border-radius:16px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08);
+    overflow:hidden; transition:border-color .22s ease, background .22s ease;
+  }
+  .hub-faq-item.open{ border-color:rgba(212,175,106,0.38); background:rgba(255,255,255,0.045); }
+  .hub-faq-q{
+    width:100%; padding:19px 22px; background:none; border:none; cursor:pointer;
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    color:#fff; font-family:var(--sans); font-size:15px; font-weight:600; text-align:left;
+  }
+  .hub-faq-plus{
+    width:26px; height:26px; border-radius:50%; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(255,255,255,0.06); color:var(--gold); font-size:18px; line-height:1;
+    transition:transform .25s ease, background .25s ease;
+  }
+  .hub-faq-item.open .hub-faq-plus{ transform:rotate(45deg); background:rgba(212,175,106,0.18); }
+  .hub-faq-a{
+    max-height:0; overflow:hidden; transition:max-height .32s cubic-bezier(.2,.8,.2,1);
+  }
+  .hub-faq-a p{
+    padding:0 22px 20px; margin:0; font-size:13.8px; line-height:1.68; color:var(--cream-dim);
+  }
+
+  /* Closing Luxury Banner */
+  .hub-banner{
+    width:100%; padding:48px 36px; border-radius:28px; margin:20px 0 64px;
+    display:flex; flex-direction:column; align-items:center; text-align:center; gap:18px;
+    background:linear-gradient(145deg, rgba(212,175,106,0.12) 0%, rgba(26,22,17,0.92) 60%, rgba(18,15,12,0.98) 100%);
+    border:1px solid rgba(212,175,106,0.28);
+    backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+    box-shadow:0 26px 64px -28px rgba(0,0,0,0.85), inset 0 1px 0 rgba(255,255,255,0.14);
+  }
+  .hub-banner h3{ font-family:var(--serif); font-size:clamp(26px,3.6vw,40px); font-weight:600; color:#fff; margin:0; letter-spacing:-0.02em; }
+  .hub-banner p{ color:var(--cream-dim); font-size:15px; margin:0; max-width:540px; line-height:1.65; }
+
+  /* Professional Footer */
+  .hub-footer{
+    width:100%; padding:40px 0 44px; border-top:1px solid rgba(255,255,255,0.08);
+    display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px;
+    text-align:left; font-size:12.5px; color:rgba(244,237,225,0.52);
+  }
+  .hub-footer-brand{ font-family:var(--serif); font-size:19px; font-weight:600; color:#fff; letter-spacing:-0.01em; }
+  .hub-footer-brand span{ color:var(--gold); }
+  .hub-footer-links{ display:flex; flex-wrap:wrap; gap:20px; }
+  .hub-footer-links a, .hub-footer-links button{
+    background:none; border:none; padding:0; cursor:pointer; text-decoration:none;
+    color:rgba(244,237,225,0.68); font-family:var(--sans); font-size:12.5px; font-weight:500;
+    transition:color .2s ease;
+  }
+  .hub-footer-links a:hover, .hub-footer-links button:hover{ color:var(--gold); }
+
+  @keyframes hubFadeUp{
+    from{ opacity:0; transform:translateY(20px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+
+  /* Responsive */
+  @media (max-width:960px){
+    .hub-stats-bar, .hub-features, .hub-steps{ grid-template-columns:repeat(2, 1fr); }
+    .hub-reviews{ grid-template-columns:1fr; }
+  }
+  @media (max-width:620px){
+    .hub{ padding:0 16px; }
+    .hub-bg-orb{ filter:blur(72px); opacity:0.24; }
+    .hub-hero{ min-height:auto; padding:38px 0 34px; gap:18px; }
+    .hub-eyebrow{ font-size:9.5px; letter-spacing:0.12em; padding:6px 13px; }
+    .hub-heading h1{ font-size:clamp(34px, 9.6vw, 44px); line-height:1.06; letter-spacing:-0.025em; }
+    .hub-heading p{ font-size:14px; line-height:1.62; margin-top:14px; padding:0 4px; }
+    .hub-cta-row{ width:100%; flex-direction:column; gap:10px; margin-top:4px; }
+    .hub-btn-primary, .hub-btn-ghost{ width:100%; justify-content:center; padding:13px 22px; font-size:14px; }
+    .hub-scroll-cue{ display:none; }
+
+    /* Sleek 2x2 Metrics Grid on Mobile */
+    .hub-stats-bar{
+      grid-template-columns:repeat(2, 1fr); gap:0; padding:6px; border-radius:18px; margin-bottom:8px;
+    }
+    .hub-stat{ padding:16px 10px; }
+    .hub-stat:nth-child(1){ border-right:1px solid rgba(255,255,255,0.07); border-bottom:1px solid rgba(255,255,255,0.07); }
+    .hub-stat:nth-child(2){ border-bottom:1px solid rgba(255,255,255,0.07); }
+    .hub-stat:nth-child(3){ border-right:1px solid rgba(255,255,255,0.07); }
+    .hub-stat-val{ font-size:22px; }
+    .hub-stat-lbl{ font-size:9.5px; letter-spacing:0.08em; }
+
+    .hub-marquee-wrap{ padding:12px 0; }
+    .hub-marquee-pill{ padding:8px 14px; font-size:12px; }
+
+    /* Tighter editorial rhythm */
+    .hub-section{ padding:44px 0; gap:24px; }
+    .hub-section-title{ font-size:clamp(24px, 6.8vw, 30px); }
+    .hub-section-sub{ font-size:13.5px; line-height:1.58; }
+
+    /* Compact Craftsmanship & Steps */
+    .hub-features, .hub-steps{ grid-template-columns:1fr; gap:12px; }
+    .hub-feature-card{
+      padding:18px 16px; border-radius:16px; gap:8px;
+      display:grid; grid-template-columns:40px 1fr; column-gap:14px; align-items:start;
+    }
+    .hub-feature-icon{ width:40px; height:40px; font-size:18px; border-radius:11px; grid-row:1 / 3; }
+    .hub-feature-card h3{ font-size:17.5px; align-self:end; }
+    .hub-feature-card p{ font-size:12.6px; line-height:1.55; grid-column:2; }
+
+    .hub-step{ padding:18px 16px; border-radius:16px; gap:6px; }
+    .hub-step h4{ font-size:17.5px; }
+    .hub-step p{ font-size:12.6px; line-height:1.55; }
+
+    /* Reviews */
+    .hub-reviews{ gap:12px; }
+    .hub-review-card{ padding:20px 18px; border-radius:18px; gap:12px; }
+    .hub-review-text{ font-size:13.2px; line-height:1.6; }
+
+    /* Feedback Form (16px inputs prevent iOS zoom) */
+    .hub-fb-grid{ grid-template-columns:1fr; gap:0; }
+    .hub-feedback-card{ padding:20px 16px; border-radius:18px; }
+    .hub-fb-input, .hub-fb-select, .hub-fb-textarea{ font-size:16px; padding:12px; }
+    .hub-rating-picker{ justify-content:space-between; }
+    .hub-rating-star{ flex:1; height:42px; }
+
+    /* FAQ */
+    .hub-faq-q{ padding:15px 16px; font-size:14px; line-height:1.4; }
+    .hub-faq-a p{ padding:0 16px 16px; font-size:13px; line-height:1.6; }
+
+    /* Closing Banner & Footer */
+    .hub-banner{ padding:28px 18px; border-radius:20px; margin:8px 0 36px; gap:14px; }
+    .hub-banner h3{ font-size:23px; line-height:1.2; }
+    .hub-banner p{ font-size:13.5px; }
+    .hub-footer{ flex-direction:column; text-align:center; justify-content:center; padding:28px 0 36px; gap:14px; }
+    .hub-footer-links{ justify-content:center; gap:14px 18px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .hub-bg-orb, .hub-eyebrow-dot, .hub-heading h1 .hub-accent,
+    .hub-scroll-line, .hub-marquee-track, .hub-eyebrow, .hub-heading h1,
+    .hub-heading p, .hub-cta-row, .hub-scroll-cue{ animation:none !important; }
+    [data-reveal]{ opacity:1 !important; transform:none !important; transition:none !important; }
   }
 
   /* Locked state styling */
@@ -1966,6 +2363,285 @@
   }
   .tmpl-modal-overlay.show .tmpl-modal-card { transform: translateY(0) scale(1); }
 
+  /* Full-Screen Boutique Storefront — Obsidian Espresso & Champagne Gold */
+  #curatedTemplatesModal {
+    padding: 0;
+    background: #0A0908;
+    align-items: stretch;
+    justify-content: stretch;
+  }
+  #curatedTemplatesModal .tmpl-modal-card {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: 100dvh;
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+    background:
+      radial-gradient(ellipse 72% 38% at 50% -4%, rgba(212,175,106,0.11), transparent 68%),
+      #0A0908;
+    transform: translateY(14px);
+    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  #curatedTemplatesModal .tmpl-modal-card::before {
+    display: none;
+  }
+  #curatedTemplatesModal.show .tmpl-modal-card {
+    transform: translateY(0);
+  }
+  #curatedTemplatesModal .tmpl-modal-header {
+    padding: 20px clamp(16px, 4vw, 48px);
+    background: rgba(10, 9, 8, 0.9);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(218, 198, 160, 0.12);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  #curatedTemplatesModal .tmpl-modal-header::after {
+    display: none;
+  }
+  #curatedTemplatesModal .tmpl-modal-title {
+    font-size: clamp(20px, 2.2vw, 24px);
+    font-weight: 600;
+    color: #F5F0E6;
+    letter-spacing: -0.02em;
+  }
+  #curatedTemplatesModal .tmpl-modal-close {
+    width: 38px;
+    height: 38px;
+    background: #14120F;
+    border: 1px solid rgba(218, 198, 160, 0.18);
+    color: #C7BEB0;
+  }
+  #curatedTemplatesModal .tmpl-modal-close:hover {
+    background: #1E1A15;
+    border-color: #D4AF6A;
+    color: #F5F0E6;
+    box-shadow: none;
+  }
+  #curatedTemplatesModal .tmpl-modal-body {
+    padding: 36px clamp(16px, 4vw, 48px) 84px;
+    gap: 28px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(212,175,106,0.28) transparent;
+  }
+  #curatedTemplatesModal #tmplGalleryView,
+  #curatedTemplatesModal #tmplCustomizerView {
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+  }
+  #curatedTemplatesModal #tmplGalleryView > p {
+    color: #A89F91 !important;
+    font-size: 14px !important;
+    max-width: 680px;
+    line-height: 1.65;
+  }
+  #curatedTemplatesModal .tmpl-controls-row {
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+  #curatedTemplatesModal .tmpl-search-icon {
+    left: 18px;
+    z-index: 2;
+    color: #C4A262;
+  }
+  #curatedTemplatesModal .tmpl-search-input {
+    padding: 13px 46px 13px 50px !important;
+    background: #12100E;
+    border: 1px solid rgba(218, 198, 160, 0.16);
+    border-radius: 12px;
+    font-size: 14px;
+    color: #F5F0E6;
+    box-shadow: none;
+  }
+  #curatedTemplatesModal .tmpl-search-input::placeholder {
+    color: #7D7568;
+  }
+  #curatedTemplatesModal .tmpl-search-input:focus {
+    background: #161310;
+    border-color: #D4AF6A;
+    box-shadow: 0 0 0 3px rgba(212, 175, 106, 0.12);
+  }
+  #curatedTemplatesModal .tmpl-cat-bar {
+    padding: 2px 0 4px;
+    gap: 8px;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+  }
+  #curatedTemplatesModal .tmpl-cat-bar::-webkit-scrollbar {
+    display: none !important;
+    height: 0 !important;
+    width: 0 !important;
+  }
+  #curatedTemplatesModal .tmpl-cat-pill {
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 500;
+    background: #12100E;
+    border: 1px solid rgba(218, 198, 160, 0.14);
+    color: #B8AFA0;
+  }
+  #curatedTemplatesModal .tmpl-cat-pill:hover {
+    color: #F5F0E6;
+    border-color: rgba(212, 175, 106, 0.45);
+    background: #1A1612;
+  }
+  #curatedTemplatesModal .tmpl-cat-pill.active {
+    background: #F5F0E6;
+    border-color: #F5F0E6;
+    color: #110E0A;
+    font-weight: 600;
+    box-shadow: none;
+  }
+
+  /* Sharp Editorial Boutique Cards (Warm Charcoal + Champagne Gold) */
+  #curatedTemplatesModal .tmpl-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+  }
+  #curatedTemplatesModal .tmpl-card {
+    background: #12100E;
+    border: 1px solid rgba(218, 198, 160, 0.12);
+    border-radius: 18px;
+    padding: 14px 14px 18px;
+    gap: 14px;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: 0 12px 32px -20px rgba(0,0,0,0.85);
+    transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.24s ease, background 0.24s ease, box-shadow 0.24s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+  #curatedTemplatesModal .tmpl-card::before {
+    display: none;
+  }
+  #curatedTemplatesModal .tmpl-card:hover {
+    transform: translateY(-4px);
+    background: #171411;
+    border-color: rgba(212, 175, 106, 0.46);
+    box-shadow: 0 22px 48px -22px rgba(0,0,0,0.92);
+  }
+  #curatedTemplatesModal .tmpl-preview-box {
+    aspect-ratio: 16/10;
+    border-radius: 12px;
+    border: 1px solid rgba(218, 198, 160, 0.14);
+    box-shadow: none;
+    position: relative;
+    overflow: hidden;
+  }
+  #curatedTemplatesModal .tmpl-preview-box::before,
+  #curatedTemplatesModal .tmpl-preview-box::after {
+    display: none;
+  }
+  #curatedTemplatesModal .tmpl-info {
+    padding: 0 2px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+  #curatedTemplatesModal .tmpl-info h4 {
+    font-size: 19px;
+    font-weight: 600;
+    color: #F5F0E6;
+    letter-spacing: -0.015em;
+    line-height: 1.28;
+    margin: 0;
+  }
+  #curatedTemplatesModal .tmpl-info p {
+    font-size: 13px;
+    line-height: 1.58;
+    color: #A89F91;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  #curatedTemplatesModal .tmpl-tags {
+    gap: 6px;
+    margin-top: 4px;
+  }
+  #curatedTemplatesModal .tmpl-tag {
+    border-radius: 6px;
+    padding: 4px 9px;
+    font-size: 10.5px;
+    background: #1B1713;
+    border: 1px solid rgba(218, 198, 160, 0.12);
+    color: #C7BEB0;
+  }
+  #curatedTemplatesModal .tmpl-pricing-row {
+    margin-top: auto;
+    padding: 12px 2px 0;
+    border-top: 1px solid rgba(218, 198, 160, 0.1);
+  }
+  #curatedTemplatesModal .tmpl-actions {
+    padding: 0 2px;
+    gap: 10px;
+  }
+  #curatedTemplatesModal .tmpl-card .tmpl-btn-primary {
+    position: relative;
+    overflow: hidden;
+    background: #D4AF6A;
+    color: #110E0A;
+    font-weight: 700;
+    border: none;
+    border-radius: 10px;
+    box-shadow: none;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  #curatedTemplatesModal .tmpl-card .tmpl-btn-primary::after {
+    display: none;
+  }
+  #curatedTemplatesModal .tmpl-card .tmpl-btn-primary:hover {
+    background: #E4C484;
+    transform: translateY(-1px);
+    box-shadow: none;
+  }
+  #curatedTemplatesModal .tmpl-card .tmpl-btn-ghost {
+    border-radius: 10px;
+    background: transparent;
+    border: 1px solid rgba(218, 198, 160, 0.22);
+    color: #F5F0E6;
+  }
+  #curatedTemplatesModal .tmpl-card .tmpl-btn-ghost:hover {
+    background: #1E1A15;
+    border-color: #D4AF6A;
+  }
+  @media (max-width: 1024px) {
+    #curatedTemplatesModal .tmpl-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+  }
+  @media (max-width: 620px) {
+    #curatedTemplatesModal .tmpl-modal-body {
+      padding: 20px 14px 56px;
+      gap: 20px;
+    }
+    #curatedTemplatesModal .tmpl-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    #curatedTemplatesModal .tmpl-search-input {
+      font-size: 16px !important;
+      padding: 13px 44px 13px 48px !important;
+    }
+    #curatedTemplatesModal .tmpl-card {
+      padding: 12px 12px 16px;
+      border-radius: 18px;
+    }
+  }
+
   .tmpl-modal-header {
     display: flex; align-items: center; justify-content: space-between;
     padding: 22px 28px 18px;
@@ -2026,7 +2702,7 @@
     width: 100%;
     background: #0f0c15;
     border: 1px solid rgba(212,175,106,0.25);
-    border-radius: 14px; padding: 12px 42px 12px 44px;
+    border-radius: 14px; padding: 12px 42px 12px 48px;
     color: #fff; font-family: var(--sans); font-size: 13px;
     outline: none; transition: all 0.2s ease;
   }
@@ -4277,36 +4953,446 @@
     </div>
   </div>
 
+  <div class="wc-scroll-progress" id="wcScrollProgress" aria-hidden="true"></div>
+
   <div class="hub" id="hub">
-    <div class="hub-heading">
-      <h1>How do you want to build it?</h1>
-      <p>Start with a blank canvas and place every block yourself, or let the AI draft a full cinematic page from a short description — either way you end up with a real, editable HTML file.</p>
-    </div>
-    <div class="hub-cards">
-      <div class="hub-card template" id="hubTemplateCard">
-        <div class="rec-badge">✦ Recommended</div>
+    <div class="hub-bg-orb orb-gold"></div>
+    <div class="hub-bg-orb orb-rose"></div>
+    <div class="hub-bg-orb orb-sapphire"></div>
+    <div class="hub-grid-overlay"></div>
+
+    <div class="hub-inner">
+      <!-- 1. HERO -->
+      <section class="hub-hero">
+        <div class="hub-eyebrow">
+          <span class="hub-eyebrow-dot"></span>
+          <span>Private Interactive Keepsakes</span>
+        </div>
+
+        <div class="hub-heading">
+          <h1>Send a wish<br><span class="hub-accent">they’ll keep forever.</span></h1>
+          <p>Transform birthdays, anniversaries, proposals, and heartfelt apologies into private cinematic web experiences — crafted with secret vaults, music, photo chapters, and instant sharing.</p>
+        </div>
+
+        <div class="hub-cta-row">
+          <button type="button" class="hub-btn-primary" id="hubTemplateCard">
+            <span>Browse Templates</span>
+            <span aria-hidden="true">→</span>
+          </button>
+          <a href="#hubHowToUse" class="hub-btn-ghost">
+            <span>See how it works</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+        </div>
         <div class="lock-badge" id="templateLockBadge" style="display:none;">🔒 Login Required</div>
-        <div class="hub-ic-wrap" style="border-color: rgba(255,117,140,0.3); background: rgba(255,117,140,0.06);"><div class="hub-ic" style="color:#ffb199;">💎</div></div>
-        <h3>Using Template</h3>
-        <p>Choose from handcrafted cinematic masterpiece templates featuring liquid glass cards, 3D stardust particle heart, biometric scan verification, scratch-off reveals, and secret memory vaults. Customize and launch instantly.</p>
-        <div class="hub-cta" style="color:#ffb199;">Browse Templates →</div>
+
+        <a href="#hubMetrics" class="hub-scroll-cue" aria-label="Scroll to explore">
+          <span>Scroll</span>
+          <span class="hub-scroll-line"></span>
+        </a>
+      </section>
+
+      <!-- 2. METRICS BAR -->
+      <div class="hub-stats-bar" id="hubMetrics" data-reveal>
+        <div class="hub-stat">
+          <div class="hub-stat-val gold">4.9 / 5</div>
+          <div class="hub-stat-lbl">Creator Rating</div>
+        </div>
+        <div class="hub-stat">
+          <div class="hub-stat-val">10,000+</div>
+          <div class="hub-stat-lbl">Wishes Crafted</div>
+        </div>
+        <div class="hub-stat">
+          <div class="hub-stat-val">2 min</div>
+          <div class="hub-stat-lbl">Avg. Setup Time</div>
+        </div>
+        <div class="hub-stat">
+          <div class="hub-stat-val gold">100%</div>
+          <div class="hub-stat-lbl">No Code Required</div>
+        </div>
       </div>
-      <div class="hub-card ai locked" id="hubAiCard" style="position: relative; cursor: pointer;">
-        <div class="lock-badge" id="aiLockBadge" style="display:flex; border-color:rgba(212,175,106,0.6); background:rgba(20,16,10,0.9); color:var(--gold);">🚧 Under Development</div>
-        <div class="hub-ic-wrap"><div class="hub-ic">✦</div></div>
-        <h3>Generate with AI</h3>
-        <p>Answer a few quick questions about the recipient, occasion, and tone. The AI writes a full interactive page for you, which you can then refine with chat instructions or download directly.</p>
-        <div class="hub-cta" id="hubAiCtaText" style="color: var(--gold-dim); opacity: 0.85;">Under Development — Coming Soon ⏳</div>
+
+      <!-- 3. INFINITE OCCASION MARQUEE -->
+      <div class="hub-marquee-wrap" aria-label="Occasions supported" data-reveal>
+        <div class="hub-marquee-track">
+          <span class="hub-marquee-pill">🎂 Birthdays</span>
+          <span class="hub-marquee-pill">💍 Anniversaries</span>
+          <span class="hub-marquee-pill">💌 Proposals</span>
+          <span class="hub-marquee-pill">🕊️ Heartfelt Apologies</span>
+          <span class="hub-marquee-pill">🎓 Milestones</span>
+          <span class="hub-marquee-pill">✨ Just Because</span>
+          <span class="hub-marquee-pill">🥂 Farewells</span>
+          <span class="hub-marquee-pill">🌟 Best Friends</span>
+          <span class="hub-marquee-pill">🎂 Birthdays</span>
+          <span class="hub-marquee-pill">💍 Anniversaries</span>
+          <span class="hub-marquee-pill">💌 Proposals</span>
+          <span class="hub-marquee-pill">🕊️ Heartfelt Apologies</span>
+          <span class="hub-marquee-pill">🎓 Milestones</span>
+          <span class="hub-marquee-pill">✨ Just Because</span>
+          <span class="hub-marquee-pill">🥂 Farewells</span>
+          <span class="hub-marquee-pill">🌟 Best Friends</span>
+        </div>
       </div>
-      <div class="hub-card manual" id="hubManualCard" style="cursor: pointer; position: relative;">
-        <div class="lock-badge" id="manualLockBadge" style="display:flex; border-color:rgba(212,175,106,0.6); background:rgba(20,16,10,0.9); color:var(--gold);">👑 Studio Pro</div>
-        <div class="hub-ic-wrap" style="opacity: 1;"><div class="hub-ic">🧩</div></div>
-        <h3 style="color: var(--cream);">Start from Scratch</h3>
-        <p>Open the manual builder with drag-and-drop starter blocks, glass panels, and layout canvas. Craft fully bespoke keepsakes from zero.</p>
-        <div class="hub-cta" id="hubManualCtaText" style="color: var(--gold); font-weight: 600;">Launch Studio Pro →</div>
-      </div>
+
+      <!-- 4. WHAT MAKES WISHCRAFT SPECIAL -->
+      <section class="hub-section" id="hubFeatures">
+        <div class="hub-section-head" data-reveal>
+          <span class="hub-kicker">Craftsmanship</span>
+          <h2 class="hub-section-title">Far beyond a plain message</h2>
+          <p class="hub-section-sub">Every WishCraft experience is engineered to feel personal, theatrical, and deeply memorable on both phones and desktops.</p>
+        </div>
+
+        <div class="hub-features">
+          <div class="hub-feature-card" data-reveal data-delay="1">
+            <div class="hub-feature-icon">🔐</div>
+            <h3>Secret Vaults</h3>
+            <p>Lock private letters, surprise promises, or photos behind a meaningful date, nickname, or passcode only they know.</p>
+          </div>
+          <div class="hub-feature-card" data-reveal data-delay="2">
+            <div class="hub-feature-icon">🎵</div>
+            <h3>Cinematic Audio</h3>
+            <p>Pair every chapter with ambient music so the entire story unfolds with emotion the second they open it.</p>
+          </div>
+          <div class="hub-feature-card" data-reveal data-delay="3">
+            <div class="hub-feature-icon">🖼️</div>
+            <h3>Photo Stories</h3>
+            <p>Upload cherished memories into polished galleries and reveal cards that look stunning on every screen size.</p>
+          </div>
+          <div class="hub-feature-card" data-reveal data-delay="4">
+            <div class="hub-feature-icon">🔗</div>
+            <h3>Instant Sharing</h3>
+            <p>Publish a private link with a custom preview card and QR code, or export a standalone offline HTML keepsake.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. HOW TO USE -->
+      <section class="hub-section" id="hubHowToUse">
+        <div class="hub-section-head" data-reveal>
+          <span class="hub-kicker">How to Use</span>
+          <h2 class="hub-section-title">Create your keepsake in 4 simple steps</h2>
+          <p class="hub-section-sub">No design skills or coding required. Go from idea to a shareable cinematic page in minutes.</p>
+        </div>
+
+        <div class="hub-steps">
+          <div class="hub-step" data-reveal data-delay="1">
+            <div class="hub-step-num">STEP 01</div>
+            <h4>Open the gallery</h4>
+            <p>Click Browse Templates to explore handcrafted editions designed for different moods and milestones.</p>
+          </div>
+          <div class="hub-step" data-reveal data-delay="2">
+            <div class="hub-step-num">STEP 02</div>
+            <h4>Personalize content</h4>
+            <p>Add recipient names, heartfelt notes, secret vault codes, background music, and your favorite photos.</p>
+          </div>
+          <div class="hub-step" data-reveal data-delay="3">
+            <div class="hub-step-num">STEP 03</div>
+            <h4>Preview live</h4>
+            <p>Test every animation, reveal, and chapter in real time across both phone and desktop views before sharing.</p>
+          </div>
+          <div class="hub-step" data-reveal data-delay="4">
+            <div class="hub-step-num">STEP 04</div>
+            <h4>Publish &amp; share</h4>
+            <p>Send a private link on WhatsApp or Instagram, share the QR code, or download the standalone HTML file.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. REVIEWS -->
+      <section class="hub-section" id="hubReviews">
+        <div class="hub-section-head" data-reveal>
+          <span class="hub-kicker">Reviews</span>
+          <h2 class="hub-section-title">Loved by people who care about the details</h2>
+          <p class="hub-section-sub">Real reactions from creators who surprised partners, best friends, and family with WishCraft.</p>
+        </div>
+
+        <div class="hub-reviews">
+          <article class="hub-review-card" data-reveal data-delay="1">
+            <div class="hub-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="hub-review-text">“I sent an anniversary keepsake with our first-date passcode on the vault. She literally called me in tears before even reaching the photo gallery. Worth every second.”</p>
+            <div class="hub-review-author">
+              <div class="hub-avatar">AR</div>
+              <div>
+                <div class="hub-author-name">Aarav Mehta</div>
+                <div class="hub-author-meta">Anniversary Keepsake</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="hub-review-card" data-reveal data-delay="2">
+            <div class="hub-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="hub-review-text">“It felt like building a mini luxury movie just for my best friend’s birthday. Everything worked smoothly on her phone, and the music reveal made the moment unforgettable.”</p>
+            <div class="hub-review-author">
+              <div class="hub-avatar">NK</div>
+              <div>
+                <div class="hub-author-name">Nisha Kulkarni</div>
+                <div class="hub-author-meta">Birthday Vault</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="hub-review-card" data-reveal data-delay="3">
+            <div class="hub-stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="hub-review-text">“No coding, no clunky editors, and the final page actually feels expensive and thoughtful. Sending the link with a custom preview card made it look super clean.”</p>
+            <div class="hub-review-author">
+              <div class="hub-avatar">RD</div>
+              <div>
+                <div class="hub-author-name">Rohan Deshmukh</div>
+                <div class="hub-author-meta">Proposal Experience</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 7. FEEDBACK FORM -->
+      <section class="hub-section" id="hubFeedback">
+        <div class="hub-section-head" data-reveal>
+          <span class="hub-kicker">Feedback</span>
+          <h2 class="hub-section-title">Share your thoughts with us</h2>
+          <p class="hub-section-sub">Tell us how your recipient reacted, request a new occasion edition, or leave a quick review to help us improve WishCraft.</p>
+        </div>
+
+        <div class="hub-feedback-card" data-reveal>
+          <form id="hubFeedbackForm">
+            <div class="hub-fb-field">
+              <label>Your Rating</label>
+              <div class="hub-rating-picker" id="hubRatingPicker" role="radiogroup" aria-label="Rating">
+                <button type="button" class="hub-rating-star active" data-val="1" aria-label="1 star">★</button>
+                <button type="button" class="hub-rating-star active" data-val="2" aria-label="2 stars">★</button>
+                <button type="button" class="hub-rating-star active" data-val="3" aria-label="3 stars">★</button>
+                <button type="button" class="hub-rating-star active" data-val="4" aria-label="4 stars">★</button>
+                <button type="button" class="hub-rating-star active" data-val="5" aria-label="5 stars">★</button>
+              </div>
+            </div>
+
+            <div class="hub-fb-grid">
+              <div class="hub-fb-field">
+                <label for="fbName">Your Name</label>
+                <input id="fbName" class="hub-fb-input" type="text" placeholder="e.g. Priya Sharma" required>
+              </div>
+              <div class="hub-fb-field">
+                <label for="fbOccasion">Occasion / Topic</label>
+                <select id="fbOccasion" class="hub-fb-select">
+                  <option value="Birthday">Birthday Wish</option>
+                  <option value="Anniversary">Anniversary</option>
+                  <option value="Proposal">Proposal / Romance</option>
+                  <option value="Apology">Apology &amp; Reset</option>
+                  <option value="Feature Request">Feature Request</option>
+                  <option value="General Review">General Review</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="hub-fb-field">
+              <label for="fbMessage">Your Review or Feedback</label>
+              <textarea id="fbMessage" class="hub-fb-textarea" placeholder="Share what you loved, how they reacted, or what we should build next..." required></textarea>
+            </div>
+
+            <button type="submit" class="hub-btn-primary" style="width:100%; justify-content:center;">
+              <span>Submit Feedback</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </form>
+
+          <div class="hub-fb-thanks" id="hubFeedbackThanks">
+            <div class="hub-fb-thanks-ic">✓</div>
+            <h3 style="font-family:var(--serif); color:#fff; margin:0; font-size:24px;">Thank you for your feedback!</h3>
+            <p style="color:var(--cream-dim); margin:0; font-size:13.5px; max-width:380px;">We’ve saved your note. Every message helps us craft even better interactive keepsakes.</p>
+            <button type="button" class="hub-btn-ghost" id="hubFeedbackReset" style="margin-top:8px;">Write another note</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. FAQ -->
+      <section class="hub-section" id="hubFaq">
+        <div class="hub-section-head" data-reveal>
+          <span class="hub-kicker">FAQ</span>
+          <h2 class="hub-section-title">Frequently asked questions</h2>
+          <p class="hub-section-sub">Everything you need to know before crafting your first WishCraft experience.</p>
+        </div>
+
+        <div class="hub-faq-list" data-reveal>
+          <div class="hub-faq-item open">
+            <button type="button" class="hub-faq-q">
+              <span>Do I need any coding or design skills?</span>
+              <span class="hub-faq-plus">+</span>
+            </button>
+            <div class="hub-faq-a" style="max-height:140px;">
+              <p>Not at all. Just pick a template from the gallery, fill in your names, messages, music, and photos, and preview everything live before publishing.</p>
+            </div>
+          </div>
+
+          <div class="hub-faq-item">
+            <button type="button" class="hub-faq-q">
+              <span>Will the wish look good on my recipient’s phone?</span>
+              <span class="hub-faq-plus">+</span>
+            </button>
+            <div class="hub-faq-a">
+              <p>Yes — every WishCraft edition is handcrafted for mobile-first viewing with smooth animations, responsive galleries, and crisp typography on both iOS, Android, and desktop browsers.</p>
+            </div>
+          </div>
+
+          <div class="hub-faq-item">
+            <button type="button" class="hub-faq-q">
+              <span>How do I share the finished wish?</span>
+              <span class="hub-faq-plus">+</span>
+            </button>
+            <div class="hub-faq-a">
+              <p>You can publish it online for a 1-click private shareable link (plus a QR code and custom preview thumbnail) or download the standalone HTML file to keep forever.</p>
+            </div>
+          </div>
+
+          <div class="hub-faq-item">
+            <button type="button" class="hub-faq-q">
+              <span>Can I protect my wish with a passcode or secret date?</span>
+              <span class="hub-faq-plus">+</span>
+            </button>
+            <div class="hub-faq-a">
+              <p>Yes! Supported editions include interactive lock and secret vault chapters so only the person who knows your special date, word, or code can unlock the surprise.</p>
+            </div>
+          </div>
+
+          <div class="hub-faq-item">
+            <button type="button" class="hub-faq-q">
+              <span>Can I add my own photos and custom song?</span>
+              <span class="hub-faq-plus">+</span>
+            </button>
+            <div class="hub-faq-a">
+              <p>Absolutely. You can upload your own memories directly into the photo slots and pair the experience with music so it feels uniquely yours.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. CLOSING CTA BANNER -->
+      <section class="hub-banner" data-reveal>
+        <h3>Ready to make someone’s day unforgettable?</h3>
+        <p>Open the template gallery, preview every chapter live, and personalize a private keepsake in minutes.</p>
+        <button type="button" class="hub-btn-primary" onclick="window.openTemplatesModal()">
+          <span>Browse Templates</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </section>
+
+      <!-- 10. FOOTER -->
+      <footer class="hub-footer">
+        <div>
+          <div class="hub-footer-brand">Wish<span>Craft</span></div>
+          <div style="margin-top:4px;">Private interactive keepsakes, crafted with care.</div>
+        </div>
+        <div class="hub-footer-links">
+          <button type="button" onclick="window.openTemplatesModal()">Templates</button>
+          <a href="#hubHowToUse">How to use</a>
+          <a href="#hubReviews">Reviews</a>
+          <a href="#hubFeedback">Feedback</a>
+          <a href="#hubFaq">FAQ</a>
+          <a href="/about">About</a>
+        </div>
+        <div>© 2026 WishCraft. All rights reserved.</div>
+      </footer>
     </div>
   </div>
+
+  <script>
+    (function(){
+      // Scroll progress bar
+      const progressBar = document.getElementById('wcScrollProgress');
+      const updateProgress = () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        if (progressBar) progressBar.style.width = pct + '%';
+      };
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+
+      // Smooth scroll-triggered reveal animations (NO tilt)
+      const reveals = document.querySelectorAll('#hub [data-reveal]');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('revealed');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        reveals.forEach((el) => observer.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add('revealed'));
+      }
+
+      // FAQ Accordion
+      document.querySelectorAll('#hub .hub-faq-q').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.hub-faq-item');
+          const answer = item.querySelector('.hub-faq-a');
+          const isOpen = item.classList.contains('open');
+          document.querySelectorAll('#hub .hub-faq-item.open').forEach((openItem) => {
+            if (openItem !== item) {
+              openItem.classList.remove('open');
+              openItem.querySelector('.hub-faq-a').style.maxHeight = null;
+            }
+          });
+          if (isOpen) {
+            item.classList.remove('open');
+            answer.style.maxHeight = null;
+          } else {
+            item.classList.add('open');
+            answer.style.maxHeight = answer.scrollHeight + 'px';
+          }
+        });
+      });
+
+      // Feedback star rating picker & submit
+      let selectedRating = 5;
+      const starBtns = document.querySelectorAll('#hubRatingPicker .hub-rating-star');
+      const paintStars = (val) => {
+        starBtns.forEach((s) => {
+          s.classList.toggle('active', Number(s.dataset.val) <= val);
+        });
+      };
+      starBtns.forEach((s) => {
+        s.addEventListener('click', () => {
+          selectedRating = Number(s.dataset.val);
+          paintStars(selectedRating);
+        });
+      });
+
+      const fbForm = document.getElementById('hubFeedbackForm');
+      const fbThanks = document.getElementById('hubFeedbackThanks');
+      const fbReset = document.getElementById('hubFeedbackReset');
+      if (fbForm && fbThanks) {
+        fbForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const entry = {
+            name: document.getElementById('fbName').value.trim(),
+            occasion: document.getElementById('fbOccasion').value,
+            rating: selectedRating,
+            message: document.getElementById('fbMessage').value.trim(),
+            createdAt: new Date().toISOString()
+          };
+          try {
+            const list = JSON.parse(localStorage.getItem('wishcraft_feedback') || '[]');
+            list.unshift(entry);
+            localStorage.setItem('wishcraft_feedback', JSON.stringify(list));
+          } catch (_) {}
+          fbForm.style.display = 'none';
+          fbThanks.classList.add('show');
+        });
+      }
+      if (fbReset && fbForm && fbThanks) {
+        fbReset.addEventListener('click', () => {
+          fbForm.reset();
+          selectedRating = 5;
+          paintStars(5);
+          fbThanks.classList.remove('show');
+          fbForm.style.display = 'block';
+        });
+      }
+    })();
+  </script>
 
   <div class="workshop" id="workshop">
     <!-- TOPBAR -->
@@ -6197,7 +7283,10 @@ we are always connected by the heart.">
       <h3 style="margin:0 0 4px 0; font-family:var(--serif); font-size:22px; color:#fff; text-align:center;">Export Standalone HTML</h3>
       <p style="margin:0 0 16px 0; font-size:12.5px; color:var(--cream-dim); text-align:center; line-height:1.45;">Download this experience ready to open offline or host on your server.</p>
 
-      <!-- Free export removed: template downloads strictly require unlocked pass -->
+      <!-- Pro license export card -->
+      <div class="wc-pro-card" style="background:rgba(255,255,255,0.03); border:1px solid rgba(212,175,106,0.28); border-radius:16px; padding:16px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+          <div style="font-size:13px; font-weight:700; color:#fff;">Pro White-Label Export</div>
           <div style="text-align:right; flex-shrink:0;">
             <span style="font-size:13.5px; color:var(--gold); font-weight:800; background:rgba(212,175,106,0.12); padding:3px 9px; border-radius:6px; border:1px solid rgba(212,175,106,0.3);">₹199 / Pro License</span>
           </div>
@@ -6478,8 +7567,6 @@ we are always connected by the heart.">
   // ---------- Guest & Landing Page Logic ----------
   const landingPage = document.getElementById('landingPage');
   const mainApp = document.getElementById('main-app');
-  const aiCard = document.getElementById('hubAiCard');
-  const aiLockBadge = document.getElementById('aiLockBadge');
   const templateCard = document.getElementById('hubTemplateCard');
   const templateLockBadge = document.getElementById('templateLockBadge');
   const topbarLoginBtn = document.getElementById('topbarLoginBtn');
@@ -6498,8 +7585,6 @@ we are always connected by the heart.">
         mainApp.classList.remove('app-hidden');
     }, 400);
     
-    aiCard.classList.add('locked');
-    aiLockBadge.style.display = 'flex';
     if (templateCard) templateCard.classList.remove('locked');
     if (templateLockBadge) templateLockBadge.style.display = 'none';
     topbarLoginBtn.style.display = 'inline-flex';
@@ -6548,109 +7633,13 @@ we are always connected by the heart.">
     return (typeof window.isAdminAccount === 'function') ? window.isAdminAccount() : false;
   }
 
-  function updateAiDevUIState() {
-    const isDev = isAiDevModeEnabled();
-    const aiCard = document.getElementById('hubAiCard');
-    const aiBadge = document.getElementById('aiLockBadge');
-    const aiCta = document.getElementById('hubAiCtaText');
-
-    if (!aiCard) return;
-
-    if (isDev) {
-      aiCard.classList.remove('locked');
-      aiCard.style.cursor = 'pointer';
-      if (aiBadge) {
-        aiBadge.style.display = 'flex';
-        aiBadge.style.borderColor = 'rgba(78, 205, 196, 0.6)';
-        aiBadge.style.background = 'rgba(10, 24, 28, 0.9)';
-        aiBadge.style.color = '#4ECDC4';
-        aiBadge.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg> Admin Access';
-      }
-      if (aiCta) {
-        aiCta.textContent = 'Start AI Kickstart →';
-        aiCta.style.color = 'var(--gold)';
-        aiCta.style.opacity = '1';
-      }
-    } else {
-      aiCard.classList.add('locked');
-      aiCard.style.cursor = 'pointer';
-      if (aiBadge) {
-        aiBadge.style.display = 'flex';
-        aiBadge.style.borderColor = 'rgba(212, 175, 106, 0.6)';
-        aiBadge.style.background = 'rgba(20, 16, 10, 0.9)';
-        aiBadge.style.color = 'var(--gold)';
-        aiBadge.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Under Development';
-      }
-      if (aiCta) {
-        aiCta.textContent = 'Under Development — Coming Soon ⏳';
-        aiCta.style.color = 'var(--gold-dim)';
-        aiCta.style.opacity = '0.85';
-      }
-    }
-
-    // Manual "Start from Scratch" Studio Pro Card
-    const manualCard = document.getElementById('hubManualCard');
-    const manualBadge = document.getElementById('manualLockBadge');
-    const manualCta = document.getElementById('hubManualCtaText');
-    if (manualCard) {
-      manualCard.classList.remove('locked');
-      manualCard.style.cursor = 'pointer';
-      if (manualBadge) {
-        manualBadge.style.display = 'flex';
-        manualBadge.style.borderColor = isDev ? 'rgba(212,175,106,0.6)' : 'rgba(139,108,255,0.6)';
-        manualBadge.style.background = isDev ? 'rgba(20,16,10,0.95)' : 'rgba(20,16,30,0.95)';
-        manualBadge.style.color = isDev ? 'var(--gold)' : '#c084fc';
-        manualBadge.innerHTML = isDev 
-          ? '👑 Studio Pro Unlocked' 
-          : '✦ Studio Pro';
-      }
-      if (manualCta) {
-        manualCta.textContent = 'Launch Studio Pro →';
-        manualCta.style.color = 'var(--gold)';
-        manualCta.style.opacity = '1';
-      }
-    }
-  }
-
-  // Initial check
-  updateAiDevUIState();
+  function updateAiDevUIState() {}
 
   // ---------- Entry Hub Fork ----------
   const hubEl = document.getElementById('hub');
   const workshopEl = document.getElementById('workshop');
   const hubBackBtn = document.getElementById('hubBackBtn');
   const aiStepIndicator = document.getElementById('aiStepIndicator');
-
-  document.getElementById('hubManualCard').addEventListener('click', () => {
-    // Launch WishCraft Creator Studio Design System (Google Stitch Architecture)
-    if (window.location.protocol === 'file:') {
-      window.location.href = './dist/design-system.html';
-    } else {
-      window.location.href = '/studio';
-    }
-  });
-
-  aiCard.addEventListener('click', () => {
-    if (!isAiDevModeEnabled()) {
-      window.appModal({
-        title: "Under Development",
-        msg: "WishCraft AI Kickstart Studio is currently undergoing extensive upgrades and feature enhancement.\n\nPlease choose 'Using Template' to customize and launch our handcrafted cinematic masterpiece templates!"
-      });
-      return;
-    }
-
-    if (window.isGuest) {
-      window.appModal({
-        title: "Authentication Required", 
-        msg: "AI Generation is restricted to logged-in users to prevent abuse.\n\nPlease log in with Google to craft AI wishes, or explore our flagship 'Using Template' showcase!"
-      });
-      return;
-    }
-    hubEl.classList.add('hidden');
-    workshopEl.classList.add('visible');
-    hubBackBtn.classList.add('visible');
-    aiStepIndicator.style.display = 'flex';
-  });
 
   if (templateCard) {
     templateCard.addEventListener('click', () => {
