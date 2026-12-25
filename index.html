@@ -87,7 +87,7 @@
 </script>
 
 <!-- QR Code Library for Native Sharing -->
-<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.1/qrcode.min.js"></script>
 
 <!-- Flagship Curated Template Engines (Protected Modules) -->
 <script src="royal-velvet-template.js"></script>
@@ -4380,12 +4380,12 @@
   }
   .tmpl-phone-watermark-pill {
     position: absolute;
-    top: 46px;
+    bottom: 20px;
     left: 50%;
     transform: translateX(-50%);
-    background: rgba(18, 14, 24, 0.75);
+    background: rgba(10, 9, 8, 0.82);
     backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(218, 198, 160, 0.2);
     padding: 3px 12px;
     border-radius: 99px;
     font-size: 9.5px;
@@ -6527,7 +6527,7 @@ we are always connected by the heart.">
                   <span id="tmplDesktopBrowserUrl">wishcraft.me/preview/royal-velvet</span>
                 </div>
                 <div class="browser-actions">
-                  <span class="browser-badge-desktop">1280 × 800 Widescreen</span>
+                  <span class="browser-badge-desktop">1280 × 800</span>
                 </div>
               </div>
 
@@ -14460,6 +14460,7 @@ https://wishcraft-12.netlify.app
     provider.setCustomParameters({ prompt: 'select_account' });
     
     const handleLogin = () => signInWithPopup(auth, provider).catch(err => window.appModal({title: "Login Error", msg: err.message}));
+    window.openLoginModal = handleLogin;
     if(landingLoginBtn) landingLoginBtn.addEventListener('click', handleLogin);
     if(heroSignupBtn) heroSignupBtn.addEventListener('click', handleLogin);
     if(navLoginBtn) navLoginBtn.addEventListener('click', handleLogin);
